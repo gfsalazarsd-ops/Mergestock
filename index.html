@@ -1275,36 +1275,501 @@
                     </div>
                     <div>
                         <h3 class="font-extrabold text-[#173F73] text-base">Sincronización en Tiempo Real (GitHub y APK)</h3>
-                        <p class="text-xs text-slate-500">Conecta todos los celulares y PCs del Servicio de Emergencia</p>
+                        <p class="text-xs text-slate-500">Conectado a mergestock-las-mercedes</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeModal('modal-cloud-config')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
             <div class="p-3.5 rounded-2xl bg-[#EEF4FA] border border-blue-200 text-xs text-slate-700 space-y-1.5">
-                <p class="font-extrabold text-[#173F73]">¿Cómo activar la sincronización en GitHub Pages y en el .APK?</p>
-                <ol class="list-decimal pl-4 space-y-1">
-                    <li>Crea tu proyecto gratis en <strong>console.firebase.google.com</strong> (activa <em>Firestore Database</em> en modo prueba y <em>Authentication → Anónimo</em>).</li>
-                    <li>Copia el objeto <code>firebaseConfig</code> de tu app web y pégalo aquí abajo (o dentro de <code>CUSTOM_FIREBASE_CONFIG</code> en <code>index.html</code> antes de subir a GitHub).</li>
-                </ol>
+                <p class="font-extrabold text-[#173F73]">Proyecto vinculado: <code>mergestock-las-mercedes</code></p>
+                <p>Todos los celulares y computadoras conectados a este enlace comparten usuarios, personal, stock y solicitudes en tiempo real.</p>
             </div>
 
             <form onsubmit="saveCustomFirebaseConfig(event)" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Pega aquí tu bloque <code>firebaseConfig</code> (JSON o texto copiado de Firebase):</label>
-                    <textarea id="cloud-config-textarea" rows="5" placeholder='{"apiKey": "AIzaSy...", "authDomain": "mergestock.firebaseapp.com", "projectId": "mergestock", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}'
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Configuración personalizada opcional (JSON):</label>
+                    <textarea id="cloud-config-textarea" rows="4" placeholder='{"apiKey": "AIzaSy...", "authDomain": "mergestock-las-mercedes.firebaseapp.com", "projectId": "mergestock-las-mercedes", ...}'
                         class="w-full p-3 rounded-2xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-[#1E6FD9] outline-none"></textarea>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <button type="button" onclick="clearCustomFirebaseConfig()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 text-xs font-bold">
-                        Desconectar
+                        Restaurar predeterminada
                     </button>
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="closeModal('modal-cloud-config')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cerrar</button>
                         <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#1E6FD9] hover:bg-[#185BB5] text-white text-xs font-bold shadow">
-                            <i class="fa-solid fa-plug-circle-check mr-1"></i> Conectar y Sincronizar
+                            <i class="fa-solid fa-plug-circle-check mr-1"></i> Guardar y Reconectar
                         </button>
                     </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALES COMPLETOS DEL SISTEMA                                         -->
+    <!-- ===================================================================== -->
+    <div id="modal-platform-qr" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-platform-qr')">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-blue-100 animate-fade-in" onclick="event.stopPropagation()">
+            <span class="px-3 py-1 rounded-full bg-[#EAF3FF] text-[#1E6FD9] text-xs font-extrabold">QR Acceso Invitado</span>
+            <h3 class="text-lg font-extrabold text-[#173F73] mt-2">MERGESTOCK</h3>
+            <p class="text-xs text-slate-500 mt-1">Al escanear este QR con cualquier celular se ingresa directo como <strong>Invitado (Modo Solo Lectura)</strong>.</p>
+            <div class="my-5 flex justify-center">
+                <div id="modal-qrcode-box" class="p-3 bg-white rounded-2xl border-2 border-blue-200 shadow-inner"></div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="downloadPlatformQR()" class="flex-1 py-2.5 rounded-xl bg-[#1E6FD9] text-white text-xs font-bold">Descargar PNG</button>
+                <button onclick="closeModal('modal-platform-qr')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-change-password" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-change-password')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100 animate-fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <h3 id="cp-modal-title" class="font-extrabold text-[#173F73]">Cambiar Contraseña</h3>
+                    <p id="cp-modal-subtitle" class="text-xs text-slate-500 mt-0.5">Actualiza tu clave de acceso institucional</p>
+                </div>
+                <button onclick="closeModal('modal-change-password')" class="p-1.5 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleChangePasswordSubmit(event)" class="mt-4 space-y-3 text-sm">
+                <input type="hidden" id="cp-target-user-id">
+                <div id="cp-current-group">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Contraseña Actual *</label>
+                    <input type="password" id="cp-current-pass" required placeholder="Ingresa tu clave actual" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Nueva Contraseña *</label>
+                    <input type="password" id="cp-new-pass" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Confirmar Nueva Contraseña *</label>
+                    <input type="password" id="cp-confirm-pass" required minlength="4" placeholder="Repite la nueva contraseña" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold">
+                </div>
+                <div id="cp-error-box" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-700"></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-change-password')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-xs font-bold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1E6FD9] hover:bg-[#185BB5] text-white text-xs font-bold shadow">Guardar Contraseña</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-edit-stock" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-edit-stock')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100 animate-fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-extrabold text-[#173F73]">Actualizar Stock de Medicamento</h3>
+                <button onclick="closeModal('modal-edit-stock')" class="p-1.5 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitEditStock(event)" class="mt-4 space-y-3 text-sm">
+                <input type="hidden" id="edit-stock-med-id">
+                <div class="p-3 rounded-2xl bg-[#EEF4FA] border border-blue-100">
+                    <span id="edit-stock-med-name" class="font-extrabold text-[#173F73] block text-sm"></span>
+                    <span id="edit-stock-med-meta" class="text-xs text-slate-600"></span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Stock Actual *</label>
+                        <input type="number" id="edit-stock-value" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-extrabold text-[#173F73]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Stock Mínimo *</label>
+                        <input type="number" id="edit-stock-min" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Motivo del ajuste</label>
+                    <input type="text" id="edit-stock-reason" placeholder="Ej. Inventario físico turno mañana" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-edit-stock')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-xs font-bold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1E6FD9] text-white text-xs font-bold">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-confirm-delete" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-confirm-delete')">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-red-100 text-center animate-fade-in" onclick="event.stopPropagation()">
+            <input type="hidden" id="del-med-id">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-[#EF4444] flex items-center justify-center text-2xl mb-3">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">¿Eliminar Medicamento?</h3>
+            <p id="del-med-confirm-text" class="text-xs text-slate-600 mt-1.5"></p>
+            <div class="flex gap-2 mt-5">
+                <button type="button" onclick="closeModal('modal-confirm-delete')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancelar</button>
+                <button type="button" onclick="confirmDeleteMedication()" class="flex-1 py-2.5 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold">Sí, Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-create-user" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-create-user')">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-blue-100 animate-fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-extrabold text-[#173F73]">Crear Usuario Institucional (Administrador)</h3>
+                <button onclick="closeModal('modal-create-user')" class="p-1.5 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleAdminCreateUser(event)" class="mt-4 space-y-3 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Nombre Completo *</label>
+                        <input type="text" id="adm-u-name" required placeholder="Lic. Enf. ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Cargo *</label>
+                        <input type="text" id="adm-u-role" required value="Lic. Enfermería" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Área Asignada *</label>
+                        <select id="adm-u-area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white">
+                            <option value="Servicio de Emergencia">Servicio de Emergencia</option>
+                            <option value="Jefatura de Emergencia">Jefatura de Emergencia</option>
+                            <option value="Tópico de Trauma Shock">Tópico de Trauma Shock</option>
+                            <option value="Triaje">Triaje</option>
+                            <option value="Tópico de Traumatología">Tópico de Traumatología</option>
+                            <option value="Tópico de cirugía">Tópico de cirugía</option>
+                            <option value="Tópico de Medicina">Tópico de Medicina</option>
+                            <option value="Tópico de Pediatría">Tópico de Pediatría</option>
+                            <option value="Observación varones">Observación varones</option>
+                            <option value="Observación Mujeres y Ginecobstetricia">Observación Mujeres y Ginecobstetricia</option>
+                            <option value="Observación Mixta">Observación Mixta</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">N° CEP *</label>
+                        <input type="text" id="adm-u-cep" required placeholder="Ej. 084512" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Nombre de Usuario *</label>
+                        <input type="text" id="adm-u-user" required placeholder="ej. lrojas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Contraseña *</label>
+                        <input type="text" id="adm-u-pass" required placeholder="Clave inicial" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[#EEF4FA] border border-blue-200 cursor-pointer">
+                    <input type="checkbox" id="adm-u-canedit" class="w-4 h-4 accent-[#1E6FD9]">
+                    <span class="text-xs font-bold text-[#173F73]">Habilitar permiso de edición (Si se deja desmarcado será Solo Lectura)</span>
+                </label>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-create-user')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-xs font-bold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#16A34A] text-white text-xs font-bold">Crear Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-add-med" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-add-med')">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-blue-100 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-extrabold text-[#173F73]">Registrar Medicamento</h3>
+                <button onclick="closeModal('modal-add-med')" class="p-1.5 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="addMedication(event)" class="mt-4 space-y-3 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-bold mb-1">Nombre Genérico *</label><input type="text" id="f-med-name" required class="w-full px-3 py-2 rounded-xl border"></div>
+                    <div><label class="block text-xs font-bold mb-1">Concentración *</label><input type="text" id="f-med-conc" required placeholder="Ej. 500 mg" class="w-full px-3 py-2 rounded-xl border"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-bold mb-1">Forma Farmacéutica *</label><input type="text" id="f-med-form" required placeholder="Inyectable / Tableta" class="w-full px-3 py-2 rounded-xl border"></div>
+                    <div><label class="block text-xs font-bold mb-1">Presentación *</label><input type="text" id="f-med-pres" required placeholder="Ampolla x 2 mL" class="w-full px-3 py-2 rounded-xl border"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">Categoría Farmacológica *</label>
+                    <select id="f-med-cat" class="w-full px-3 py-2 rounded-xl border bg-white">
+                        <option>Analgésicos y antipiréticos</option>
+                        <option>Antiinflamatorios</option>
+                        <option>Antibióticos</option>
+                        <option>Antieméticos</option>
+                        <option>Antihipertensivos</option>
+                        <option>Antialérgicos</option>
+                        <option>Corticoides</option>
+                        <option>Soluciones intravenosas</option>
+                        <option>Medicamentos para emergencias</option>
+                        <option>Anestésicos y uso especializado</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div><label class="block text-xs font-bold mb-1">Stock *</label><input type="number" id="f-med-stock" min="0" required value="30" class="w-full px-3 py-2 rounded-xl border"></div>
+                    <div><label class="block text-xs font-bold mb-1">Mínimo *</label><input type="number" id="f-med-min" min="1" required value="10" class="w-full px-3 py-2 rounded-xl border"></div>
+                    <div><label class="block text-xs font-bold mb-1">Vencimiento *</label><input type="date" id="f-med-exp" required value="2027-08-15" class="w-full px-3 py-2 rounded-xl border"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">Ubicación Exacta en Emergencia *</label>
+                    <select id="f-med-loc" class="w-full px-3 py-2 rounded-xl border bg-white">
+                        <option>Jefatura de Emergencia</option>
+                        <option>Tópico de Trauma Shock</option>
+                        <option>Triaje</option>
+                        <option>Tópico de Traumatología</option>
+                        <option>Tópico de cirugía</option>
+                        <option>Tópico de Medicina</option>
+                        <option>Tópico de Pediatría</option>
+                        <option>Observación varones</option>
+                        <option>Observación Mujeres y Ginecobstetricia</option>
+                        <option>Observación Mixta</option>
+                        <option>Coche de Paro</option>
+                        <option>Farmacia Emergencia</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-add-med')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-[#1E6FD9] text-white text-xs font-bold">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-med-detail" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-med-detail')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100 animate-fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
+                <div>
+                    <span id="det-med-cat" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EAF3FF] text-[#1E6FD9]"></span>
+                    <h3 id="det-med-title" class="text-lg font-extrabold text-[#173F73] mt-1"></h3>
+                </div>
+                <button onclick="closeModal('modal-med-detail')" class="p-1.5 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="det-med-specs" class="mt-4 grid grid-cols-2 gap-3 text-xs bg-[#F8FBFF] p-4 rounded-2xl border border-blue-100"></div>
+            <div id="det-med-footer" class="mt-5 flex justify-between items-center"></div>
+        </div>
+    </div>
+
+    <div id="modal-add-supply" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-add-supply')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-extrabold text-[#173F73]">Registrar Insumo Médico</h3>
+                <button onclick="closeModal('modal-add-supply')" class="p-1.5 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="addSupply(event)" class="mt-4 space-y-3 text-sm">
+                <div><label class="block text-xs font-bold mb-1">Nombre *</label><input type="text" id="f-sup-name" required class="w-full px-3 py-2 rounded-xl border"></div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">Categoría *</label>
+                    <select id="f-sup-cat" class="w-full px-3 py-2 rounded-xl border bg-white">
+                        <option>Protección</option><option>Inyectables</option><option>Curaciones</option><option>Venoclisis</option><option>Antisepsia</option><option>Recolección de muestras</option><option>Sondas</option><option>Bioseguridad</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div><label class="block text-xs font-bold mb-1">Stock *</label><input type="number" id="f-sup-stock" required value="50" class="w-full px-3 py-2 rounded-xl border"></div>
+                    <div><label class="block text-xs font-bold mb-1">Mínimo *</label><input type="number" id="f-sup-min" required value="20" class="w-full px-3 py-2 rounded-xl border"></div>
+                    <div><label class="block text-xs font-bold mb-1">Vence *</label><input type="date" id="f-sup-exp" required value="2028-05-01" class="w-full px-3 py-2 rounded-xl border"></div>
+                </div>
+                <div><label class="block text-xs font-bold mb-1">Ubicación *</label><input type="text" id="f-sup-loc" required value="Tópico de Medicina" class="w-full px-3 py-2 rounded-xl border"></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-add-supply')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-[#16A34A] text-white text-xs font-bold">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-maint" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-maint')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-extrabold text-[#173F73]">Registrar Mantenimiento</h3>
+                <button onclick="closeModal('modal-maint')" class="p-1.5 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="addMaintenance(event)" class="mt-4 space-y-3 text-sm">
+                <div><label class="block text-xs font-bold mb-1">Equipo *</label><select id="f-maint-equip" class="w-full px-3 py-2 rounded-xl border bg-white"></select></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-bold mb-1">Tipo *</label><select id="f-maint-type" class="w-full px-3 py-2 rounded-xl border bg-white"><option>Preventivo</option><option>Correctivo</option></select></div>
+                    <div><label class="block text-xs font-bold mb-1">Estado Resultante *</label><select id="f-maint-status" class="w-full px-3 py-2 rounded-xl border bg-white"><option>Operativo</option><option>Inoperativo</option></select></div>
+                </div>
+                <div><label class="block text-xs font-bold mb-1">Detalle Técnico *</label><input type="text" id="f-maint-desc" required class="w-full px-3 py-2 rounded-xl border"></div>
+                <div><label class="block text-xs font-bold mb-1">Responsable *</label><input type="text" id="f-maint-resp" required value="Ing. Biomédico HLM" class="w-full px-3 py-2 rounded-xl border"></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-maint')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-[#173F73] text-white text-xs font-bold">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-add-staff" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-add-staff')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-extrabold text-[#173F73]">Registrar Personal de Enfermería</h3>
+                <button onclick="closeModal('modal-add-staff')" class="p-1.5 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="addStaff(event)" class="mt-4 space-y-3 text-sm">
+                <div><label class="block text-xs font-bold mb-1">Nombre Completo *</label><input type="text" id="f-st-name" required placeholder="Lic. Enf. ..." class="w-full px-3 py-2 rounded-xl border"></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-bold mb-1">N° CEP *</label><input type="text" id="f-st-cep" required placeholder="Ej. 085412" class="w-full px-3 py-2 rounded-xl border font-bold"></div>
+                    <div><label class="block text-xs font-bold mb-1">Celular (WhatsApp)</label><input type="tel" id="f-st-phone" placeholder="Ej. 979123456" class="w-full px-3 py-2 rounded-xl border"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">Cargo *</label>
+                    <select id="f-st-role" class="w-full px-3 py-2 rounded-xl border bg-white">
+                        <option>Lic. en Enfermería</option>
+                        <option>Jefa de Servicio Emergencia</option>
+                        <option>Lic. Especialista Emergencias</option>
+                        <option>Interno/a de Enfermería</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">Área Asignada (10 Áreas de Emergencia) *</label>
+                    <select id="f-st-area" class="w-full px-3 py-2 rounded-xl border bg-white">
+                        <option>Jefatura de Emergencia</option>
+                        <option>Tópico de Trauma Shock</option>
+                        <option>Triaje</option>
+                        <option>Tópico de Traumatología</option>
+                        <option>Tópico de cirugía</option>
+                        <option>Tópico de Medicina</option>
+                        <option>Tópico de Pediatría</option>
+                        <option>Observación varones</option>
+                        <option>Observación Mujeres y Ginecobstetricia</option>
+                        <option>Observación Mixta</option>
+                    </select>
+                </div>
+                <div><label class="block text-xs font-bold mb-1">Turno *</label><select id="f-st-shift" class="w-full px-3 py-2 rounded-xl border bg-white"><option>Mañana (07:00 - 13:00)</option><option>Tarde (13:00 - 19:00)</option><option>Guardia Nocturna (19:00 - 07:00)</option></select></div>
+                <div><label class="block text-xs font-bold mb-1">Capacitación / Certificación *</label><input type="text" id="f-st-cap" required placeholder="Ej. ACLS, Triaje, Bioseguridad" class="w-full px-3 py-2 rounded-xl border"></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-add-staff')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-[#1E6FD9] text-white text-xs font-bold">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-delete-staff" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-delete-staff')">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-red-100 text-center animate-fade-in" onclick="event.stopPropagation()">
+            <input type="hidden" id="del-staff-id">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-[#EF4444] flex items-center justify-center text-2xl mb-3">
+                <i class="fa-solid fa-user-xmark"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">¿Eliminar Registro de Enfermería?</h3>
+            <p id="del-staff-confirm-text" class="text-xs text-slate-600 mt-1.5"></p>
+            <div class="flex gap-2 mt-5">
+                <button type="button" onclick="closeModal('modal-delete-staff')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancelar</button>
+                <button type="button" onclick="confirmDeleteStaff()" class="flex-1 py-2.5 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold">Sí, Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-delete-staff-request" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-delete-staff-request')">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-red-100 text-center animate-fade-in" onclick="event.stopPropagation()">
+            <input type="hidden" id="del-staff-req-id">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-[#EF4444] flex items-center justify-center text-2xl mb-3">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">¿Eliminar Solicitud de Apoyo?</h3>
+            <p id="del-staff-req-confirm-text" class="text-xs text-slate-600 mt-1.5"></p>
+            <div class="flex gap-2 mt-5">
+                <button type="button" onclick="closeModal('modal-delete-staff-request')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancelar</button>
+                <button type="button" onclick="confirmDeleteStaffRequest()" class="flex-1 py-2.5 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold">Sí, Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-clear-sample-staff" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-clear-sample-staff')">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-amber-100 text-center animate-fade-in" onclick="event.stopPropagation()">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-3">
+                <i class="fa-solid fa-broom"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">¿Limpiar Personal de Ejemplo?</h3>
+            <p class="text-xs text-slate-600 mt-1.5">Se quitarán los registros demostrativos para que puedas cargar exclusivamente al personal real del Hospital Docente Las Mercedes.</p>
+            <div class="flex gap-2 mt-5">
+                <button type="button" onclick="closeModal('modal-clear-sample-staff')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancelar</button>
+                <button type="button" onclick="clearSampleStaff()" class="flex-1 py-2.5 rounded-xl bg-[#173F73] hover:bg-[#102D54] text-white text-xs font-bold">Limpiar Ahora</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-staff-request" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-staff-request')">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-blue-100 max-h-[90vh] overflow-y-auto animate-fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="font-extrabold text-[#173F73]">Solicitar Personal / Cobertura (Con CEP)</h3>
+                    <p class="text-xs text-slate-500">Busca por número de CEP o selecciona a la colega para notificarle</p>
+                </div>
+                <button onclick="closeModal('modal-staff-request')" class="p-1.5 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitStaffRequest(event)" class="mt-4 space-y-3 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">N° CEP de la Colega *</label>
+                        <input type="text" id="req-st-cep" required oninput="handleReqCepLookup(this.value)" placeholder="Ej. 064521" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-extrabold text-[#173F73] focus:ring-2 focus:ring-[#1E6FD9] outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Seleccionar del Directorio</label>
+                        <select id="req-st-select" onchange="handleReqStaffSelect(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                            <option value="">-- Elegir colega --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tarjeta visual en vivo de la colega encontrada por CEP -->
+                <div id="req-cep-preview" class="p-3 rounded-2xl bg-[#EEF4FA] border border-blue-200 text-xs">
+                    <span class="text-slate-500"><i class="fa-solid fa-circle-info text-[#1E6FD9] mr-1"></i> Escribe el número de <strong>CEP</strong> para visualizar automáticamente a la colega asignada.</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Nombre Completo *</label>
+                        <input type="text" id="req-st-name" required placeholder="Lic. Enf. ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Celular WhatsApp</label>
+                        <input type="tel" id="req-st-phone" placeholder="Ej. 979112233" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Área de Destino (Emergencia) *</label>
+                        <select id="req-st-area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold">
+                            <option>Jefatura de Emergencia</option>
+                            <option>Tópico de Trauma Shock</option>
+                            <option>Triaje</option>
+                            <option>Tópico de Traumatología</option>
+                            <option>Tópico de cirugía</option>
+                            <option>Tópico de Medicina</option>
+                            <option>Tópico de Pediatría</option>
+                            <option>Observación varones</option>
+                            <option>Observación Mujeres y Ginecobstetricia</option>
+                            <option>Observación Mixta</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Turno Solicitado *</label>
+                        <select id="req-st-shift" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold">
+                            <option>Mañana (07:00 - 13:00)</option>
+                            <option>Tarde (13:00 - 19:00)</option>
+                            <option>Guardia Nocturna (19:00 - 07:00)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Fecha Requerida *</label>
+                        <input type="date" id="req-st-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Prioridad *</label>
+                        <select id="req-st-urgency" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold">
+                            <option value="Normal">Normal</option>
+                            <option value="Urgente">Urgente (Inmediata)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Motivo de la Solicitud *</label>
+                    <input type="text" id="req-st-reason" required placeholder="Ej. Apoyo en Trauma Shock, relevo de guardia, alta demanda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-staff-request')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-xs font-bold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#16A34A] hover:bg-emerald-700 text-white text-xs font-bold shadow flex items-center gap-1.5">
+                        <i class="fa-solid fa-paper-plane"></i> Enviar Solicitud y Notificar
+                    </button>
                 </div>
             </form>
         </div>
@@ -1355,9 +1820,6 @@
             },
 
             resolveConfig() {
-                if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey) {
-                    return CUSTOM_FIREBASE_CONFIG;
-                }
                 try {
                     const savedCustom = localStorage.getItem('mergestock_custom_firebase_cfg');
                     if (savedCustom) {
@@ -1365,6 +1827,9 @@
                         if (parsed && parsed.apiKey) return parsed;
                     }
                 } catch (e) {}
+                if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey) {
+                    return CUSTOM_FIREBASE_CONFIG;
+                }
                 if (typeof __firebase_config !== 'undefined' && __firebase_config) {
                     return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
                 }
@@ -1493,7 +1958,6 @@
             e.preventDefault();
             const raw = (document.getElementById('cloud-config-textarea')?.value || '').trim();
             try {
-                // Permite pegar tanto JSON puro como el fragmento JS "const firebaseConfig = { ... };"
                 const cleaned = raw
                     .replace(/^[^{]*/, '')
                     .replace(/;?\s*$/, '')
@@ -1515,7 +1979,7 @@
         window.clearCustomFirebaseConfig = function() {
             localStorage.removeItem('mergestock_custom_firebase_cfg');
             if (typeof window.closeModal === 'function') window.closeModal('modal-cloud-config');
-            if (typeof window.showToast === 'function') window.showToast('Configuración desconectada. Recarga para volver a modo local.', 'info');
+            if (typeof window.showToast === 'function') window.showToast('Configuración restaurada a mergestock-las-mercedes.', 'info');
         };
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1805,7 +2269,7 @@
                 url.searchParams.delete('access');
                 return url.toString();
             } catch (err) {
-                return 'https://gfsalazarsd-ops.github.io/farmacuidado-las-mercedes/?modo=invitado';
+                return 'https://gfsalazarsd-ops.github.io/Mergestock/?modo=invitado';
             }
         }
 
@@ -2657,22 +3121,25 @@
             closeModal('modal-add-supply');
             e.target.reset();
             renderAll();
-            showToast('Insumo médico registrado', 'success');
+            showToast('Nuevo insumo registrado', 'success');
         }
 
         function renderEquipment() {
             const grid = document.getElementById('equip-grid');
             if (grid) {
                 grid.innerHTML = state.equipment.map(eq => {
-                    const op = eq.status === 'Operativo';
+                    const isOp = eq.status === 'Operativo';
                     return `
-                        <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex flex-col justify-between gap-2.5">
-                            <div class="flex items-start justify-between gap-2">
-                                <h4 class="font-extrabold text-[#173F73] text-sm">${eq.name}</h4>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${op ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${eq.status}</span>
+                        <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold text-[#1E6FD9]">Cant.: ${eq.qty}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isOp ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${eq.status}</span>
+                                </div>
+                                <h4 class="font-extrabold text-[#173F73] text-sm mt-2">${eq.name}</h4>
+                                <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot text-[#1E6FD9] mr-1"></i> ${eq.loc}</p>
                             </div>
-                            <p class="text-xs text-slate-600"><i class="fa-solid fa-location-dot text-[#1E6FD9] mr-1"></i> ${eq.loc} • <strong>${eq.qty} unid.</strong></p>
-                            <p class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-xl">${eq.note}</p>
+                            <p class="text-xs text-slate-600 bg-[#F8FBFF] p-2.5 rounded-xl border border-blue-100">${eq.note}</p>
                         </div>
                     `;
                 }).join('');
@@ -2680,18 +3147,18 @@
 
             const sel = document.getElementById('f-maint-equip');
             if (sel) {
-                sel.innerHTML = state.equipment.map(eq => `<option value="${eq.name}">${eq.name}</option>`).join('');
+                sel.innerHTML = state.equipment.map(eq => `<option value="${eq.name}">${eq.name} (${eq.loc})</option>`).join('');
             }
 
             const tbody = document.getElementById('maint-table-body');
             if (tbody) {
                 tbody.innerHTML = state.maintenance.map(m => `
                     <tr>
-                        <td class="py-2.5 px-4 text-slate-500">${m.date}</td>
+                        <td class="py-2.5 px-4 text-xs text-slate-500 font-medium">${m.date}</td>
                         <td class="py-2.5 px-3 font-bold text-[#173F73]">${m.equip}</td>
-                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${m.type === 'Preventivo' ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-800'}">${m.type}</span></td>
-                        <td class="py-2.5 px-3 text-slate-600">${m.desc}</td>
-                        <td class="py-2.5 px-4 font-semibold">${m.resp}</td>
+                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${m.type === 'Preventivo' ? 'bg-blue-50 text-[#1E6FD9]' : 'bg-amber-50 text-amber-800'}">${m.type}</span></td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600">${m.desc}</td>
+                        <td class="py-2.5 px-4 text-xs font-semibold text-slate-700">${m.resp}</td>
                     </tr>
                 `).join('');
             }
@@ -2701,82 +3168,82 @@
             e.preventDefault();
             if (!canCurrentUserEdit()) return;
             const eqName = document.getElementById('f-maint-equip').value;
+            const type = document.getElementById('f-maint-type').value;
             const status = document.getElementById('f-maint-status').value;
             const desc = document.getElementById('f-maint-desc').value.trim();
-
-            const targetEq = state.equipment.find(eq => eq.name === eqName);
-            if (targetEq) {
-                targetEq.status = status;
-                targetEq.note = desc;
-            }
+            const resp = document.getElementById('f-maint-resp').value.trim();
 
             state.maintenance.unshift({
-                date: new Date().toISOString().split('T')[0],
+                date: new Date().toLocaleDateString('es-PE'),
                 equip: eqName,
-                type: document.getElementById('f-maint-type').value,
+                type,
                 desc,
-                resp: document.getElementById('f-maint-resp').value.trim()
+                resp
             });
+
+            const eq = state.equipment.find(item => item.name === eqName);
+            if (eq) {
+                eq.status = status;
+                eq.note = `${type}: ${desc}`;
+            }
 
             saveState();
             closeModal('modal-maint');
             e.target.reset();
             renderAll();
-            showToast('Mantenimiento registrado', 'success');
+            showToast('Mantenimiento registrado y estado de equipo actualizado', 'success');
         }
 
         function renderRRHH() {
+            const grid = document.getElementById('rrhh-grid');
+            if (!grid) return;
+
             const q = (document.getElementById('rrhh-search-input')?.value || '').toLowerCase().trim();
             const area = document.getElementById('rrhh-area-filter')?.value || 'Todas';
             const shift = document.getElementById('rrhh-shift-filter')?.value || 'Todos';
             const canEdit = canCurrentUserEdit();
 
             const list = state.staff.filter(st => {
-                const matchQ = !q || st.name.toLowerCase().includes(q) || String(st.cep || '').toLowerCase().includes(q);
+                const matchQ = !q || (st.name || '').toLowerCase().includes(q) || (st.cep || '').toLowerCase().includes(q) || (st.cap || '').toLowerCase().includes(q);
                 const matchArea = area === 'Todas' || st.area === area;
                 const matchShift = shift === 'Todos' || st.shift === shift;
                 return matchQ && matchArea && matchShift;
             });
 
-            const grid = document.getElementById('rrhh-grid');
-            if (!grid) return;
+            grid.innerHTML = list.map(st => {
+                const safePhone = String(st.phone || '').replace(/\D/g, '');
+                const waText = encodeURIComponent(`Hola ${st.name} (CEP ${st.cep}), desde MERGESTOCK Emergencia - Hospital Docente Las Mercedes te consultamos disponibilidad en ${st.area} (${st.shift}).`);
+                const waHref = safePhone ? `https://wa.me/51${safePhone}?text=${waText}` : `https://wa.me/?text=${waText}`;
 
-            grid.innerHTML = list.map(st => `
-                <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-[#EAF3FF] text-[#173F73] flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-user-nurse"></i>
+                return `
+                    <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EAF3FF] text-[#173F73]">CEP ${st.cep || 'S/N'}</span>
+                                <span class="text-[11px] font-bold text-[#1E6FD9]">${st.shift}</span>
                             </div>
-                            <div>
-                                <h4 class="font-extrabold text-[#173F73] text-sm">${st.name}</h4>
-                                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-[#173F73] text-white">CEP ${st.cep || 'S/N'}</span>
-                                    <span class="text-xs font-semibold text-slate-500">${st.role}</span>
+                            <h4 class="font-extrabold text-[#173F73] text-sm mt-2">${st.name}</h4>
+                            <p class="text-xs font-semibold text-slate-600">${st.role} • <span class="text-[#16A34A]">${st.area}</span></p>
+                            <p class="text-xs text-slate-500 mt-1.5"><i class="fa-solid fa-certificate text-amber-500 mr-1"></i> ${st.cap}</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold inline-flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                            </a>
+                            ${canEdit ? `
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="openStaffRequestModal('${st.id}')" class="px-3 py-1.5 rounded-xl bg-[#EAF3FF] hover:bg-[#1E6FD9] text-[#1E6FD9] hover:text-white font-bold transition-all">
+                                        Solicitar
+                                    </button>
+                                    <button onclick="openDeleteStaffModal('${st.id}')" title="Eliminar registro" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white font-bold transition-all">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
                                 </div>
-                            </div>
+                            ` : ''}
                         </div>
-                        ${canEdit ? `
-                            <button onclick="openDeleteStaffModal('${st.id}')" title="Eliminar personal" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white text-xs font-bold transition-all">
-                                <i class="fa-solid fa-trash-can mr-1"></i> Eliminar
-                            </button>
-                        ` : ''}
                     </div>
-                    <div class="bg-[#F8FBFF] p-3 rounded-xl border border-blue-100 text-xs space-y-1">
-                        <div><strong class="text-[#173F73]">Área:</strong> ${st.area}</div>
-                        <div><strong class="text-[#173F73]">Turno:</strong> ${st.shift}</div>
-                        <div><strong class="text-[#173F73]">Capacitación:</strong> ${st.cap}</div>
-                        ${st.phone ? `<div><strong class="text-[#173F73]">Celular:</strong> ${st.phone}</div>` : ''}
-                    </div>
-                    ${canEdit ? `
-                        <div class="flex justify-end">
-                            <button onclick="openStaffRequestModalFor('${st.id}')" class="px-3 py-1.5 rounded-xl bg-[#EAF3FF] hover:bg-[#1E6FD9] text-[#1E6FD9] hover:text-white text-xs font-bold transition-all">
-                                <i class="fa-solid fa-paper-plane mr-1"></i> Solicitar cobertura
-                            </button>
-                        </div>
-                    ` : ''}
-                </div>
-            `).join('') || '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-xs text-slate-500 border border-blue-100">No hay personal de enfermería registrado con ese filtro.</div>';
+                `;
+            }).join('') || `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-blue-100">No se encontraron licenciados/as con ese filtro.</div>`;
         }
 
         function addStaff(e) {
@@ -2786,8 +3253,8 @@
                 id: 'st-' + Date.now(),
                 name: document.getElementById('f-st-name').value.trim(),
                 cep: document.getElementById('f-st-cep').value.trim(),
-                role: document.getElementById('f-st-role').value,
                 phone: document.getElementById('f-st-phone').value.trim(),
+                role: document.getElementById('f-st-role').value,
                 area: document.getElementById('f-st-area').value,
                 shift: document.getElementById('f-st-shift').value,
                 cap: document.getElementById('f-st-cap').value.trim(),
@@ -2797,7 +3264,7 @@
             closeModal('modal-add-staff');
             e.target.reset();
             renderAll();
-            showToast('Personal de enfermería registrado con CEP', 'success');
+            showToast('Profesional de enfermería registrado', 'success');
         }
 
         function openDeleteStaffModal(staffId) {
@@ -2805,7 +3272,7 @@
             const st = state.staff.find(s => s.id === staffId);
             if (!st) return;
             document.getElementById('del-staff-id').value = st.id;
-            document.getElementById('del-staff-confirm-text').textContent = `Se eliminará a ${st.name} (CEP ${st.cep || 'S/N'}) del directorio.`;
+            document.getElementById('del-staff-confirm-text').textContent = `Se eliminará a ${st.name} (CEP ${st.cep || 'S/N'}) del directorio de RR.HH.`;
             openModal('modal-delete-staff');
         }
 
@@ -2816,7 +3283,7 @@
             saveState();
             closeModal('modal-delete-staff');
             renderAll();
-            showToast('Registro de enfermería eliminado', 'warning');
+            showToast('Registro eliminado del directorio de RR.HH.', 'warning');
         }
 
         function clearSampleStaff() {
@@ -2825,132 +3292,171 @@
             saveState();
             closeModal('modal-clear-sample-staff');
             renderAll();
-            showToast('Personal de ejemplo eliminado. Lista lista para tu equipo real.', 'info');
+            showToast('Personal de ejemplo eliminado', 'info');
         }
 
-        function openStaffRequestModal() {
+        function openStaffRequestModal(preselectStaffId = '') {
             if (!canCurrentUserEdit()) return;
             const sel = document.getElementById('req-st-select');
             if (sel) {
-                sel.innerHTML = '<option value="">-- Elegir colega o escribir CEP --</option>' +
-                    state.staff.map(s => `<option value="${s.id}">${s.name} (CEP ${s.cep || 'S/N'})</option>`).join('');
+                sel.innerHTML = `<option value="">-- Elegir colega --</option>` + state.staff.map(s =>
+                    `<option value="${s.id}">${s.name} (CEP ${s.cep || 'S/N'})</option>`
+                ).join('');
             }
-            document.getElementById('req-st-cep').value = '';
-            document.getElementById('req-st-name').value = '';
-            document.getElementById('req-st-phone').value = '';
-            document.getElementById('req-st-reason').value = '';
-            document.getElementById('req-st-date').value = new Date().toISOString().split('T')[0];
-            document.getElementById('req-cep-preview').innerHTML = '<span class="text-slate-500"><i class="fa-solid fa-circle-info text-[#1E6FD9] mr-1"></i> Escribe el número de <strong>CEP</strong> para visualizar automáticamente a la colega asignada.</span>';
+            const dateInp = document.getElementById('req-st-date');
+            if (dateInp && !dateInp.value) {
+                dateInp.value = new Date().toISOString().split('T')[0];
+            }
+
+            if (preselectStaffId) {
+                if (sel) sel.value = preselectStaffId;
+                handleReqStaffSelect(preselectStaffId);
+            } else {
+                document.getElementById('req-st-cep').value = '';
+                document.getElementById('req-st-name').value = '';
+                document.getElementById('req-st-phone').value = '';
+                document.getElementById('req-st-reason').value = '';
+                handleReqCepLookup('');
+            }
             openModal('modal-staff-request');
         }
 
-        function openStaffRequestModalFor(staffId) {
-            openStaffRequestModal();
-            const sel = document.getElementById('req-st-select');
-            if (sel) {
-                sel.value = staffId;
-                handleReqStaffSelect(staffId);
-            }
+        function handleReqStaffSelect(staffId) {
+            const st = state.staff.find(s => s.id === staffId);
+            if (!st) return;
+            document.getElementById('req-st-cep').value = st.cep || '';
+            document.getElementById('req-st-name').value = st.name || '';
+            document.getElementById('req-st-phone').value = st.phone || '';
+            if (st.area) document.getElementById('req-st-area').value = st.area;
+            if (st.shift) document.getElementById('req-st-shift').value = st.shift;
+            handleReqCepLookup(st.cep || '');
         }
 
         function handleReqCepLookup(cepVal) {
             const clean = String(cepVal || '').trim();
             const preview = document.getElementById('req-cep-preview');
+            if (!preview) return;
             if (!clean) {
-                preview.innerHTML = '<span class="text-slate-500"><i class="fa-solid fa-circle-info text-[#1E6FD9] mr-1"></i> Escribe el número de <strong>CEP</strong> para visualizar automáticamente a la colega asignada.</span>';
+                preview.innerHTML = `<span class="text-slate-500"><i class="fa-solid fa-circle-info text-[#1E6FD9] mr-1"></i> Escribe el número de <strong>CEP</strong> para visualizar automáticamente a la colega asignada.</span>`;
                 return;
             }
-            const found = state.staff.find(s => String(s.cep || '').trim() === clean) ||
-                          state.users.find(u => String(u.cep || '').trim() === clean);
-
-            if (found) {
-                const name = found.name || found.fullName;
-                document.getElementById('req-st-name').value = name;
-                if (found.phone) document.getElementById('req-st-phone').value = found.phone;
+            const matched = state.staff.find(s => String(s.cep || '').trim() === clean);
+            if (matched) {
+                document.getElementById('req-st-name').value = matched.name || '';
+                document.getElementById('req-st-phone').value = matched.phone || '';
                 const sel = document.getElementById('req-st-select');
-                if (sel && found.id) sel.value = found.id;
-
-                preview.innerHTML = `
-                    <div class="flex items-center justify-between gap-2 text-[#173F73]">
-                        <div>
-                            <span class="px-2 py-0.5 rounded bg-[#16A34A] text-white font-extrabold text-[10px] mr-1.5">CEP VERIFICADO</span>
-                            <strong class="text-sm">${name}</strong>
-                            <span class="block text-slate-600 mt-0.5">Área actual: <strong>${found.area}</strong> • ${found.shift || found.role}</span>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-xl bg-white border border-blue-200 font-extrabold text-xs">CEP ${clean}</span>
-                    </div>
-                `;
+                if (sel) sel.value = matched.id;
+                preview.className = 'p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900';
+                preview.innerHTML = `<div class="flex items-center justify-between gap-2"><div><strong class="block text-sm">Colega ubicada: ${matched.name}</strong><span>CEP ${matched.cep} • Área actual: ${matched.area}</span></div><span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">CEP Verificado</span></div>`;
             } else {
-                preview.innerHTML = `<span class="text-amber-800 font-semibold"><i class="fa-solid fa-user-pen mr-1"></i> CEP <strong>${clean}</strong> no figura aún en el directorio; completa su nombre manualmente para enviar la solicitud.</span>`;
+                preview.className = 'p-3 rounded-2xl bg-[#EEF4FA] border border-blue-200 text-xs text-[#173F73]';
+                preview.innerHTML = `<span><strong>CEP ${clean}:</strong> Completa el nombre de la colega para registrar y notificar la solicitud.</span>`;
             }
-        }
-
-        function handleReqStaffSelect(staffId) {
-            const found = state.staff.find(s => s.id === staffId);
-            if (!found) return;
-            document.getElementById('req-st-cep').value = found.cep || '';
-            document.getElementById('req-st-name').value = found.name;
-            document.getElementById('req-st-phone').value = found.phone || '';
-            handleReqCepLookup(found.cep || '');
         }
 
         function submitStaffRequest(e) {
             e.preventDefault();
             if (!canCurrentUserEdit()) return;
-            const req = {
+            const targetCep = document.getElementById('req-st-cep').value.trim();
+            const targetName = document.getElementById('req-st-name').value.trim();
+            const targetPhone = document.getElementById('req-st-phone').value.trim();
+            const area = document.getElementById('req-st-area').value;
+            const shift = document.getElementById('req-st-shift').value;
+            const date = document.getElementById('req-st-date').value;
+            const urgency = document.getElementById('req-st-urgency').value;
+            const reason = document.getElementById('req-st-reason').value.trim();
+
+            const newReq = {
                 id: 'SOL-' + Math.floor(100 + Math.random() * 900),
-                targetName: document.getElementById('req-st-name').value.trim(),
-                targetCep: document.getElementById('req-st-cep').value.trim(),
-                targetPhone: document.getElementById('req-st-phone').value.trim(),
-                area: document.getElementById('req-st-area').value,
-                shift: document.getElementById('req-st-shift').value,
-                date: document.getElementById('req-st-date').value,
-                urgency: document.getElementById('req-st-urgency').value,
-                reason: document.getElementById('req-st-reason').value.trim(),
+                targetName,
+                targetCep,
+                targetPhone,
+                area,
+                shift,
+                date,
+                urgency,
+                reason,
                 requestedBy: currentUser ? currentUser.fullName : 'Jefatura de Emergencia',
                 status: 'Pendiente',
                 createdAt: new Date().toLocaleDateString('es-PE')
             };
-            state.staffRequests.unshift(req);
+
+            state.staffRequests.unshift(newReq);
+            if (window.CloudSync && window.CloudSync.lastKnownRequestIds) {
+                window.CloudSync.lastKnownRequestIds.add(newReq.id);
+            }
             saveState();
             closeModal('modal-staff-request');
             renderAll();
 
             triggerDeviceScreenNotification(
-                `🚨 Solicitud de Cobertura • CEP ${req.targetCep}`,
-                `${req.targetName}: se requiere apoyo en ${req.area} (${req.shift}) el ${req.date}. Motivo: ${req.reason}`,
-                `req-${req.id}`
+                `🚨 Solicitud de Cobertura • CEP ${targetCep}`,
+                `${targetName}: apoyo en ${area} (${shift}) el ${date}.`,
+                `req-${newReq.id}`
             );
-            showToast(`Solicitud enviada a ${req.targetName} (CEP ${req.targetCep}) con alerta en pantalla`, 'success');
+            showToast(`Solicitud enviada a ${targetName} (CEP ${targetCep})`, 'success');
         }
 
-        function notifyColleagueWhatsApp(reqId) {
-            const req = state.staffRequests.find(r => r.id === reqId);
-            if (!req) return;
-            const appUrl = window.location.href.split('?')[0];
-            const text = encodeURIComponent(
-                `🏥 *MERGESTOCK - Hospital Docente Las Mercedes*\n` +
-                `Hola *${req.targetName}* (CEP: *${req.targetCep}*),\n` +
-                `Se solicita tu apoyo/cobertura en el Servicio de Emergencia:\n` +
-                `• *Área:* ${req.area}\n` +
-                `• *Turno:* ${req.shift}\n` +
-                `• *Fecha:* ${req.date}\n` +
-                `• *Prioridad:* ${req.urgency}\n` +
-                `• *Motivo:* ${req.reason}\n\n` +
-                `Ingresa a confirmar aquí: ${appUrl}`
-            );
-            const cleanPhone = String(req.targetPhone || '').replace(/\D/g, '');
-            const waUrl = cleanPhone ? `https://wa.me/51${cleanPhone}?text=${text}` : `https://wa.me/?text=${text}`;
-            window.open(waUrl, '_blank');
+        function renderStaffRequests() {
+            const box = document.getElementById('staff-requests-list');
+            if (!box) return;
+            const canEdit = canCurrentUserEdit();
+
+            if (!state.staffRequests || state.staffRequests.length === 0) {
+                box.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No hay solicitudes de cobertura registradas.</p>`;
+                return;
+            }
+
+            box.innerHTML = state.staffRequests.map(req => {
+                const isPending = req.status === 'Pendiente';
+                const safePhone = String(req.targetPhone || '').replace(/\D/g, '');
+                const waMsg = encodeURIComponent(`🚨 *MERGESTOCK - Solicitud de Cobertura*\nHola *${req.targetName}* (CEP ${req.targetCep}), se solicita apoyo en *${req.area}* (${req.shift}) para el *${req.date}*.\nMotivo: ${req.reason}`);
+                const waUrl = safePhone ? `https://wa.me/51${safePhone}?text=${waMsg}` : `https://wa.me/?text=${waMsg}`;
+
+                return `
+                    <div class="p-4 rounded-2xl border ${isPending ? 'border-blue-200 bg-[#F8FBFF]' : 'border-slate-200 bg-slate-50/70'} flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="space-y-1 text-xs">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-extrabold text-[#173F73]">${req.id}</span>
+                                <span class="px-2.5 py-0.5 rounded-full font-extrabold bg-[#EAF3FF] text-[#1E6FD9]">CEP ${req.targetCep}</span>
+                                <span class="px-2.5 py-0.5 rounded-full font-extrabold ${req.urgency === 'Urgente' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-800'}">${req.urgency}</span>
+                                <span class="px-2.5 py-0.5 rounded-full font-extrabold ${isPending ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">${req.status}</span>
+                            </div>
+                            <p class="font-extrabold text-slate-900 text-sm">${req.targetName} → <span class="text-[#1E6FD9]">${req.area}</span></p>
+                            <p class="text-slate-600">Turno: <strong>${req.shift}</strong> • Fecha: <strong>${req.date}</strong> • Solicitado por: ${req.requestedBy}</p>
+                            <p class="text-slate-700 italic">"${req.reason}"</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp
+                            </a>
+                            ${canEdit && isPending ? `
+                                <button onclick="updateStaffRequestStatus('${req.id}', 'Aceptada')" class="px-3 py-2 rounded-xl bg-[#16A34A] hover:bg-emerald-700 text-white text-xs font-bold">
+                                    Aceptar
+                                </button>
+                                <button onclick="updateStaffRequestStatus('${req.id}', 'Rechazada')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">
+                                    Rechazar
+                                </button>
+                            ` : ''}
+                            ${canEdit ? `
+                                <button onclick="openDeleteStaffRequestModal('${req.id}')" title="Eliminar solicitud" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white text-xs font-bold transition-all">
+                                    <i class="fa-solid fa-trash-can"></i> Eliminar
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function updateStaffRequestStatus(reqId, newStatus) {
+            if (!canCurrentUserEdit()) return;
             const req = state.staffRequests.find(r => r.id === reqId);
             if (!req) return;
             req.status = newStatus;
             saveState();
             renderAll();
-            showToast(`Solicitud marcada como ${newStatus}`, 'success');
+            showToast(`Solicitud ${req.id} marcada como ${newStatus}`, 'info');
         }
 
         function openDeleteStaffRequestModal(reqId) {
@@ -2958,7 +3464,7 @@
             const req = state.staffRequests.find(r => r.id === reqId);
             if (!req) return;
             document.getElementById('del-staff-req-id').value = req.id;
-            document.getElementById('del-staff-req-confirm-text').textContent = `Se eliminará la solicitud dirigida a ${req.targetName} (CEP ${req.targetCep}) para ${req.area}.`;
+            document.getElementById('del-staff-req-confirm-text').textContent = `Se eliminará la solicitud ${req.id} dirigida a ${req.targetName} (CEP ${req.targetCep}) para ${req.area}.`;
             openModal('modal-delete-staff-request');
         }
 
@@ -2972,82 +3478,46 @@
             showToast('Solicitud de apoyo eliminada', 'warning');
         }
 
-        function renderStaffRequests() {
-            const box = document.getElementById('staff-requests-list');
-            if (!box) return;
-            const canEdit = canCurrentUserEdit();
-            box.innerHTML = state.staffRequests.map(r => {
-                const isPending = r.status === 'Pendiente';
-                return `
-                    <div class="p-4 rounded-2xl border ${isPending ? 'border-blue-200 bg-[#F8FBFF]' : 'border-emerald-200 bg-emerald-50/40'} flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                        <div class="space-y-1 text-xs">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-2 py-0.5 rounded-md font-extrabold bg-[#173F73] text-white">CEP ${r.targetCep}</span>
-                                <strong class="text-sm text-[#173F73]">${r.targetName}</strong>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.urgency === 'Urgente' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'}">${r.urgency}</span>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isPending ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">${r.status}</span>
-                            </div>
-                            <p class="text-slate-700"><strong>Destino:</strong> ${r.area} • <strong>Turno:</strong> ${r.shift} (${r.date})</p>
-                            <p class="text-slate-500"><strong>Motivo:</strong> ${r.reason} • Solicitado por: ${r.requestedBy}</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <button onclick="notifyColleagueWhatsApp('${r.id}')" class="px-3 py-2 rounded-xl bg-[#16A34A] hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> Notificar por WhatsApp
-                            </button>
-                            ${isPending ? `
-                                <button onclick="updateStaffRequestStatus('${r.id}', 'Confirmada')" class="px-3 py-2 rounded-xl bg-[#1E6FD9] hover:bg-[#185BB5] text-white text-xs font-bold">
-                                    Confirmar Cobertura
-                                </button>
-                            ` : ''}
-                            ${canEdit ? `
-                                <button onclick="openDeleteStaffRequestModal('${r.id}')" title="Eliminar solicitud de apoyo" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white border border-red-200 text-xs font-bold transition-all flex items-center gap-1">
-                                    <i class="fa-solid fa-trash-can"></i> Eliminar
-                                </button>
-                            ` : ''}
-                        </div>
-                    </div>
-                `;
-            }).join('') || '<p class="text-xs text-slate-500 text-center py-4">No hay solicitudes de personal registradas.</p>';
-        }
-
         function renderColleagueBanner() {
             const banner = document.getElementById('colleague-request-banner');
-            if (!banner || !currentUser || !currentUser.cep) {
+            if (!banner || !currentUser || isGuestUser()) {
                 if (banner) banner.classList.add('hidden');
                 return;
             }
-            const myPending = state.staffRequests.find(r => r.status === 'Pendiente' && String(r.targetCep).trim() === String(currentUser.cep).trim());
-            if (!myPending) {
+            const myCep = String(currentUser.cep || '').trim();
+            const myName = String(currentUser.fullName || '').toLowerCase();
+
+            const match = (state.staffRequests || []).find(r =>
+                r.status === 'Pendiente' && (
+                    (myCep && String(r.targetCep || '').trim() === myCep) ||
+                    (myName && String(r.targetName || '').toLowerCase().includes(myName))
+                )
+            );
+
+            if (!match) {
                 banner.classList.add('hidden');
                 return;
             }
+
             banner.classList.remove('hidden');
-            if (banner.dataset.notifiedId !== myPending.id) {
-                banner.dataset.notifiedId = myPending.id;
-                triggerDeviceScreenNotification(
-                    `🏥 Solicitud de Cobertura • CEP ${myPending.targetCep}`,
-                    `Te solicitan en ${myPending.area} (${myPending.shift}) el ${myPending.date}.`,
-                    `pending-${myPending.id}`
-                );
-            }
             banner.innerHTML = `
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-start gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-xl shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl shrink-0">
                             <i class="fa-solid fa-bell-concierge"></i>
                         </div>
                         <div class="text-xs sm:text-sm">
-                            <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-900 font-extrabold text-[10px] uppercase">Solicitud de Cobertura • CEP ${myPending.targetCep}</span>
-                            <h4 class="font-extrabold mt-1">Te solicitan en ${myPending.area} (${myPending.shift})</h4>
-                            <p class="text-blue-100 text-xs mt-0.5">Fecha: ${myPending.date} • Motivo: ${myPending.reason}</p>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-900 text-[10px] font-extrabold uppercase mr-1.5">Nueva Solicitud • CEP ${match.targetCep}</span>
+                            <strong class="font-extrabold">Apoyo requerido en ${match.area}</strong>
+                            <p class="text-blue-100 text-xs mt-0.5">Turno: <strong>${match.shift}</strong> • Fecha: <strong>${match.date}</strong> — ${match.reason}</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="updateStaffRequestStatus('${myPending.id}', 'Confirmada')" class="px-4 py-2 rounded-xl bg-[#16A34A] hover:bg-emerald-600 text-white text-xs font-extrabold shadow">
+                        <button onclick="updateStaffRequestStatus('${match.id}', 'Aceptada')" class="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-emerald-600 text-white text-xs font-extrabold shadow">
                             Aceptar Cobertura
                         </button>
                         <button onclick="navigateTo('rrhh')" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">
-                            Ver detalle
+                            Ver Detalle
                         </button>
                     </div>
                 </div>
@@ -3059,36 +3529,44 @@
             if (!tbody || !isCurrentUserAdmin()) return;
 
             tbody.innerHTML = state.users.map(u => {
-                const isAdm = u.systemRole === 'admin';
-                const accessBadge = isAdm
-                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">Administrador</span>'
-                    : (u.canEdit
-                        ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700">Editor Autorizado</span>'
-                        : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700">Solo Lectura</span>');
-
+                const isMainAdmin = u.systemRole === 'admin';
+                const editChecked = u.canEdit ? 'checked' : '';
                 return `
                     <tr>
                         <td class="py-3 px-4">
-                            <strong class="text-slate-800 block">${u.fullName}</strong>
-                            <span class="text-[11px] font-bold text-[#1E6FD9]">CEP: ${u.cep || 'S/N'}</span>
+                            <strong class="block text-[#173F73]">${u.fullName}</strong>
+                            <span class="text-[11px] text-slate-500">CEP: ${u.cep || 'S/N'}</span>
                         </td>
-                        <td class="py-3 px-3 text-xs text-slate-600"><strong class="block text-slate-800">${u.role}</strong>${u.area}</td>
-                        <td class="py-3 px-3 font-mono text-xs font-bold text-[#173F73]">${u.username}</td>
-                        <td class="py-3 px-3 text-center">${accessBadge}</td>
-                        <td class="py-3 px-4 text-right space-x-1">
-                            ${!isAdm ? `
-                                <button onclick="toggleUserEditPermission('${u.id}')" class="px-2.5 py-1 rounded-lg ${u.canEdit ? 'bg-amber-50 text-amber-800 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'} text-[11px] font-bold">
-                                    ${u.canEdit ? 'Quitar edición' : 'Dar edición'}
+                        <td class="py-3 px-3 text-xs">
+                            <span class="font-semibold text-slate-700 block">${u.role}</span>
+                            <span class="text-slate-500">${u.area}</span>
+                        </td>
+                        <td class="py-3 px-3 font-mono text-xs font-bold text-slate-800">${u.username}</td>
+                        <td class="py-3 px-3 text-center">
+                            ${isMainAdmin
+                                ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">Administrador</span>'
+                                : (u.canEdit
+                                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700">Edición Habilitada</span>'
+                                    : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700">Solo Lectura</span>')
+                            }
+                        </td>
+                        <td class="py-3 px-4 text-right">
+                            <div class="inline-flex items-center justify-end gap-2 flex-wrap">
+                                ${!isMainAdmin ? `
+                                    <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer bg-[#F8FBFF] px-2.5 py-1 rounded-xl border border-blue-100">
+                                        <input type="checkbox" ${editChecked} onchange="toggleUserEditPermission('${u.id}', this.checked)" class="w-4 h-4 accent-[#1E6FD9]">
+                                        <span>Editar</span>
+                                    </label>
+                                ` : ''}
+                                <button onclick="openChangePasswordModal('${u.id}')" title="Cambiar contraseña" class="px-2.5 py-1 rounded-xl bg-[#EAF3FF] hover:bg-[#1E6FD9] text-[#1E6FD9] hover:text-white text-xs font-bold transition-all">
+                                    <i class="fa-solid fa-key"></i>
                                 </button>
-                            ` : ''}
-                            <button onclick="openChangePasswordModal('${u.id}')" class="px-2.5 py-1 rounded-lg bg-[#EAF3FF] hover:bg-[#1E6FD9] text-[#1E6FD9] hover:text-white text-[11px] font-bold">
-                                Clave
-                            </button>
-                            ${!isAdm ? `
-                                <button onclick="deleteUserAccount('${u.id}')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-[11px] font-bold">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            ` : ''}
+                                ${!isMainAdmin ? `
+                                    <button onclick="deleteSystemUser('${u.id}')" title="Eliminar usuario" class="px-2.5 py-1 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white text-xs font-bold transition-all">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -3100,13 +3578,13 @@
             if (!isCurrentUserAdmin()) return;
             const username = document.getElementById('adm-u-user').value.trim().toLowerCase();
             if (state.users.some(u => u.username.toLowerCase() === username)) {
-                showToast('Ese usuario ya existe', 'error');
+                showToast('Ese nombre de usuario ya existe', 'error');
                 return;
             }
             state.users.push({
                 id: 'u-' + Date.now(),
                 fullName: document.getElementById('adm-u-name').value.trim(),
-                role: document.getElementById('adm-u-role').value,
+                role: document.getElementById('adm-u-role').value.trim(),
                 area: document.getElementById('adm-u-area').value,
                 cep: document.getElementById('adm-u-cep').value.trim(),
                 username,
@@ -3118,22 +3596,24 @@
             closeModal('modal-create-user');
             e.target.reset();
             renderUsersTable();
-            showToast('Usuario creado correctamente', 'success');
+            showToast('Usuario institucional creado', 'success');
         }
 
-        function toggleUserEditPermission(userId) {
+        function toggleUserEditPermission(userId, allowEdit) {
             if (!isCurrentUserAdmin()) return;
-            const u = state.users.find(x => x.id === userId);
-            if (!u || u.systemRole === 'admin') return;
-            u.canEdit = !u.canEdit;
+            const u = state.users.find(item => item.id === userId);
+            if (!u) return;
+            u.canEdit = Boolean(allowEdit);
             saveState();
             renderUsersTable();
-            showToast(`Permiso de edición ${u.canEdit ? 'activado' : 'retirado'} para ${u.fullName}`, 'info');
+            showToast(`${u.fullName}: ${u.canEdit ? 'Permiso de edición activado' : 'Modo solo lectura'}`, 'info');
         }
 
-        function deleteUserAccount(userId) {
+        function deleteSystemUser(userId) {
             if (!isCurrentUserAdmin()) return;
-            state.users = state.users.filter(u => u.id !== userId || u.systemRole === 'admin');
+            const u = state.users.find(item => item.id === userId);
+            if (!u || u.systemRole === 'admin') return;
+            state.users = state.users.filter(item => item.id !== userId);
             saveState();
             renderUsersTable();
             showToast('Usuario eliminado', 'warning');
@@ -3145,14 +3625,16 @@
             const targetUser = state.users.find(u => u.id === targetId);
             if (!targetUser) return;
 
-            const isResettingOther = isCurrentUserAdmin() && targetUser.id !== currentUser.id;
+            const isAdminChangingOther = isCurrentUserAdmin() && targetUser.id !== currentUser.id;
             document.getElementById('cp-target-user-id').value = targetUser.id;
-            document.getElementById('cp-modal-title').textContent = isResettingOther ? `Restablecer Clave • ${targetUser.fullName}` : 'Cambiar Mi Contraseña';
-            document.getElementById('cp-modal-subtitle').textContent = isResettingOther ? `Asigna una nueva contraseña para el usuario "${targetUser.username}".` : 'Ingresa tu contraseña actual y define la nueva clave de acceso.';
+            document.getElementById('cp-modal-title').textContent = isAdminChangingOther
+                ? `Cambiar Clave de ${targetUser.fullName}`
+                : 'Cambiar Mi Contraseña';
+            document.getElementById('cp-modal-subtitle').textContent = `Usuario: @${targetUser.username}`;
 
             const curGroup = document.getElementById('cp-current-group');
             const curInput = document.getElementById('cp-current-pass');
-            if (isResettingOther) {
+            if (isAdminChangingOther) {
                 curGroup.classList.add('hidden');
                 curInput.required = false;
             } else {
@@ -3169,44 +3651,50 @@
 
         function handleChangePasswordSubmit(e) {
             e.preventDefault();
+            if (!currentUser || isGuestUser()) return;
             const targetId = document.getElementById('cp-target-user-id').value;
             const targetUser = state.users.find(u => u.id === targetId);
             const errBox = document.getElementById('cp-error-box');
             if (!targetUser) return;
 
-            const isResettingOther = isCurrentUserAdmin() && targetUser.id !== currentUser.id;
+            const isAdminChangingOther = isCurrentUserAdmin() && targetUser.id !== currentUser.id;
             const curPass = document.getElementById('cp-current-pass').value;
             const newPass = document.getElementById('cp-new-pass').value;
             const confPass = document.getElementById('cp-confirm-pass').value;
 
-            if (!isResettingOther && targetUser.password !== curPass) {
-                errBox.textContent = 'La contraseña actual es incorrecta.';
+            if (!isAdminChangingOther && targetUser.password !== curPass) {
+                errBox.textContent = 'La contraseña actual ingresada es incorrecta.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (newPass.length < 4) {
+                errBox.textContent = 'La nueva contraseña debe tener al menos 4 caracteres.';
                 errBox.classList.remove('hidden');
                 return;
             }
             if (newPass !== confPass) {
-                errBox.textContent = 'La nueva contraseña y su confirmación no coinciden.';
+                errBox.textContent = 'La confirmación no coincide con la nueva contraseña.';
                 errBox.classList.remove('hidden');
                 return;
             }
 
             targetUser.password = newPass;
-            if (currentUser && currentUser.id === targetUser.id) {
+            if (targetUser.id === currentUser.id) {
                 currentUser.password = newPass;
+                try { sessionStorage.setItem('mergestock_active_user', JSON.stringify(currentUser)); } catch (err) {}
             }
             saveState();
+            errBox.classList.add('hidden');
             closeModal('modal-change-password');
-            showToast('Contraseña actualizada con éxito', 'success');
+            showToast('Contraseña actualizada correctamente', 'success');
         }
 
         function renderInventory() {
             const prodSel = document.getElementById('mov-product');
             if (prodSel) {
-                const options = [
-                    ...state.medications.map(m => `<option value="med:${m.id}">[Med] ${m.name} ${m.conc} (Stock: ${m.stock})</option>`),
-                    ...state.supplies.map(s => `<option value="sup:${s.id}">[Ins] ${s.name} (Stock: ${s.stock})</option>`)
-                ];
-                prodSel.innerHTML = options.join('');
+                const medsOpts = state.medications.map(m => `<option value="MED::${m.id}">[Fármaco] ${m.name} ${m.conc} (${m.stock})</option>`);
+                const supOpts = state.supplies.map(s => `<option value="SUP::${s.id}">[Insumo] ${s.name} (${s.stock})</option>`);
+                prodSel.innerHTML = `<optgroup label="Medicamentos">${medsOpts.join('')}</optgroup><optgroup label="Insumos Médicos">${supOpts.join('')}</optgroup>`;
             }
 
             const reqBox = document.getElementById('requests-list');
@@ -3214,25 +3702,28 @@
                 reqBox.innerHTML = state.requests.map(r => `
                     <div class="p-3 rounded-xl bg-[#F8FBFF] border border-blue-100 flex items-center justify-between gap-2 text-xs">
                         <div>
-                            <strong class="text-[#173F73] block">${r.product} (${r.qty} unid.)</strong>
-                            <span class="text-slate-500">${r.area} • ${r.date}</span>
+                            <strong class="text-[#173F73]">${r.id} • ${r.product}</strong>
+                            <span class="text-slate-500 block">Cant.: <strong>${r.qty}</strong> • ${r.area} • ${r.date}</span>
                         </div>
-                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${r.status === 'Pendiente' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">${r.status}</span>
+                        <span class="px-2.5 py-0.5 rounded-full font-extrabold ${r.status === 'Atendido' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${r.status}</span>
                     </div>
-                `).join('');
+                `).join('') || '<p class="text-xs text-slate-500">Sin solicitudes de reposición.</p>';
             }
 
             const movBody = document.getElementById('movements-table-body');
             if (movBody) {
-                movBody.innerHTML = state.movements.map(m => `
-                    <tr>
-                        <td class="py-2 px-3 text-slate-500">${m.date}</td>
-                        <td class="py-2 px-3 font-bold">${m.type}</td>
-                        <td class="py-2 px-3 font-semibold text-slate-800">${m.product}</td>
-                        <td class="py-2 px-3 font-extrabold ${String(m.qty).startsWith('+') ? 'text-[#16A34A]' : 'text-[#EF4444]'}">${m.qty}</td>
-                        <td class="py-2 px-3 text-slate-600">${m.user}</td>
-                    </tr>
-                `).join('');
+                movBody.innerHTML = state.movements.map(m => {
+                    const isPos = String(m.qty).startsWith('+');
+                    return `
+                        <tr>
+                            <td class="py-2 px-3 text-slate-500">${m.date}</td>
+                            <td class="py-2 px-3 font-bold ${isPos ? 'text-[#16A34A]' : 'text-[#EF4444]'}">${m.type}</td>
+                            <td class="py-2 px-3 font-semibold text-slate-800">${m.product}</td>
+                            <td class="py-2 px-3 font-extrabold ${isPos ? 'text-[#16A34A]' : 'text-[#EF4444]'}">${m.qty}</td>
+                            <td class="py-2 px-3 text-slate-600">${m.user}</td>
+                        </tr>
+                    `;
+                }).join('');
             }
         }
 
@@ -3240,133 +3731,168 @@
             e.preventDefault();
             if (!canCurrentUserEdit()) return;
             const type = document.getElementById('mov-type').value;
-            const rawVal = document.getElementById('mov-product').value;
+            const prodVal = document.getElementById('mov-product').value;
             const qty = Math.max(1, parseInt(document.getElementById('mov-qty').value, 10) || 1);
-            const user = document.getElementById('mov-user').value.trim();
+            const user = document.getElementById('mov-user').value.trim() || (currentUser ? currentUser.fullName : 'Enfermería');
+            const note = document.getElementById('mov-note').value.trim();
 
-            const [kind, id] = rawVal.split(':');
-            const collection = kind === 'med' ? state.medications : state.supplies;
-            const item = collection.find(x => x.id === id);
-            if (!item) return;
+            const [kind, id] = prodVal.split('::');
+            const target = kind === 'MED'
+                ? state.medications.find(m => m.id === id)
+                : state.supplies.find(s => s.id === id);
+            if (!target) return;
 
-            const prodLabel = kind === 'med' ? `${item.name} ${item.conc}` : item.name;
+            const prodLabel = kind === 'MED' ? `${target.name} ${target.conc}` : target.name;
+            const todayStr = new Date().toLocaleDateString('es-PE');
 
             if (type === 'Solicitud Reposición') {
                 state.requests.unshift({
                     id: 'REQ-' + Math.floor(100 + Math.random() * 900),
                     product: prodLabel,
                     qty,
-                    area: item.loc,
+                    area: target.loc || 'Farmacia Emergencia',
                     status: 'Pendiente',
-                    date: new Date().toLocaleDateString('es-PE')
+                    date: todayStr
                 });
+                showToast('Solicitud de reposición registrada', 'info');
+            } else if (type === 'Entrada') {
+                target.stock = Number(target.stock) + qty;
+                state.movements.unshift({ date: todayStr, type, product: prodLabel, qty: `+${qty}`, rawQty: qty, user });
+                showToast(`Entrada registrada (+${qty})`, 'success');
             } else {
-                const isAdd = type === 'Entrada';
-                item.stock = isAdd ? item.stock + qty : Math.max(0, item.stock - qty);
-                state.movements.unshift({
-                    date: new Date().toLocaleDateString('es-PE'),
-                    type,
-                    product: prodLabel,
-                    qty: isAdd ? `+${qty}` : `-${qty}`,
-                    rawQty: qty,
-                    user
-                });
+                target.stock = Math.max(0, Number(target.stock) - qty);
+                state.movements.unshift({ date: todayStr, type, product: prodLabel, qty: `-${qty}`, rawQty: qty, user });
+                showToast(`${type} registrada (-${qty})`, 'warning');
             }
 
+            if (note) document.getElementById('mov-note').value = '';
             saveState();
             renderAll();
-            showToast('Movimiento registrado en inventario', 'success');
         }
 
         function buildAlertsList() {
             const list = [];
-            state.medications.forEach(m => {
-                const st = getStockStatus(m.stock, m.min);
+            [...state.medications, ...state.supplies].forEach(item => {
+                const label = item.conc ? `${item.name} ${item.conc}` : item.name;
+                const st = getStockStatus(item.stock, item.min);
                 if (st === 'Agotado') {
-                    list.push({ title: `${m.name} ${m.conc}`, detail: `Agotado en ${m.loc}`, tag: 'Agotado', icon: 'fa-solid fa-circle-xmark', textClass: 'text-red-600', bgClass: 'bg-red-50/70', borderClass: 'border-red-200', badgeClass: 'bg-red-100 text-red-700' });
+                    list.push({
+                        title: `${label} — Agotado`,
+                        detail: `Quedan 0 unid. (Mín: ${item.min}) • ${item.loc}`,
+                        tag: 'Agotado',
+                        icon: 'fa-solid fa-circle-xmark',
+                        bgClass: 'bg-red-50/70',
+                        borderClass: 'border-red-200',
+                        textClass: 'text-[#EF4444]',
+                        badgeClass: 'bg-red-100 text-red-700'
+                    });
                 } else if (st === 'Bajo') {
-                    list.push({ title: `${m.name} ${m.conc}`, detail: `Quedan ${m.stock} (Mín: ${m.min}) • ${m.loc}`, tag: 'Stock Bajo', icon: 'fa-solid fa-triangle-exclamation', textClass: 'text-amber-600', bgClass: 'bg-amber-50/70', borderClass: 'border-amber-200', badgeClass: 'bg-amber-100 text-amber-800' });
+                    list.push({
+                        title: `${label} — Stock Bajo`,
+                        detail: `Quedan ${item.stock} (Mín: ${item.min}) • ${item.loc}`,
+                        tag: 'Stock Bajo',
+                        icon: 'fa-solid fa-triangle-exclamation',
+                        bgClass: 'bg-amber-50/70',
+                        borderClass: 'border-amber-200',
+                        textClass: 'text-[#F59E0B]',
+                        badgeClass: 'bg-amber-100 text-amber-800'
+                    });
                 }
-                if (getDaysUntilExpiry(m.exp) <= 90) {
-                    list.push({ title: `${m.name} ${m.conc}`, detail: `Vence el ${m.exp} • ${m.loc}`, tag: 'Por Vencer', icon: 'fa-solid fa-hourglass-half', textClass: 'text-purple-600', bgClass: 'bg-purple-50/70', borderClass: 'border-purple-200', badgeClass: 'bg-purple-100 text-purple-800' });
+                const days = getDaysUntilExpiry(item.exp);
+                if (days <= 90) {
+                    list.push({
+                        title: `${label} — Por Vencer`,
+                        detail: `Vence el ${item.exp} • ${item.loc}`,
+                        tag: 'Por Vencer',
+                        icon: 'fa-solid fa-hourglass-half',
+                        bgClass: 'bg-purple-50/70',
+                        borderClass: 'border-purple-200',
+                        textClass: 'text-[#7C3AED]',
+                        badgeClass: 'bg-purple-100 text-purple-700'
+                    });
                 }
             });
-            state.supplies.forEach(s => {
-                const st = getStockStatus(s.stock, s.min);
-                if (st !== 'Disponible') {
-                    list.push({ title: s.name, detail: `${st}: ${s.stock} unid. • ${s.loc}`, tag: st, icon: 'fa-solid fa-box-open', textClass: 'text-amber-600', bgClass: 'bg-amber-50/70', borderClass: 'border-amber-200', badgeClass: 'bg-amber-100 text-amber-800' });
-                }
+
+            state.equipment.filter(e => e.status !== 'Operativo').forEach(eq => {
+                list.push({
+                    title: `${eq.name} — ${eq.status}`,
+                    detail: `${eq.note} • ${eq.loc}`,
+                    tag: 'Equipo',
+                    icon: 'fa-solid fa-screwdriver-wrench',
+                    bgClass: 'bg-orange-50/70',
+                    borderClass: 'border-orange-200',
+                    textClass: 'text-orange-600',
+                    badgeClass: 'bg-orange-100 text-orange-800'
+                });
             });
-            state.equipment.filter(eq => eq.status !== 'Operativo').forEach(eq => {
-                list.push({ title: eq.name, detail: `${eq.note} • ${eq.loc}`, tag: 'Inoperativo', icon: 'fa-solid fa-screwdriver-wrench', textClass: 'text-red-600', bgClass: 'bg-red-50/70', borderClass: 'border-red-200', badgeClass: 'bg-red-100 text-red-700' });
-            });
+
             return list;
         }
 
         function renderAlertsPage() {
-            const container = document.getElementById('full-alerts-container');
-            if (!container) return;
+            const box = document.getElementById('full-alerts-container');
+            if (!box) return;
             const alerts = buildAlertsList();
-            container.innerHTML = alerts.map(a => `
-                <div class="p-4 rounded-2xl border ${a.borderClass} ${a.bgClass} flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <i class="${a.icon} ${a.textClass} text-xl"></i>
-                        <div>
-                            <h4 class="font-extrabold text-slate-900 text-sm">${a.title}</h4>
-                            <p class="text-xs text-slate-600">${a.detail}</p>
-                        </div>
+            box.innerHTML = alerts.map(a => `
+                <div class="p-4 rounded-2xl border ${a.borderClass} ${a.bgClass} flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center ${a.textClass} text-lg shrink-0 shadow-sm">
+                        <i class="${a.icon}"></i>
                     </div>
-                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${a.badgeClass} shrink-0">${a.tag}</span>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="font-extrabold text-slate-900 text-sm truncate">${a.title}</h4>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${a.badgeClass} shrink-0">${a.tag}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">${a.detail}</p>
+                    </div>
                 </div>
             `).join('') || '<p class="text-xs text-slate-500">No hay alertas activas.</p>';
         }
 
         function renderConsulta() {
-            const q = (document.getElementById('consulta-input')?.value || '').toLowerCase().trim();
-            const area = document.getElementById('consulta-area')?.value || 'Todas';
             const box = document.getElementById('consulta-results');
             if (!box) return;
+            const q = (document.getElementById('consulta-input')?.value || '').toLowerCase().trim();
+            const area = document.getElementById('consulta-area')?.value || 'Todas';
 
             const combined = [
-                ...state.medications.map(m => ({ kind: 'Medicamento', title: `${m.name} ${m.conc}`, sub: `${m.form} • ${m.pres}`, stock: m.stock, min: m.min, exp: m.exp, loc: m.loc })),
-                ...state.supplies.map(s => ({ kind: 'Insumo Médico', title: s.name, sub: s.cat, stock: s.stock, min: s.min, exp: s.exp, loc: s.loc }))
+                ...state.medications.map(m => ({ ...m, kind: 'Medicamento', displayTitle: `${m.name} • ${m.conc}`, sub: `${m.form} (${m.pres})` })),
+                ...state.supplies.map(s => ({ ...s, kind: 'Insumo Médico', displayTitle: s.name, sub: s.cat }))
             ];
 
             const results = combined.filter(item => {
-                const matchQ = !q || item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q) || item.loc.toLowerCase().includes(q);
-                const matchA = area === 'Todas' || item.loc === area;
-                return matchQ && matchA;
-            });
+                const matchQ = !q || item.displayTitle.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q) || item.loc.toLowerCase().includes(q);
+                const matchArea = area === 'Todas' || item.loc === area;
+                return matchQ && matchArea;
+            }).slice(0, 24);
 
-            box.innerHTML = results.slice(0, 30).map(item => {
+            box.innerHTML = results.map(item => {
                 const st = getStockStatus(item.stock, item.min);
                 return `
-                    <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex flex-col justify-between gap-3">
+                    <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex flex-col justify-between gap-2.5">
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-bold text-[#1E6FD9]">${item.kind}</span>
+                                <span class="text-[11px] font-extrabold text-[#1E6FD9]">${item.kind}</span>
                                 ${getStatusBadgeHTML(st)}
                             </div>
-                            <h4 class="font-extrabold text-[#173F73] text-sm mt-1.5">${item.title}</h4>
+                            <h4 class="font-extrabold text-[#173F73] text-sm mt-1">${item.displayTitle}</h4>
                             <p class="text-xs text-slate-500">${item.sub}</p>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-[#F8FBFF] border border-blue-100 text-xs flex items-center justify-between">
-                            <span><i class="fa-solid fa-location-dot text-[#1E6FD9] mr-1"></i> <strong>${item.loc}</strong></span>
-                            <span>Disp: <strong class="text-sm text-[#173F73]">${item.stock}</strong></span>
+                        <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-700"><i class="fa-solid fa-location-dot text-[#1E6FD9] mr-1"></i> ${item.loc}</span>
+                            <span class="font-extrabold text-[#173F73]">Stock: ${item.stock}</span>
                         </div>
                     </div>
                 `;
-            }).join('') || '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-xs text-slate-500">No se encontraron coincidencias en esa ubicación.</div>';
+            }).join('') || '<p class="col-span-full text-center text-xs text-slate-500 py-6">No se encontraron coincidencias.</p>';
         }
 
         function calculateDrip() {
             const vol = parseFloat(document.getElementById('calc-vol')?.value) || 0;
-            const time = parseFloat(document.getElementById('calc-time')?.value) || 1;
-            const factor = parseFloat(document.querySelector('input[name="drip-factor"]:checked')?.value) || 20;
-
-            const mlh = time > 0 ? (vol / time) : 0;
-            const gtt = time > 0 ? Math.round((vol * factor) / (time * 60)) : 0;
-
+            const hrs = parseFloat(document.getElementById('calc-time')?.value) || 1;
+            const factor = parseInt(document.querySelector('input[name="drip-factor"]:checked')?.value || '20', 10);
+            const mlh = vol / Math.max(0.1, hrs);
+            const gtt = Math.round((vol * factor) / Math.max(0.1, hrs * 60));
             document.getElementById('res-mlh').textContent = mlh.toFixed(1);
             document.getElementById('res-gtt').textContent = gtt;
             document.getElementById('res-gtt-unit').textContent = factor === 60 ? 'microgotas/min' : 'gotas/min';
@@ -3377,20 +3903,18 @@
             const mgkg = parseFloat(document.getElementById('dose-mgkg')?.value) || 0;
             const presMg = parseFloat(document.getElementById('dose-pres-mg')?.value) || 1;
             const presMl = parseFloat(document.getElementById('dose-pres-ml')?.value) || 0;
-
             const totalMg = w * mgkg;
-            const loadMl = presMg > 0 ? (totalMg * presMl) / presMg : 0;
-
+            const loadMl = (totalMg / Math.max(0.01, presMg)) * presMl;
             document.getElementById('res-total-mg').textContent = totalMg.toFixed(1);
             document.getElementById('res-load-ml').textContent = loadMl.toFixed(2);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             loadState();
-            setupPWAManifest();
-            generatePlatformQRs();
             updateClock();
-            setInterval(updateClock, 30000);
+            setInterval(updateClock, 1000);
+            generatePlatformQRs();
+            setupPWAManifest();
             calculateDrip();
             calculateDose();
 
@@ -3402,12 +3926,12 @@
                 }
                 const savedSession = sessionStorage.getItem('mergestock_active_user');
                 if (savedSession) {
-                    const parsedUser = JSON.parse(savedSession);
-                    if (parsedUser && parsedUser.isGuest) {
-                        enterAsGuestQR();
+                    const parsed = JSON.parse(savedSession);
+                    if (parsed && parsed.isGuest) {
+                        startSession(parsed);
                         return;
                     }
-                    const freshUser = state.users.find(u => u.id === parsedUser.id);
+                    const freshUser = state.users.find(u => u.id === parsed.id);
                     if (freshUser) {
                         startSession(freshUser);
                         return;
