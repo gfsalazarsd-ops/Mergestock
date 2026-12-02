@@ -2132,50 +2132,52 @@
         }
 
         function setupPWAManifest() {
+            function createPngIcon(size) {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                const r = Math.round(size * 0.22);
+
+                ctx.fillStyle = '#173F73';
+                ctx.beginPath();
+                ctx.moveTo(r, 0);
+                ctx.lineTo(size - r, 0);
+                ctx.quadraticCurveTo(size, 0, size, r);
+                ctx.lineTo(size, size - r);
+                ctx.quadraticCurveTo(size, size, size - r, size);
+                ctx.lineTo(r, size);
+                ctx.quadraticCurveTo(0, size, 0, size - r);
+                ctx.lineTo(0, r);
+                ctx.quadraticCurveTo(0, 0, r, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                const arm = Math.round(size * 0.16);
+                const len = Math.round(size * 0.52);
+                const mid = Math.round(size / 2);
+                ctx.fillRect(mid - Math.round(arm / 2), mid - Math.round(len / 2), arm, len);
+                ctx.fillRect(mid - Math.round(len / 2), mid - Math.round(arm / 2), len, arm);
+
+                return canvas.toDataURL('image/png');
+            }
+
             const baseUrl = window.location.href.split('?')[0].split('#')[0];
-            const scopeUrl = baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
             const manifest = {
                 id: baseUrl,
                 name: 'MERGESTOCK • Hospital Docente Las Mercedes',
                 short_name: 'MERGESTOCK',
                 description: 'Gestión Inteligente de Insumos de Enfermería • Servicio de Emergencia',
                 start_url: baseUrl,
-                scope: scopeUrl,
+                scope: baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1),
                 display: 'standalone',
                 orientation: 'any',
                 background_color: '#EEF4FA',
                 theme_color: '#173F73',
-                categories: ['medical', 'health', 'productivity'],
-                prefer_related_applications: false,
                 icons: [
-                    {
-                        src: 'https://placehold.co/192x192/173F73/FFFFFF/png?text=MERGESTOCK',
-                        sizes: '192x192',
-                        type: 'image/png',
-                        purpose: 'any'
-                    },
-                    {
-                        src: 'https://placehold.co/512x512/173F73/FFFFFF/png?text=MERGESTOCK',
-                        sizes: '512x512',
-                        type: 'image/png',
-                        purpose: 'any maskable'
-                    }
-                ],
-                screenshots: [
-                    {
-                        src: 'https://placehold.co/1280x720/173F73/FFFFFF/png?text=MERGESTOCK+Emergencia+Las+Mercedes',
-                        sizes: '1280x720',
-                        type: 'image/png',
-                        form_factor: 'wide',
-                        label: 'Panel Principal MERGESTOCK'
-                    },
-                    {
-                        src: 'https://placehold.co/720x1280/173F73/FFFFFF/png?text=MERGESTOCK+Movil',
-                        sizes: '720x1280',
-                        type: 'image/png',
-                        form_factor: 'narrow',
-                        label: 'Vista Móvil MERGESTOCK'
-                    }
+                    { src: createPngIcon(192), sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                    { src: createPngIcon(512), sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
                 ]
             };
 
@@ -2187,7 +2189,7 @@
 
             if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
                 const swCode = `
-                    const CACHE_NAME = 'mergestock-hlm-v2';
+                    const CACHE_NAME = 'mergestock-hlm-v1';
                     self.addEventListener('install', (e) => {
                         self.skipWaiting();
                     });
