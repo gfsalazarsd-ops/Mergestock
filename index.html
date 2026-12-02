@@ -8,8 +8,9 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="MERGESTOCK">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23173F73'/%3E%3Cpath d='M32 52C32 52 10 38 10 23C10 16.2 15.5 11 22 11C26.1 11 29.8 13.1 32 16.2C34.2 13.1 37.9 11 42 11C48.5 11 54 16.2 54 23C54 38 32 52 32 52Z' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M29 21H35V27H41V33H35V39H29V33H23V27H29V21Z' fill='%23ffffff'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23173F73'/%3E%3Cpath d='M32 52C32 52 10 38 10 23C10 16.2 15.5 11 22 11C26.1 11 29.8 13.1 32 16.2C34.2 13.1 37.9 11 42 11C48.5 11 54 16.2 54 23C54 38 32 52 32 52Z' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M29 21H35V27H41V33H35V39H29V33H23V27H29V21Z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="https://placehold.co/192x192/173F73/FFFFFF/png?text=MS">
+    <link rel="apple-touch-icon" href="https://placehold.co/192x192/173F73/FFFFFF/png?text=MS">
     <title>MERGESTOCK • Gestión Inteligente de Insumos de Enfermería</title>
 
     <!-- Tailwind CSS -->
@@ -295,6 +296,9 @@
                         <i class="fa-solid fa-expand"></i> Ingresar como Invitado (QR)
                     </button>
                 </div>
+                <button type="button" onclick="downloadPWAManifestFile()" class="mt-2.5 text-[11px] font-bold text-[#173F73] hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-file-code"></i> Descargar manifest.json para APK (PWABuilder)
+                </button>
             </div>
         </div>
     </div>
@@ -1704,6 +1708,22 @@
         </div>
     </div>
 
+    <!-- MODAL ELIMINAR SOLICITUD DE COBERTURA / APOYO -->
+    <div id="modal-delete-staff-request" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-delete-staff-request')">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-[#EF4444] flex items-center justify-center text-2xl mb-3">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">¿Eliminar solicitud de apoyo?</h3>
+            <p id="del-staff-req-confirm-text" class="text-xs text-slate-600 mt-1.5">Esta acción eliminará permanentemente la solicitud de cobertura seleccionada.</p>
+            <input type="hidden" id="del-staff-req-id">
+            <div class="mt-5 grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="closeModal('modal-delete-staff-request')" class="py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancelar</button>
+                <button type="button" onclick="confirmDeleteStaffRequest()" class="py-2.5 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold shadow">Sí, Eliminar</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL SOLICITAR PERSONAL / COBERTURA DE TURNO (CON BÚSQUEDA AUTOMÁTICA POR CEP) -->
     <div id="modal-staff-request" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-staff-request')">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-fade-in max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
@@ -2132,83 +2152,79 @@
         }
 
         function setupPWAManifest() {
-            function createPngIcon(size) {
-                const canvas = document.createElement('canvas');
-                canvas.width = size;
-                canvas.height = size;
-                const ctx = canvas.getContext('2d');
-                const r = Math.round(size * 0.22);
-
-                ctx.fillStyle = '#173F73';
-                ctx.beginPath();
-                ctx.moveTo(r, 0);
-                ctx.lineTo(size - r, 0);
-                ctx.quadraticCurveTo(size, 0, size, r);
-                ctx.lineTo(size, size - r);
-                ctx.quadraticCurveTo(size, size, size - r, size);
-                ctx.lineTo(r, size);
-                ctx.quadraticCurveTo(0, size, 0, size - r);
-                ctx.lineTo(0, r);
-                ctx.quadraticCurveTo(0, 0, r, 0);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.fillStyle = '#ffffff';
-                const arm = Math.round(size * 0.16);
-                const len = Math.round(size * 0.52);
-                const mid = Math.round(size / 2);
-                ctx.fillRect(mid - Math.round(arm / 2), mid - Math.round(len / 2), arm, len);
-                ctx.fillRect(mid - Math.round(len / 2), mid - Math.round(arm / 2), len, arm);
-
-                return canvas.toDataURL('image/png');
-            }
-
             const baseUrl = window.location.href.split('?')[0].split('#')[0];
-            const manifest = {
+            if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+                navigator.serviceWorker.register('./sw.js').catch(() => {
+                    const swCode = `
+                        self.addEventListener('install', (e) => self.skipWaiting());
+                        self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+                        self.addEventListener('fetch', (e) => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
+                        self.addEventListener('notificationclick', (e) => {
+                            e.notification.close();
+                            e.waitUntil(clients.openWindow('${baseUrl}'));
+                        });
+                    `;
+                    try {
+                        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                    } catch (err) {}
+                });
+            }
+        }
+
+        function downloadPWAManifestFile() {
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            const scopeUrl = baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
+            const manifestObj = {
                 id: baseUrl,
-                name: 'MERGESTOCK • Hospital Docente Las Mercedes',
-                short_name: 'MERGESTOCK',
-                description: 'Gestión Inteligente de Insumos de Enfermería • Servicio de Emergencia',
+                name: "MERGESTOCK - Hospital Docente Las Mercedes",
+                short_name: "MERGESTOCK",
+                description: "Gestión Inteligente de Insumos de Enfermería - Servicio de Emergencia",
                 start_url: baseUrl,
-                scope: baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1),
-                display: 'standalone',
-                orientation: 'any',
-                background_color: '#EEF4FA',
-                theme_color: '#173F73',
+                scope: scopeUrl,
+                display: "standalone",
+                orientation: "any",
+                background_color: "#EEF4FA",
+                theme_color: "#173F73",
+                categories: ["medical", "health", "productivity"],
+                prefer_related_applications: false,
                 icons: [
-                    { src: createPngIcon(192), sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-                    { src: createPngIcon(512), sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                    {
+                        src: "https://placehold.co/192x192/173F73/FFFFFF/png?text=MERGESTOCK",
+                        sizes: "192x192",
+                        type: "image/png",
+                        purpose: "any"
+                    },
+                    {
+                        src: "https://placehold.co/512x512/173F73/FFFFFF/png?text=MERGESTOCK",
+                        sizes: "512x512",
+                        type: "image/png",
+                        purpose: "any maskable"
+                    }
+                ],
+                screenshots: [
+                    {
+                        src: "https://placehold.co/1280x720/173F73/FFFFFF/png?text=MERGESTOCK+Emergencia+Las+Mercedes",
+                        sizes: "1280x720",
+                        type: "image/png",
+                        form_factor: "wide",
+                        label: "Panel Principal MERGESTOCK"
+                    },
+                    {
+                        src: "https://placehold.co/720x1280/173F73/FFFFFF/png?text=MERGESTOCK+Movil",
+                        sizes: "720x1280",
+                        type: "image/png",
+                        form_factor: "narrow",
+                        label: "Vista Móvil MERGESTOCK"
+                    }
                 ]
             };
-
-            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-            const manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            manifestLink.href = URL.createObjectURL(blob);
-            document.head.appendChild(manifestLink);
-
-            if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
-                const swCode = `
-                    const CACHE_NAME = 'mergestock-hlm-v1';
-                    self.addEventListener('install', (e) => {
-                        self.skipWaiting();
-                    });
-                    self.addEventListener('activate', (e) => {
-                        e.waitUntil(self.clients.claim());
-                    });
-                    self.addEventListener('fetch', (e) => {
-                        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-                    });
-                    self.addEventListener('notificationclick', (e) => {
-                        e.notification.close();
-                        e.waitUntil(clients.openWindow('${baseUrl}'));
-                    });
-                `;
-                try {
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-                } catch (err) {}
-            }
+            const blob = new Blob([JSON.stringify(manifestObj, null, 2)], { type: 'application/json' });
+            const link = document.createElement('a');
+            link.download = 'manifest.json';
+            link.href = URL.createObjectURL(blob);
+            link.click();
+            showToast('manifest.json descargado. Súbelo junto a index.html en GitHub.', 'success');
         }
 
         function switchAuthTab(tab) {
@@ -3243,9 +3259,29 @@
             showToast(`Solicitud marcada como ${newStatus}`, 'success');
         }
 
+        function openDeleteStaffRequestModal(reqId) {
+            if (!canCurrentUserEdit()) return;
+            const req = state.staffRequests.find(r => r.id === reqId);
+            if (!req) return;
+            document.getElementById('del-staff-req-id').value = req.id;
+            document.getElementById('del-staff-req-confirm-text').textContent = `Se eliminará la solicitud dirigida a ${req.targetName} (CEP ${req.targetCep}) para ${req.area}.`;
+            openModal('modal-delete-staff-request');
+        }
+
+        function confirmDeleteStaffRequest() {
+            if (!canCurrentUserEdit()) return;
+            const id = document.getElementById('del-staff-req-id').value;
+            state.staffRequests = state.staffRequests.filter(r => r.id !== id);
+            saveState();
+            closeModal('modal-delete-staff-request');
+            renderAll();
+            showToast('Solicitud de apoyo eliminada', 'warning');
+        }
+
         function renderStaffRequests() {
             const box = document.getElementById('staff-requests-list');
             if (!box) return;
+            const canEdit = canCurrentUserEdit();
             box.innerHTML = state.staffRequests.map(r => {
                 const isPending = r.status === 'Pendiente';
                 return `
@@ -3267,6 +3303,11 @@
                             ${isPending ? `
                                 <button onclick="updateStaffRequestStatus('${r.id}', 'Confirmada')" class="px-3 py-2 rounded-xl bg-[#1E6FD9] hover:bg-[#185BB5] text-white text-xs font-bold">
                                     Confirmar Cobertura
+                                </button>
+                            ` : ''}
+                            ${canEdit ? `
+                                <button onclick="openDeleteStaffRequestModal('${r.id}')" title="Eliminar solicitud de apoyo" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white border border-red-200 text-xs font-bold transition-all flex items-center gap-1">
+                                    <i class="fa-solid fa-trash-can"></i> Eliminar
                                 </button>
                             ` : ''}
                         </div>
