@@ -859,12 +859,11 @@
                             </div>
                         </div>
                         <div id="staff-requests-list" class="space-y-3"></div>
-                </div>
+                    </div>
 
-                <!-- PANEL DE DETALLE / RESUMEN PARA LA COLEGA SOLICITADA -->
-                <div id="targeted-request-highlight" class="hidden bg-amber-50/90 rounded-2xl p-4 sm:p-5 border-2 border-amber-300 shadow-sm space-y-2"></div>
+                    <div id="targeted-request-highlight" class="hidden bg-amber-50/90 rounded-2xl p-4 sm:p-5 border-2 border-amber-300 shadow-sm space-y-2"></div>
 
-                <div id="admin-users-panel" class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-200 shadow-sm space-y-4">
+                    <div id="admin-users-panel" class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-200 shadow-sm space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                             <div>
                                 <h3 class="text-base font-extrabold text-[#173F73] flex items-center gap-2">
@@ -968,7 +967,7 @@
                 <section id="page-alertas" class="module-page hidden space-y-4 animate-fade-in">
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm">
                         <h2 class="text-lg font-extrabold text-[#173F73]">Alertas y Notificaciones del Servicio</h2>
-                        <p class="text-xs text-slate-500">Stock bajo, insumos agotados, próximos a vencer, equipos inoperativos y solicitudes pendientes.</p>
+                        <p class="text-xs text-slate-500">Solicitudes de cobertura de personal, stock bajo, insumos agotados, próximos a vencer y equipos inoperativos.</p>
                     </div>
                     <div id="full-alerts-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </section>
@@ -2513,6 +2512,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         window.navigateTo = navigateTo;
+
         function toggleMobileDrawer() {
             const drawer = document.getElementById('mobile-drawer');
             if (drawer) drawer.classList.toggle('hidden');
@@ -2650,7 +2650,7 @@
             const dashAlerts = document.getElementById('dashboard-alerts-list');
             if (dashAlerts) {
                 dashAlerts.innerHTML = alerts.slice(0, 4).map(a => `
-                    <div class="p-3 rounded-xl border ${a.borderClass} ${a.bgClass} flex items-center justify-between gap-2 text-xs">
+                    <div onclick="${a.action || "navigateTo('alertas')"}" class="p-3 rounded-xl border ${a.borderClass} ${a.bgClass} flex items-center justify-between gap-2 text-xs cursor-pointer hover:opacity-95 transition-all">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <i class="${a.icon} ${a.textClass} text-sm shrink-0"></i>
                             <div class="truncate">
@@ -2780,7 +2780,7 @@
                                 ${canEdit ? `
                                     <div class="flex gap-1.5">
                                         <button onclick="openEditStockModal('${m.id}')" class="px-2.5 py-1 rounded-lg bg-[#EAF3FF] text-[#1E6FD9] font-bold">Editar stock</button>
-                                        <button onclick="openDeleteMedModal('${m.id}')" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 font-bold"><i class="fa-solid fa-trash-can"></i></button>
+                                        <button onclick="openDeleteMedModal('${m.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 font-bold"><i class="fa-solid fa-trash-can"></i></button>
                                     </div>
                                 ` : `<button onclick="openMedDetailModal('${m.id}')" class="px-3 py-1 rounded-lg bg-slate-100 text-[#173F73] font-bold">Ver ficha</button>`}
                             </div>
@@ -3024,7 +3024,6 @@
             const shift = document.getElementById('rrhh-shift-filter')?.value || 'Todos';
             const canEdit = canCurrentUserEdit();
 
-            // Combinamos el directorio de RR.HH. y los usuarios registrados que no estén ya listados por CEP o nombre
             const combinedDirectory = [...state.staff];
             (state.users || []).forEach(u => {
                 const alreadyInStaff = combinedDirectory.some(s =>
@@ -3349,7 +3348,23 @@
                 `;
 
                 const canRespond = canRespondToRequest(req) && req.status === 'Pendiente';
-// ... existing code ... -->
+                actionsEl.innerHTML = `
+                    ${canRespond ? `
+                        <button type="button" onclick="updateStaffRequestStatus('${req.id}', 'Aceptada'); closeModal('modal-staff-request-detail');" class="px-4 py-2 rounded-xl bg-[#16A34A] hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Aceptar Cobertura</button>
+                        <button type="button" onclick="updateStaffRequestStatus('${req.id}', 'Rechazada'); closeModal('modal-staff-request-detail');" class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold cursor-pointer">Rechazar</button>
+                    ` : ''}
+                    <button type="button" onclick="closeModal('modal-staff-request-detail')" class="px-4 py-2 rounded-xl bg-[#173F73] text-white text-xs font-bold cursor-pointer">Cerrar</button>
+                `;
+                openModal('modal-staff-request-detail');
+            }
+
+            setTimeout(() => {
+                const card = document.getElementById(`staff-req-card-${req.id}`);
+                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 120);
+        }
+        window.viewStaffRequestDetail = viewStaffRequestDetail;
+
         function updateStaffRequestStatus(reqId, newStatus) {
             const req = (state.staffRequests || []).find(r => r.id === reqId);
             if (!req) return;
@@ -3699,6 +3714,26 @@
 
         function buildAlertsList() {
             const alerts = [];
+
+            // Solicitudes de cobertura de personal (prioritarias arriba)
+            (state.staffRequests || []).forEach(req => {
+                const isPending = req.status === 'Pendiente';
+                const isMine = isRequestTargetedToCurrentUser(req);
+                if (isPending || isMine) {
+                    alerts.push({
+                        title: `${isMine ? 'Para ti • ' : ''}${req.targetName} (CEP ${req.targetCep || 'S/N'}) — ${req.area}`,
+                        detail: `${req.id} • Turno: ${req.shift} • Fecha: ${req.date} • ${req.reason}`,
+                        tag: isPending ? `Cobertura (${req.status})` : req.status,
+                        icon: 'fa-solid fa-bell-concierge',
+                        bgClass: isMine ? 'bg-amber-50/90' : 'bg-blue-50/80',
+                        borderClass: isMine ? 'border-amber-300' : 'border-blue-200',
+                        textClass: isMine ? 'text-amber-700' : 'text-[#1E6FD9]',
+                        badgeClass: isMine ? 'bg-amber-200 text-amber-900' : 'bg-[#EAF3FF] text-[#173F73]',
+                        action: `viewStaffRequestDetail('${req.id}')`
+                    });
+                }
+            });
+
             [...(state.medications || []), ...(state.supplies || [])].forEach(item => {
                 const st = getStockStatus(item.stock, item.min);
                 const days = getDaysUntilExpiry(item.exp);
@@ -3759,12 +3794,12 @@
             if (!container) return;
             const alerts = buildAlertsList();
             container.innerHTML = alerts.map(a => `
-                <div class="p-4 rounded-2xl border ${a.borderClass} ${a.bgClass} flex items-center justify-between gap-3 text-xs">
+                <div onclick="${a.action || ''}" class="p-4 rounded-2xl border ${a.borderClass} ${a.bgClass} flex items-center justify-between gap-3 text-xs ${a.action ? 'cursor-pointer hover:opacity-95 transition-all' : ''}">
                     <div class="flex items-center gap-3 min-w-0">
                         <i class="${a.icon} ${a.textClass} text-lg shrink-0"></i>
-                        <div>
-                            <strong class="block text-sm text-slate-900">${a.title}</strong>
-                            <span class="text-slate-600">${a.detail}</span>
+                        <div class="min-w-0">
+                            <strong class="block text-sm text-slate-900 truncate">${a.title}</strong>
+                            <span class="text-slate-600 block">${a.detail}</span>
                         </div>
                     </div>
                     <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${a.badgeClass} shrink-0">${a.tag}</span>
