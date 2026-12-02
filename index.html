@@ -411,6 +411,11 @@
 
                     <!-- Derecha: Insignia Hospital Docente Las Mercedes + Fecha/Hora en vivo -->
                     <div class="flex items-center gap-3 sm:gap-5">
+                        <button type="button" id="cloud-sync-pill" onclick="openCloudConfigModal()" class="flex items-center gap-1.5 bg-white text-slate-600 px-3 py-2 rounded-2xl border border-blue-100 shadow-sm text-xs font-bold hover:border-blue-300 transition-all" title="Clic para configurar o verificar la sincronización en tiempo real entre dispositivos">
+                            <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="cloud-sync-label" class="hidden sm:inline">Sincronizando...</span>
+                        </button>
+
                         <button type="button" id="btn-enable-device-notif" onclick="requestMobileNotificationPermission()" class="flex items-center gap-2 bg-white hover:bg-blue-50 text-[#173F73] px-3 py-2 rounded-2xl border border-blue-200 shadow-sm text-xs font-bold transition-all" title="Activar notificaciones en la pantalla del celular">
                             <i id="notif-bell-icon" class="fa-solid fa-bell text-[#1E6FD9]"></i>
                             <span id="notif-bell-label" class="hidden md:inline">Activar Avisos Celular</span>
@@ -1260,579 +1265,267 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODALES                                                               -->
-    <!-- ===================================================================== -->
-    <!-- MODAL QR PLATAFORMA -->
-    <div id="modal-platform-qr" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-platform-qr')">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <h3 class="text-lg font-extrabold text-[#173F73]">QR de Ingreso • MERGESTOCK</h3>
-            <p class="text-xs text-slate-500 mt-1">Escanea este código QR para ingresar a la plataforma digital del Hospital Docente Las Mercedes.</p>
-            <div class="my-5 p-4 rounded-2xl bg-[#EEF4FA] border border-blue-200 inline-flex flex-col items-center">
-                <div id="modal-qrcode-box" class="bg-white p-2 rounded-xl"></div>
-                <span class="text-[11px] font-extrabold text-[#173F73] mt-2">Servicio de Emergencia</span>
-            </div>
-            <div class="flex gap-2 justify-center">
-                <button onclick="downloadPlatformQR()" class="px-4 py-2.5 rounded-xl bg-[#1E6FD9] text-white text-xs font-bold">Descargar PNG</button>
-                <button onclick="closeModal('modal-platform-qr')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cerrar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL CREAR USUARIO INTERNO -->
-    <div id="modal-create-user" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-create-user')">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <h3 class="text-lg font-extrabold text-[#173F73] mb-4">Crear Nuevo Usuario de Acceso</h3>
-            <form onsubmit="handleAdminCreateUser(event)" class="space-y-3 text-sm">
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Nombre Completo *</label>
-                    <input type="text" id="adm-u-name" required placeholder="Ej. Lic. Pedro Gómez" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Cargo *</label>
-                        <select id="adm-u-role" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                            <option value="Lic. Enfermería">Lic. Enfermería</option>
-                            <option value="Jefa de Guardia">Jefa de Guardia</option>
-                            <option value="Interno/a Enfermería">Interno/a Enfermería</option>
-                            <option value="Químico Farmacéutico">Químico Farmacéutico</option>
-                        </select>
+    <!-- MODAL CONFIGURACIÓN DE NUBE PARA GITHUB PAGES / APK -->
+    <div id="modal-cloud-config" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-cloud-config')">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-blue-100 space-y-4 animate-fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#EAF3FF] text-[#1E6FD9] flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Área *</label>
-                        <select id="adm-u-area" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                            <option value="Servicio de Emergencia">Emergencia</option>
-                            <option value="Jefatura de Emergencia">Jefatura de Emergencia</option>
-                            <option value="Tópico de Trauma Shock">Tópico de Trauma Shock</option>
-                            <option value="Triaje">Triaje</option>
-                            <option value="Tópico de Medicina">Tópico Medicina</option>
-                            <option value="Tópico de cirugía">Tópico Cirugía</option>
-                            <option value="Tópico de Traumatología">Tópico Traumatología</option>
-                            <option value="Tópico de Pediatría">Tópico Pediatría</option>
-                            <option value="Observación varones">Observación Varones</option>
-                            <option value="Observación Mujeres y Ginecobstetricia">Observación Mujeres</option>
-                            <option value="Observación Mixta">Observación Mixta</option>
-                        </select>
+                        <h3 class="font-extrabold text-[#173F73] text-base">Sincronización en Tiempo Real (GitHub y APK)</h3>
+                        <p class="text-xs text-slate-500">Conecta todos los celulares y PCs del Servicio de Emergencia</p>
                     </div>
                 </div>
-                <div class="grid grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">N° CEP *</label>
-                        <input type="text" id="adm-u-cep" required placeholder="098421" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Usuario *</label>
-                        <input type="text" id="adm-u-user" required minlength="3" placeholder="pgomez" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Contraseña *</label>
-                        <input type="text" id="adm-u-pass" required minlength="4" placeholder="123456" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                </div>
-                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[#EEF4FA] border border-blue-200 cursor-pointer text-xs font-bold text-[#173F73]">
-                    <input type="checkbox" id="adm-u-canedit" class="w-4 h-4 rounded text-[#1E6FD9]">
-                    <span>Autorizar permiso de edición de inventario y stock</span>
-                </label>
-                <div class="flex justify-end gap-2 pt-3">
-                    <button type="button" onclick="closeModal('modal-create-user')" class="px-4 py-2 rounded-xl border font-bold text-xs">Cancelar</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-[#16A34A] text-white font-bold text-xs">Guardar Usuario</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL CAMBIAR CONTRASEÑA (PROPIA O RESTABLECER COMO ADMIN) -->
-    <div id="modal-change-password" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-change-password')">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between mb-3">
-                <h3 id="cp-modal-title" class="text-lg font-extrabold text-[#173F73]">Cambiar Contraseña</h3>
-                <button onclick="closeModal('modal-change-password')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <p id="cp-modal-subtitle" class="text-xs text-slate-500 mb-4">Actualiza tu clave de acceso institucional de forma segura.</p>
-
-            <form onsubmit="handleChangePasswordSubmit(event)" class="space-y-3 text-sm">
-                <input type="hidden" id="cp-target-user-id">
-                <div id="cp-current-group">
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Contraseña Actual *</label>
-                    <input type="password" id="cp-current-pass" placeholder="Ingresa tu contraseña actual" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold outline-none focus:ring-2 focus:ring-[#1E6FD9]">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Nueva Contraseña *</label>
-                    <input type="password" id="cp-new-pass" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold outline-none focus:ring-2 focus:ring-[#1E6FD9]">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Confirmar Nueva Contraseña *</label>
-                    <input type="password" id="cp-confirm-pass" required minlength="4" placeholder="Repite la nueva contraseña" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold outline-none focus:ring-2 focus:ring-[#1E6FD9]">
-                </div>
-
-                <div id="cp-error-box" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-700"></div>
-
-                <div class="flex justify-end gap-2 pt-3">
-                    <button type="button" onclick="closeModal('modal-change-password')" class="px-4 py-2.5 rounded-xl border text-xs font-bold">Cancelar</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1E6FD9] hover:bg-[#185BB5] text-white text-xs font-bold shadow">Guardar Nueva Clave</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL EDITAR STOCK DE MEDICAMENTO -->
-    <div id="modal-edit-stock" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-edit-stock')">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between mb-3">
-                <h3 class="text-lg font-extrabold text-[#173F73]">Actualizar Stock Disponible</h3>
-                <button onclick="closeModal('modal-edit-stock')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <p id="edit-stock-med-name" class="text-sm font-bold text-slate-800 mb-1">Medicamento</p>
-            <p id="edit-stock-med-meta" class="text-xs text-slate-500 mb-4">Concentración • Ubicación</p>
-
-            <form onsubmit="submitEditStock(event)" class="space-y-4">
-                <input type="hidden" id="edit-stock-med-id">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Cantidad que queda (Stock) *</label>
-                        <input type="number" id="edit-stock-value" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-blue-300 text-base font-extrabold text-[#173F73] focus:ring-2 focus:ring-[#1E6FD9] outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Stock Mínimo *</label>
-                        <input type="number" id="edit-stock-min" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-bold text-slate-700 outline-none">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Motivo del ajuste</label>
-                    <input type="text" id="edit-stock-reason" placeholder="Ej. Conteo físico de turno / Consumo en tópico" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs">
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('modal-edit-stock')" class="px-4 py-2.5 rounded-xl border text-xs font-bold">Cancelar</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1E6FD9] hover:bg-[#185BB5] text-white text-xs font-bold shadow">Guardar Existencias</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL CONFIRMAR ELIMINACIÓN DE MEDICAMENTO -->
-    <div id="modal-confirm-delete" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-confirm-delete')">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-[#EF4444] flex items-center justify-center text-2xl mb-3">
-                <i class="fa-solid fa-trash-can"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">¿Eliminar medicamento?</h3>
-            <p id="del-med-confirm-text" class="text-xs text-slate-600 mt-1.5">Esta acción quitará el medicamento del catálogo del servicio.</p>
-            <input type="hidden" id="del-med-id">
-            <div class="mt-5 grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="closeModal('modal-confirm-delete')" class="py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancelar</button>
-                <button type="button" onclick="confirmDeleteMedication()" class="py-2.5 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold shadow">Sí, Eliminar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL NUEVO MEDICAMENTO -->
-    <div id="modal-add-med" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-add-med')">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-fade-in max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
-            <h3 class="text-lg font-extrabold text-[#173F73] mb-4">Registrar Nuevo Medicamento</h3>
-            <form onsubmit="addMedication(event)" class="space-y-3 text-sm">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Nombre genérico *</label>
-                        <input type="text" id="f-med-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Concentración *</label>
-                        <input type="text" id="f-med-conc" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Forma farmacéutica *</label>
-                        <input type="text" id="f-med-form" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Presentación *</label>
-                        <input type="text" id="f-med-pres" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Categoría *</label>
-                    <select id="f-med-cat" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                        <option value="Analgésicos y antipiréticos">Analgésicos y antipiréticos</option>
-                        <option value="Antiinflamatorios">Antiinflamatorios</option>
-                        <option value="Antibióticos">Antibióticos</option>
-                        <option value="Antieméticos">Antieméticos</option>
-                        <option value="Antihipertensivos">Antihipertensivos</option>
-                        <option value="Antialérgicos">Antialérgicos</option>
-                        <option value="Corticoides">Corticoides</option>
-                        <option value="Soluciones intravenosas">Soluciones intravenosas</option>
-                        <option value="Medicamentos para emergencias">Medicamentos para emergencias</option>
-                        <option value="Anestésicos y uso especializado">Anestésicos y uso especializado</option>
-                    </select>
-                </div>
-                <div class="grid grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Stock actual *</label>
-                        <input type="number" id="f-med-stock" required value="50" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Stock mínimo *</label>
-                        <input type="number" id="f-med-min" required value="15" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Vencimiento *</label>
-                        <input type="date" id="f-med-exp" required value="2027-08-15" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Ubicación *</label>
-                    <select id="f-med-loc" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                        <option value="Farmacia Emergencia">Farmacia Emergencia</option>
-                        <option value="Coche de Paro">Coche de Paro</option>
-                        <option value="Tópico de Trauma Shock">Tópico de Trauma Shock</option>
-                        <option value="Jefatura de Emergencia">Jefatura de Emergencia</option>
-                        <option value="Triaje">Triaje</option>
-                        <option value="Tópico de Medicina">Tópico de Medicina</option>
-                        <option value="Tópico de cirugía">Tópico de cirugía</option>
-                        <option value="Tópico de Traumatología">Tópico de Traumatología</option>
-                        <option value="Tópico de Pediatría">Tópico de Pediatría</option>
-                        <option value="Observación varones">Observación varones</option>
-                        <option value="Observación Mujeres y Ginecobstetricia">Observación Mujeres y Ginecobstetricia</option>
-                        <option value="Observación Mixta">Observación Mixta</option>
-                    </select>
-                </div>
-                <div class="flex justify-end gap-2 pt-3">
-                    <button type="button" onclick="closeModal('modal-add-med')" class="px-4 py-2 rounded-xl border font-bold text-xs">Cancelar</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-[#1E6FD9] text-white font-bold text-xs">Guardar Medicamento</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL FICHA DETALLADA DEL MEDICAMENTO -->
-    <div id="modal-med-detail" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-med-detail')">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between mb-2">
-                <span id="det-med-cat" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#EAF3FF] text-[#1E6FD9]">Categoría</span>
-                <button onclick="closeModal('modal-med-detail')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <h3 id="det-med-title" class="text-lg font-extrabold text-[#173F73] mb-4">Medicamento</h3>
-            <div id="det-med-specs" class="grid grid-cols-2 gap-3 text-xs bg-[#F8FBFF] p-4 rounded-2xl border border-blue-100 mb-4"></div>
-            <div id="det-med-footer" class="flex justify-end gap-2"></div>
-        </div>
-    </div>
-
-    <!-- MODAL REGISTRAR INSUMO MÉDICO -->
-    <div id="modal-add-supply" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-add-supply')">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <h3 class="text-lg font-extrabold text-[#173F73] mb-4">Registrar Insumo Médico</h3>
-            <form onsubmit="addSupply(event)" class="space-y-3 text-sm">
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Nombre del Insumo *</label>
-                    <input type="text" id="f-sup-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Categoría *</label>
-                    <select id="f-sup-cat" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                        <option value="Protección">Protección</option>
-                        <option value="Inyectables">Inyectables</option>
-                        <option value="Curaciones">Curaciones</option>
-                        <option value="Venoclisis">Venoclisis</option>
-                        <option value="Antisepsia">Antisepsia</option>
-                        <option value="Recolección de muestras">Recolección de muestras</option>
-                        <option value="Sondas">Sondas</option>
-                        <option value="Bioseguridad">Bioseguridad</option>
-                    </select>
-                </div>
-                <div class="grid grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Stock *</label>
-                        <input type="number" id="f-sup-stock" required value="50" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Mínimo *</label>
-                        <input type="number" id="f-sup-min" required value="20" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Vencimiento *</label>
-                        <input type="date" id="f-sup-exp" required value="2028-06-01" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Ubicación *</label>
-                    <input type="text" id="f-sup-loc" required value="Tópico de Trauma Shock" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                </div>
-                <div class="flex justify-end gap-2 pt-3">
-                    <button type="button" onclick="closeModal('modal-add-supply')" class="px-4 py-2 rounded-xl border font-bold text-xs">Cancelar</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-[#16A34A] text-white font-bold text-xs">Guardar Insumo</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL REGISTRAR MANTENIMIENTO DE EQUIPO -->
-    <div id="modal-maint" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-maint')">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <h3 class="text-lg font-extrabold text-[#173F73] mb-4">Registrar Mantenimiento de Equipo</h3>
-            <form onsubmit="addMaintenance(event)" class="space-y-3 text-sm">
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Equipo Médico *</label>
-                    <select id="f-maint-equip" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></select>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Tipo *</label>
-                        <select id="f-maint-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                            <option value="Preventivo">Preventivo</option>
-                            <option value="Correctivo">Correctivo</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Estado resultante *</label>
-                        <select id="f-maint-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                            <option value="Operativo">Operativo</option>
-                            <option value="Inoperativo">Inoperativo</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Detalle técnico *</label>
-                    <input type="text" id="f-maint-desc" required placeholder="Ej. Calibración y limpieza interna" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Responsable *</label>
-                    <input type="text" id="f-maint-resp" required value="Ing. Biomédico / Jefatura" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                </div>
-                <div class="flex justify-end gap-2 pt-3">
-                    <button type="button" onclick="closeModal('modal-maint')" class="px-4 py-2 rounded-xl border font-bold text-xs">Cancelar</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-[#173F73] text-white font-bold text-xs">Guardar Registro</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL PERSONAL (CON CEP Y TELÉFONO PARA NOTIFICACIÓN) -->
-    <div id="modal-add-staff" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-add-staff')">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <h3 class="text-lg font-extrabold text-[#173F73] mb-4">Registrar Lic. en Enfermería</h3>
-            <form onsubmit="addStaff(event)" class="space-y-3 text-sm">
-                <div class="grid grid-cols-3 gap-3">
-                    <div class="col-span-2">
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Nombres y Apellidos *</label>
-                        <input type="text" id="f-st-name" required placeholder="Ej. Lic. Enf. María Rojas" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">N° CEP *</label>
-                        <input type="text" id="f-st-cep" required placeholder="Ej. 084512" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-[#173F73]">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Cargo / Rol *</label>
-                        <select id="f-st-role" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                            <option value="Lic. en Enfermería">Lic. en Enfermería</option>
-                            <option value="Lic. Especialista Emergencias">Lic. Especialista Emergencias</option>
-                            <option value="Jefa de Servicio Emergencia">Jefa de Servicio Emergencia</option>
-                            <option value="Jefa de Guardia">Jefa de Guardia</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Celular / WhatsApp</label>
-                        <input type="tel" id="f-st-phone" placeholder="Ej. 979123456" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Área de Emergencia *</label>
-                    <select id="f-st-area" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                        <option value="Jefatura de Emergencia">Jefatura de Emergencia</option>
-                        <option value="Tópico de Trauma Shock">Tópico de Trauma Shock</option>
-                        <option value="Triaje">Triaje</option>
-                        <option value="Tópico de Traumatología">Tópico de Traumatología</option>
-                        <option value="Tópico de cirugía">Tópico de cirugía</option>
-                        <option value="Tópico de Medicina">Tópico de Medicina</option>
-                        <option value="Tópico de Pediatría">Tópico de Pediatría</option>
-                        <option value="Observación varones">Observación varones</option>
-                        <option value="Observación Mujeres y Ginecobstetricia">Observación Mujeres y Ginecobstetricia</option>
-                        <option value="Observación Mixta">Observación Mixta</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Turno *</label>
-                    <select id="f-st-shift" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                        <option value="Mañana (07:00 - 13:00)">Mañana (07:00 - 13:00)</option>
-                        <option value="Tarde (13:00 - 19:00)">Tarde (13:00 - 19:00)</option>
-                        <option value="Guardia Nocturna (19:00 - 07:00)">Guardia Nocturna (19:00 - 07:00)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Capacitaciones / Especialidad *</label>
-                    <input type="text" id="f-st-cap" required placeholder="Ej. Soporte Vital Avanzado, Trauma Shock" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                </div>
-                <div class="flex justify-end gap-2 pt-3">
-                    <button type="button" onclick="closeModal('modal-add-staff')" class="px-4 py-2 rounded-xl border font-bold text-xs">Cancelar</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-[#1E6FD9] text-white font-bold text-xs">Guardar Colega</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL ELIMINAR ENFERMERA INDIVIDUAL -->
-    <div id="modal-delete-staff" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-delete-staff')">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-[#EF4444] flex items-center justify-center text-2xl mb-3">
-                <i class="fa-solid fa-user-minus"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">¿Eliminar registro de enfermería?</h3>
-            <p id="del-staff-confirm-text" class="text-xs text-slate-600 mt-1.5">Esta acción quitará a la profesional del directorio de Emergencia.</p>
-            <input type="hidden" id="del-staff-id">
-            <div class="mt-5 grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="closeModal('modal-delete-staff')" class="py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancelar</button>
-                <button type="button" onclick="confirmDeleteStaff()" class="py-2.5 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold shadow">Sí, Eliminar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL LIMPIAR TODO EL PERSONAL DE EJEMPLO -->
-    <div id="modal-clear-sample-staff" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-clear-sample-staff')">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-3">
-                <i class="fa-solid fa-broom"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">¿Limpiar personal de ejemplo?</h3>
-            <p class="text-xs text-slate-600 mt-1.5">Se eliminarán las enfermeras precargadas de ejemplo para que puedas registrar únicamente a tu personal real del servicio.</p>
-            <div class="mt-5 grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="closeModal('modal-clear-sample-staff')" class="py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancelar</button>
-                <button type="button" onclick="clearSampleStaff()" class="py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow">Limpiar Lista</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL ELIMINAR SOLICITUD DE COBERTURA / APOYO -->
-    <div id="modal-delete-staff-request" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-delete-staff-request')">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-fade-in" onclick="event.stopPropagation()">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-[#EF4444] flex items-center justify-center text-2xl mb-3">
-                <i class="fa-solid fa-trash-can"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">¿Eliminar solicitud de apoyo?</h3>
-            <p id="del-staff-req-confirm-text" class="text-xs text-slate-600 mt-1.5">Esta acción eliminará permanentemente la solicitud de cobertura seleccionada.</p>
-            <input type="hidden" id="del-staff-req-id">
-            <div class="mt-5 grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="closeModal('modal-delete-staff-request')" class="py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancelar</button>
-                <button type="button" onclick="confirmDeleteStaffRequest()" class="py-2.5 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold shadow">Sí, Eliminar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL SOLICITAR PERSONAL / COBERTURA DE TURNO (CON BÚSQUEDA AUTOMÁTICA POR CEP) -->
-    <div id="modal-staff-request" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-staff-request')">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-fade-in max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between mb-3">
-                <div>
-                    <h3 class="text-lg font-extrabold text-[#173F73]">Solicitar Personal / Cobertura</h3>
-                    <p class="text-xs text-slate-500">Ingresa el <strong>N° CEP</strong> o elige a la colega para vincular sus datos y notificarla.</p>
-                </div>
-                <button onclick="closeModal('modal-staff-request')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <button type="button" onclick="closeModal('modal-cloud-config')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
-            <form onsubmit="submitStaffRequest(event)" class="space-y-3.5 text-sm">
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                    <div class="sm:col-span-5">
-                        <label class="block text-xs font-bold text-slate-600 mb-1">N° CEP de la Colega *</label>
-                        <div class="relative">
-                            <i class="fa-solid fa-id-card absolute left-3 top-1/2 -translate-y-1/2 text-[#1E6FD9] text-xs"></i>
-                            <input type="text" id="req-st-cep" oninput="handleReqCepLookup(this.value)" required placeholder="Ej. 064521"
-                                class="w-full pl-8 pr-3 py-2.5 rounded-xl border border-blue-300 font-extrabold text-[#173F73] focus:ring-2 focus:ring-[#1E6FD9] outline-none">
-                        </div>
-                    </div>
-                    <div class="sm:col-span-7">
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Seleccionar Colega Registrada</label>
-                        <select id="req-st-select" onchange="handleReqStaffSelect(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-700 outline-none">
-                            <option value="">-- Elegir colega o escribir CEP --</option>
-                        </select>
-                    </div>
-                </div>
+            <div class="p-3.5 rounded-2xl bg-[#EEF4FA] border border-blue-200 text-xs text-slate-700 space-y-1.5">
+                <p class="font-extrabold text-[#173F73]">¿Cómo activar la sincronización en GitHub Pages y en el .APK?</p>
+                <ol class="list-decimal pl-4 space-y-1">
+                    <li>Crea tu proyecto gratis en <strong>console.firebase.google.com</strong> (activa <em>Firestore Database</em> en modo prueba y <em>Authentication → Anónimo</em>).</li>
+                    <li>Copia el objeto <code>firebaseConfig</code> de tu app web y pégalo aquí abajo (o dentro de <code>CUSTOM_FIREBASE_CONFIG</code> en <code>index.html</code> antes de subir a GitHub).</li>
+                </ol>
+            </div>
 
-                <!-- Tarjeta de identificación automática al escribir CEP o elegir colega -->
-                <div id="req-cep-preview" class="p-3.5 rounded-2xl bg-[#EEF4FA] border border-blue-200 text-xs">
-                    <span class="text-slate-500"><i class="fa-solid fa-circle-info text-[#1E6FD9] mr-1"></i> Escribe el número de <strong>CEP</strong> para visualizar automáticamente a la colega asignada.</span>
-                </div>
-
+            <form onsubmit="saveCustomFirebaseConfig(event)" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Nombre Completo de la Colega Solicitada *</label>
-                    <input type="text" id="req-st-name" required placeholder="Se autocompleta con el CEP o ingrésalo manualmente"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-800">
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Pega aquí tu bloque <code>firebaseConfig</code> (JSON o texto copiado de Firebase):</label>
+                    <textarea id="cloud-config-textarea" rows="5" placeholder='{"apiKey": "AIzaSy...", "authDomain": "mergestock.firebaseapp.com", "projectId": "mergestock", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}'
+                        class="w-full p-3 rounded-2xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-[#1E6FD9] outline-none"></textarea>
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Área Solicitada (Destino) *</label>
-                        <select id="req-st-area" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold">
-                            <option value="Tópico de Trauma Shock">Tópico de Trauma Shock</option>
-                            <option value="Jefatura de Emergencia">Jefatura de Emergencia</option>
-                            <option value="Triaje">Triaje</option>
-                            <option value="Tópico de Traumatología">Tópico de Traumatología</option>
-                            <option value="Tópico de cirugía">Tópico de cirugía</option>
-                            <option value="Tópico de Medicina">Tópico de Medicina</option>
-                            <option value="Tópico de Pediatría">Tópico de Pediatría</option>
-                            <option value="Observación varones">Observación varones</option>
-                            <option value="Observación Mujeres y Ginecobstetricia">Observación Mujeres y Ginecobstetricia</option>
-                            <option value="Observación Mixta">Observación Mixta</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Turno Requerido *</label>
-                        <select id="req-st-shift" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold">
-                            <option value="Mañana (07:00 - 13:00)">Mañana (07:00 - 13:00)</option>
-                            <option value="Tarde (13:00 - 19:00)">Tarde (13:00 - 19:00)</option>
-                            <option value="Guardia Nocturna (19:00 - 07:00)">Guardia Nocturna (19:00 - 07:00)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Fecha de Guardia *</label>
-                        <input type="date" id="req-st-date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Urgencia *</label>
-                        <select id="req-st-urgency" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
-                            <option value="Urgente">Urgente (Inmediato)</option>
-                            <option value="Normal">Programado / Normal</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Celular Colega</label>
-                        <input type="tel" id="req-st-phone" placeholder="979..." class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Motivo de Solicitud *</label>
-                    <input type="text" id="req-st-reason" required placeholder="Ej. Apoyo clínico en Trauma Shock / Cobertura de guardia"
-                        class="w-full px-3.5 py-2 rounded-xl border border-slate-300">
-                </div>
-
-                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900">
-                    <strong>¿Cómo le llega a la colega?</strong> Al guardar, se activa una <strong>alerta interna</strong> en su sesión de MERGESTOCK (vinculada por su CEP) y podrás enviárselo al instante por <strong>WhatsApp</strong> con el enlace directo.
-                </div>
-
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('modal-staff-request')" class="px-4 py-2.5 rounded-xl border font-bold text-xs">Cancelar</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#16A34A] hover:bg-emerald-700 text-white font-bold text-xs shadow">
-                        <i class="fa-solid fa-paper-plane mr-1"></i> Enviar Solicitud
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button type="button" onclick="clearCustomFirebaseConfig()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 text-xs font-bold">
+                        Desconectar
                     </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeModal('modal-cloud-config')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cerrar</button>
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#1E6FD9] hover:bg-[#185BB5] text-white text-xs font-bold shadow">
+                            <i class="fa-solid fa-plug-circle-check mr-1"></i> Conectar y Sincronizar
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT                                                            -->
+    <!-- JAVASCRIPT + SINCRONIZACIÓN EN TIEMPO REAL ENTRE DISPOSITIVOS         -->
     <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE PARA QUE FUNCIONE EN GITHUB Y APK:
+        // Ejemplo:
+        // const CUSTOM_FIREBASE_CONFIG = {
+        //     apiKey: "AIzaSy...",
+        //     authDomain: "mergestock-hlm.firebaseapp.com",
+        //     projectId: "mergestock-hlm",
+        //     storageBucket: "mergestock-hlm.appspot.com",
+        //     messagingSenderId: "123456789",
+        //     appId: "1:123456789:web:abcdef"
+        // };
+        // =========================================================================
+        const CUSTOM_FIREBASE_CONFIG = null;
+
+        window.CloudSync = {
+            db: null,
+            auth: null,
+            user: null,
+            docRef: null,
+            isReady: false,
+            isApplyingRemote: false,
+            lastKnownRequestIds: new Set(),
+
+            updateBadge(status, text) {
+                const dot = document.getElementById('cloud-sync-dot');
+                const lbl = document.getElementById('cloud-sync-label');
+                const pill = document.getElementById('cloud-sync-pill');
+                if (!dot || !lbl || !pill) return;
+                if (status === 'online') {
+                    dot.className = 'w-2 h-2 rounded-full bg-[#16A34A]';
+                    lbl.textContent = text || 'En vivo (Multi-equipo)';
+                    pill.className = 'flex items-center gap-1.5 bg-emerald-50 text-emerald-800 px-3 py-2 rounded-2xl border border-emerald-200 shadow-sm text-xs font-bold hover:border-emerald-400 transition-all';
+                } else if (status === 'offline') {
+                    dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+                    lbl.textContent = text || 'Modo Local (Configurar Nube)';
+                    pill.className = 'flex items-center gap-1.5 bg-amber-50/80 text-amber-900 px-3 py-2 rounded-2xl border border-amber-200 shadow-sm text-xs font-bold hover:border-amber-400 transition-all';
+                }
+            },
+
+            resolveConfig() {
+                if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey) {
+                    return CUSTOM_FIREBASE_CONFIG;
+                }
+                try {
+                    const savedCustom = localStorage.getItem('mergestock_custom_firebase_cfg');
+                    if (savedCustom) {
+                        const parsed = JSON.parse(savedCustom);
+                        if (parsed && parsed.apiKey) return parsed;
+                    }
+                } catch (e) {}
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                }
+                return null;
+            },
+
+            async init() {
+                try {
+                    const firebaseConfig = this.resolveConfig();
+                    if (!firebaseConfig) {
+                        this.updateBadge('offline', 'Modo Local (Conectar Nube)');
+                        return;
+                    }
+                    const appId = typeof __app_id !== 'undefined' ? __app_id : 'mergestock-hlm';
+
+                    const app = initializeApp(firebaseConfig);
+                    this.auth = getAuth(app);
+                    this.db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await signInWithCustomToken(this.auth, __initial_auth_token);
+                        this.user = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(this.auth);
+                        this.user = cred.user;
+                    }
+
+                    if (!this.user) return;
+
+                    this.docRef = doc(this.db, 'artifacts', appId, 'public', 'data', 'mergestock_shared', 'hospital_las_mercedes');
+                    this.isReady = true;
+                    this.updateBadge('online', 'En vivo (Multi-equipo)');
+
+                    if (Array.isArray(window.state?.staffRequests)) {
+                        window.state.staffRequests.forEach(r => this.lastKnownRequestIds.add(r.id));
+                    }
+
+                    onSnapshot(this.docRef, (snap) => {
+                        if (!snap.exists()) {
+                            this.pushState(window.state);
+                            return;
+                        }
+                        const remote = snap.data();
+                        if (!remote || !window.state) return;
+
+                        this.isApplyingRemote = true;
+                        try {
+                            const incomingReqs = Array.isArray(remote.staffRequests) ? remote.staffRequests : [];
+                            const newlyArrived = incomingReqs.filter(r => r.status === 'Pendiente' && !this.lastKnownRequestIds.has(r.id));
+                            incomingReqs.forEach(r => this.lastKnownRequestIds.add(r.id));
+
+                            window.state.users = Array.isArray(remote.users) && remote.users.length ? remote.users : window.state.users;
+                            window.state.medications = Array.isArray(remote.medications) ? remote.medications : window.state.medications;
+                            window.state.supplies = Array.isArray(remote.supplies) ? remote.supplies : window.state.supplies;
+                            window.state.equipment = Array.isArray(remote.equipment) ? remote.equipment : window.state.equipment;
+                            window.state.maintenance = Array.isArray(remote.maintenance) ? remote.maintenance : window.state.maintenance;
+                            window.state.staff = Array.isArray(remote.staff) ? remote.staff : window.state.staff;
+                            window.state.staffRequests = incomingReqs;
+                            window.state.requests = Array.isArray(remote.requests) ? remote.requests : window.state.requests;
+                            window.state.movements = Array.isArray(remote.movements) ? remote.movements : window.state.movements;
+
+                            if (typeof window.renderAll === 'function') {
+                                window.renderAll();
+                            }
+
+                            if (newlyArrived.length > 0) {
+                                const latest = newlyArrived[0];
+                                if (typeof window.triggerDeviceScreenNotification === 'function') {
+                                    window.triggerDeviceScreenNotification(
+                                        `🚨 Nueva Solicitud • CEP ${latest.targetCep}`,
+                                        `${latest.targetName}: apoyo en ${latest.area} (${latest.shift}) el ${latest.date}.`,
+                                        `remote-req-${latest.id}`
+                                    );
+                                }
+                                if (typeof window.showToast === 'function') {
+                                    window.showToast(`Nueva solicitud sincronizada para ${latest.targetName} (CEP ${latest.targetCep})`, 'info');
+                                }
+                            }
+                        } finally {
+                            this.isApplyingRemote = false;
+                        }
+                    }, (err) => {
+                        console.warn('Error en sincronización en vivo:', err);
+                        this.updateBadge('offline', 'Sin conexión nube');
+                    });
+                } catch (err) {
+                    console.warn('Iniciando en modo local:', err);
+                    this.updateBadge('offline', 'Modo Local (Conectar Nube)');
+                }
+            },
+
+            async pushState(currentState) {
+                if (!this.isReady || !this.user || !this.docRef || this.isApplyingRemote) return;
+                try {
+                    if (Array.isArray(currentState.staffRequests)) {
+                        currentState.staffRequests.forEach(r => this.lastKnownRequestIds.add(r.id));
+                    }
+                    await setDoc(this.docRef, {
+                        users: currentState.users || [],
+                        medications: currentState.medications || [],
+                        supplies: currentState.supplies || [],
+                        equipment: currentState.equipment || [],
+                        maintenance: currentState.maintenance || [],
+                        staff: currentState.staff || [],
+                        staffRequests: currentState.staffRequests || [],
+                        requests: currentState.requests || [],
+                        movements: currentState.movements || [],
+                        updatedAt: Date.now()
+                    });
+                } catch (err) {
+                    console.warn('No se pudo sincronizar cambio en la nube:', err);
+                }
+            }
+        };
+
+        window.openCloudConfigModal = function() {
+            const ta = document.getElementById('cloud-config-textarea');
+            if (ta) {
+                const existing = localStorage.getItem('mergestock_custom_firebase_cfg') || '';
+                ta.value = existing;
+            }
+            if (typeof window.openModal === 'function') window.openModal('modal-cloud-config');
+        };
+
+        window.saveCustomFirebaseConfig = async function(e) {
+            e.preventDefault();
+            const raw = (document.getElementById('cloud-config-textarea')?.value || '').trim();
+            try {
+                // Permite pegar tanto JSON puro como el fragmento JS "const firebaseConfig = { ... };"
+                const cleaned = raw
+                    .replace(/^[^{]*/, '')
+                    .replace(/;?\s*$/, '')
+                    .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+                    .replace(/'/g, '"');
+                const parsed = JSON.parse(cleaned);
+                if (!parsed.apiKey || !parsed.projectId) {
+                    throw new Error('Faltan apiKey o projectId');
+                }
+                localStorage.setItem('mergestock_custom_firebase_cfg', JSON.stringify(parsed));
+                if (typeof window.closeModal === 'function') window.closeModal('modal-cloud-config');
+                if (typeof window.showToast === 'function') window.showToast('Configuración guardada. Conectando en vivo...', 'success');
+                await window.CloudSync.init();
+            } catch (err) {
+                if (typeof window.showToast === 'function') window.showToast('Formato inválido. Pega el bloque { apiKey: "...", projectId: "..." } de Firebase.', 'error');
+            }
+        };
+
+        window.clearCustomFirebaseConfig = function() {
+            localStorage.removeItem('mergestock_custom_firebase_cfg');
+            if (typeof window.closeModal === 'function') window.closeModal('modal-cloud-config');
+            if (typeof window.showToast === 'function') window.showToast('Configuración desconectada. Recarga para volver a modo local.', 'info');
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => window.CloudSync.init(), 150);
+        });
+    </script>
+
     <script>
         const INITIAL_USERS = [
             { id: "u-admin", fullName: "Jefa de Emergencia - Admin", cep: "054120", role: "Jefa de Servicio / Admin", systemRole: "admin", canEdit: true, area: "Jefatura de Emergencia", username: "admin", password: "mercedes2026" },
@@ -2313,11 +2006,15 @@
             try {
                 localStorage.setItem('mergestock_hlm_state_v4', JSON.stringify(state));
             } catch (e) {}
+            if (window.CloudSync && typeof window.CloudSync.pushState === 'function') {
+                window.CloudSync.pushState(state);
+            }
         }
 
         function resetDemoData() {
             localStorage.removeItem('mergestock_hlm_state_v4');
             loadState();
+            saveState();
             renderAll();
             showToast('Datos institucionales restaurados correctamente', 'info');
         }
