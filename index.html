@@ -1318,19 +1318,16 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // =========================================================================
-        // PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE PARA QUE FUNCIONE EN GITHUB Y APK:
-        // Ejemplo:
-        // const CUSTOM_FIREBASE_CONFIG = {
-        //     apiKey: "AIzaSy...",
-        //     authDomain: "mergestock-hlm.firebaseapp.com",
-        //     projectId: "mergestock-hlm",
-        //     storageBucket: "mergestock-hlm.appspot.com",
-        //     messagingSenderId: "123456789",
-        //     appId: "1:123456789:web:abcdef"
-        // };
-        // =========================================================================
-        const CUSTOM_FIREBASE_CONFIG = null;
+        // Configuración oficial de Firebase vinculada a mergestock-las-mercedes
+        const CUSTOM_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyAdiVRrpVsWgUoPOx9HKJoKdXc2uXwvtEE",
+            authDomain: "mergestock-las-mercedes.firebaseapp.com",
+            projectId: "mergestock-las-mercedes",
+            storageBucket: "mergestock-las-mercedes.firebasestorage.app",
+            messagingSenderId: "1094842546312",
+            appId: "1:1094842546312:web:35d888a2a413034991c73d",
+            measurementId: "G-41YYCF5E4G"
+        };
 
         window.CloudSync = {
             db: null,
