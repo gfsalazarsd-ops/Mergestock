@@ -66,7 +66,6 @@
         }
         .animate-fade-in { animation: fadeIn 0.22s ease-out forwards; }
 
-        /* Gráfico tipo dona dinámico mediante conic-gradient */
         .donut-ring {
             width: 156px;
             height: 156px;
@@ -112,11 +111,10 @@
     <!-- ===================================================================== -->
     <div id="login-screen" class="min-h-screen bg-gradient-to-br from-[#102D54] via-[#173F73] to-[#1E6FD9] flex items-center justify-center p-4 sm:p-6">
         <div class="w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-white/20 animate-fade-in">
-            
+
             <!-- Columna Izquierda: Login y Registro de Usuarios -->
             <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between">
                 <div>
-                    <!-- Marca MERGESTOCK + Hospital Docente Las Mercedes -->
                     <div class="flex items-center gap-3.5 mb-5">
                         <div class="w-14 h-14 rounded-2xl bg-[#173F73] flex items-center justify-center shadow-lg shrink-0">
                             <svg class="w-9 h-9 text-white" viewBox="0 0 64 64" fill="none">
@@ -135,7 +133,6 @@
                         </div>
                     </div>
 
-                    <!-- Pestañas: Iniciar Sesión / Crear Usuario -->
                     <div class="grid grid-cols-2 p-1 bg-[#EEF4FA] rounded-2xl mb-5 border border-blue-100">
                         <button type="button" id="tab-btn-login" onclick="switchAuthTab('login')"
                             class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#173F73] text-white shadow-sm transition-all">
@@ -159,7 +156,7 @@
                                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Usuario</label>
                                 <div class="relative">
                                     <i class="fa-solid fa-user-nurse absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                    <input type="text" id="login-user" required placeholder="Ej. enfermeria.hm"
+                                    <input type="text" id="login-user" required placeholder="Ej. admin"
                                         class="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-300 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-[#1E6FD9] outline-none">
                                 </div>
                             </div>
@@ -186,7 +183,6 @@
                             </button>
                         </form>
 
-                        <!-- Acceso discreto como Invitado sin exponer credenciales -->
                         <div class="p-3.5 rounded-2xl bg-[#EEF4FA] border border-blue-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                             <div class="text-xs">
                                 <span class="font-bold text-[#173F73] block"><i class="fa-solid fa-eye text-[#1E6FD9] mr-1"></i> Consulta Rápida del Servicio</span>
@@ -198,7 +194,7 @@
                         </div>
                     </div>
 
-                    <!-- VISTA B: FORMULARIO CREAR NUEVO USUARIO Y CONTRASEÑA -->
+                    <!-- VISTA B: FORMULARIO CREAR NUEVO USUARIO -->
                     <div id="auth-view-register" class="hidden space-y-3.5">
                         <div>
                             <h2 class="text-lg font-extrabold text-slate-900">Registrar Nuevo Usuario</h2>
@@ -273,7 +269,7 @@
                 </div>
             </div>
 
-            <!-- Columna Derecha: Código QR Oficial de Ingreso a la Plataforma -->
+            <!-- Columna Derecha: Código QR Oficial -->
             <div class="lg:col-span-5 bg-[#EEF4FA] p-6 sm:p-9 border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col items-center justify-center text-center">
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#1E6FD9] border border-blue-200 text-xs font-extrabold mb-3 shadow-sm">
                     <i class="fa-solid fa-qrcode"></i> Acceso Rápido QR
@@ -308,10 +304,9 @@
     <!-- ===================================================================== -->
     <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
 
-        <!-- BARRA LATERAL IZQUIERDA (#173F73 ESTILO MERGESTOCK) -->
+        <!-- BARRA LATERAL IZQUIERDA -->
         <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#173F73] text-white z-30 shadow-xl justify-between">
             <div class="flex flex-col flex-1 min-h-0">
-                <!-- Logo MERGESTOCK -->
                 <div class="px-5 pt-6 pb-5 text-center border-b border-white/10">
                     <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 flex items-center justify-center mb-2.5 shadow-inner">
                         <svg class="w-11 h-11 text-white" viewBox="0 0 64 64" fill="none">
@@ -325,7 +320,6 @@
                     </p>
                 </div>
 
-                <!-- Menú de Navegación -->
                 <nav id="desktop-nav" class="flex-1 px-3 py-3 space-y-1 overflow-y-auto no-scrollbar text-[13px]">
                     <button onclick="navigateTo('dashboard')" data-page="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold bg-[#1E6FD9] text-white shadow-sm transition-all">
                         <i class="fa-solid fa-house w-4 text-center"></i> <span>Inicio</span>
@@ -361,7 +355,6 @@
                 </nav>
             </div>
 
-            <!-- Tarjeta Inferior de Perfil Dinámico + Cambiar Clave + Cerrar Sesión -->
             <div class="p-3.5 border-t border-white/10 space-y-2 bg-[#133561]">
                 <div class="bg-[#1D4E89]/70 rounded-2xl p-3 text-center border border-white/10">
                     <div class="w-12 h-12 mx-auto rounded-full bg-white text-[#173F73] flex items-center justify-center text-xl shadow mb-1.5">
@@ -385,10 +378,8 @@
         <!-- CONTENEDOR DERECHO -->
         <div class="flex-1 lg:pl-64 flex flex-col min-h-screen pb-20 lg:pb-6">
 
-            <!-- ENCABEZADO SUPERIOR ESTILO MERGESTOCK -->
             <header class="sticky top-0 z-20 bg-[#EEF4FA]/95 backdrop-blur-md border-b border-blue-200/60 px-4 sm:px-7 py-3.5">
                 <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-                    <!-- Izquierda: Menú + Saludo -->
                     <div class="flex items-center gap-3.5">
                         <button onclick="toggleMobileDrawer()" class="p-2.5 rounded-xl bg-white text-[#173F73] shadow-sm border border-blue-100 hover:bg-blue-50">
                             <i class="fa-solid fa-bars text-lg"></i>
@@ -409,7 +400,6 @@
                         </div>
                     </div>
 
-                    <!-- Derecha: Insignia Hospital Docente Las Mercedes + Fecha/Hora en vivo -->
                     <div class="flex items-center gap-3 sm:gap-5">
                         <button type="button" id="cloud-sync-pill" onclick="openCloudConfigModal()" class="flex items-center gap-1.5 bg-white text-slate-600 px-3 py-2 rounded-2xl border border-blue-100 shadow-sm text-xs font-bold hover:border-blue-300 transition-all" title="Clic para configurar o verificar la sincronización en tiempo real entre dispositivos">
                             <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -434,26 +424,20 @@
                         <div class="flex items-center gap-2.5 bg-white px-3.5 py-2 rounded-2xl border border-blue-100 shadow-sm text-xs">
                             <i class="fa-regular fa-calendar text-[#173F73] text-base"></i>
                             <div class="leading-tight">
-                                <span id="live-date" class="block font-extrabold text-slate-800">01/12/2026</span>
-                                <span id="live-time" class="block text-[11px] font-semibold text-slate-500">01:10 a. m.</span>
+                                <span id="live-date" class="block font-extrabold text-slate-800">02/12/2026</span>
+                                <span id="live-time" class="block text-[11px] font-semibold text-slate-500">03:15 p. m.</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </header>
 
-            <!-- CONTENIDO PRINCIPAL -->
             <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-7 pt-5 space-y-5">
 
-                <!-- BANNER DE NOTIFICACIÓN DE SOLICITUD DE COBERTURA PARA LA COLEGA LOGUEADA -->
                 <div id="colleague-request-banner" class="hidden bg-gradient-to-r from-[#173F73] to-[#1E6FD9] text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-blue-300/40 animate-fade-in"></div>
 
-                <!-- ========================================================= -->
-                <!-- MÓDULO 1: INICIO - PANEL PRINCIPAL                        -->
-                <!-- ========================================================= -->
+                <!-- MÓDULO 1: INICIO -->
                 <section id="page-dashboard" class="module-page space-y-5 animate-fade-in">
-
-                    <!-- FILA 1: 4 TARJETAS KPI SUPERIORES -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                         <div onclick="navigateTo('insumos')" class="bg-white rounded-2xl p-5 shadow-sm border border-blue-100/80 hover:border-blue-300 cursor-pointer transition-all flex items-center gap-4">
                             <div class="w-14 h-14 rounded-2xl bg-[#EAF3FF] text-[#1E6FD9] flex items-center justify-center text-2xl shrink-0">
@@ -513,7 +497,6 @@
                         </div>
                     </div>
 
-                    <!-- FILA 2: RESUMEN DE INVENTARIO (DONA) + ALERTAS IMPORTANTES -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                         <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-blue-100/80">
                             <div class="flex items-center justify-between mb-4">
@@ -569,7 +552,6 @@
                         </div>
                     </div>
 
-                    <!-- FILA 3: ÚLTIMOS MOVIMIENTOS + ACCESO RÁPIDO QR -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                         <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-blue-100/80">
                             <div class="flex items-center justify-between mb-3">
@@ -620,7 +602,6 @@
                         </div>
                     </div>
 
-                    <!-- INDICADORES DETALLADOS DEL SERVICIO (MÓDULO 1 DEL PDF) -->
                     <div class="bg-white rounded-2xl p-5 shadow-sm border border-blue-100/80">
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="text-sm font-extrabold text-[#173F73]">Indicadores Detallados del Servicio de Emergencia</h3>
@@ -660,7 +641,6 @@
                         </div>
                     </div>
 
-                    <!-- BANNER INFERIOR CON LEMA DE LA IMAGEN -->
                     <div class="bg-white/90 rounded-2xl py-3.5 px-5 border border-blue-100 shadow-sm flex items-center justify-center gap-2 text-center">
                         <span class="w-6 h-6 rounded-full bg-emerald-100 text-[#16A34A] flex items-center justify-center text-xs">
                             <i class="fa-solid fa-shield-heart"></i>
@@ -672,9 +652,7 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- MÓDULO 2: MEDICAMENTOS (10 CATEGORÍAS DEL PDF)            -->
-                <!-- ========================================================= -->
+                <!-- MÓDULO 2: MEDICAMENTOS -->
                 <section id="page-medicamentos" class="module-page hidden space-y-4 animate-fade-in">
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
@@ -686,7 +664,6 @@
                         </button>
                     </div>
 
-                    <!-- Aviso discreto cuando el usuario está en Modo Solo Lectura -->
                     <div id="med-readonly-banner" class="hidden p-3.5 rounded-2xl bg-[#EAF3FF] border border-blue-200 text-xs text-[#173F73] flex items-center gap-2.5">
                         <i class="fa-solid fa-eye text-[#1E6FD9] text-base"></i>
                         <span><strong>Modo Solo Lectura y Búsqueda:</strong> Puedes consultar todo el catálogo, filtrar por categoría y verificar stock o ubicación. Para modificar existencias o eliminar fármacos solicita permiso al Administrador.</span>
@@ -735,7 +712,6 @@
                             </div>
                         </div>
 
-                        <!-- VISTA TABLA DETALLADA (POR DEFECTO, SIN IMÁGENES) -->
                         <div id="med-table-wrapper" class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
@@ -754,14 +730,11 @@
                             </table>
                         </div>
 
-                        <!-- VISTA TARJETAS LIMPIAS (SIN IMÁGENES DE CAJAS) -->
                         <div id="med-catalog-grid" class="hidden p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-[#F8FAFC]"></div>
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- MÓDULO 3: INSUMOS MÉDICOS                                 -->
-                <!-- ========================================================= -->
+                <!-- MÓDULO 3: INSUMOS MÉDICOS -->
                 <section id="page-insumos" class="module-page hidden space-y-4 animate-fade-in">
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
@@ -776,9 +749,7 @@
                     <div id="supplies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- MÓDULO 4: MATERIALES Y EQUIPOS MÉDICOS                    -->
-                <!-- ========================================================= -->
+                <!-- MÓDULO 4: MATERIALES Y EQUIPOS MÉDICOS -->
                 <section id="page-equipos" class="module-page hidden space-y-4 animate-fade-in">
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
@@ -809,11 +780,8 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- MÓDULO 5: RECURSOS HUMANOS + GESTIÓN DE USUARIOS          -->
-                <!-- ========================================================= -->
+                <!-- MÓDULO 5: RR.HH. Y USUARIOS -->
                 <section id="page-rrhh" class="module-page hidden space-y-5 animate-fade-in">
-                    <!-- Subsección A: Licenciados en Enfermería por turnos y áreas -->
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <h2 class="text-lg font-extrabold text-[#173F73]">Recursos Humanos • Licenciados en Enfermería</h2>
@@ -859,7 +827,6 @@
                         </select>
                     </div>
 
-                    <!-- Barra rápida para limpiar datos de ejemplo si el Admin/Editor desea cargar solo su personal real -->
                     <div id="rrhh-admin-bar" class="edit-only-control bg-[#EEF4FA] border border-blue-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#173F73]">
                         <div class="flex items-center gap-2.5">
                             <i class="fa-solid fa-id-card-clip text-[#1E6FD9] text-base"></i>
@@ -872,7 +839,6 @@
 
                     <div id="rrhh-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-                    <!-- Subsección B: Bandeja de Solicitudes y Cobertura de Personal (con CEP y Notificación a Colega) -->
                     <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-200 shadow-sm space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                             <div>
@@ -892,11 +858,9 @@
                                 </button>
                             </div>
                         </div>
-
                         <div id="staff-requests-list" class="space-y-3"></div>
                     </div>
 
-                    <!-- Subsección C: Panel Exclusivo de Administración de Usuarios y Permisos -->
                     <div id="admin-users-panel" class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-200 shadow-sm space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                             <div>
@@ -927,9 +891,7 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- MÓDULO 6: INVENTARIO Y ABASTECIMIENTO                     -->
-                <!-- ========================================================= -->
+                <!-- MÓDULO 6: INVENTARIO Y MOVIMIENTOS -->
                 <section id="page-inventario" class="module-page hidden space-y-4 animate-fade-in">
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm">
                         <h2 class="text-lg font-extrabold text-[#173F73]">Inventario y Abastecimiento</h2>
@@ -999,9 +961,7 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- MÓDULO 7: ALERTAS Y NOTIFICACIONES                        -->
-                <!-- ========================================================= -->
+                <!-- MÓDULO 7: ALERTAS -->
                 <section id="page-alertas" class="module-page hidden space-y-4 animate-fade-in">
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm">
                         <h2 class="text-lg font-extrabold text-[#173F73]">Alertas y Notificaciones del Servicio</h2>
@@ -1010,9 +970,7 @@
                     <div id="full-alerts-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- MÓDULO 8: ESTADÍSTICAS Y REPORTES                         -->
-                <!-- ========================================================= -->
+                <!-- MÓDULO 8: REPORTES -->
                 <section id="page-estadisticas" class="module-page hidden space-y-4 animate-fade-in">
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
@@ -1091,9 +1049,7 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- MÓDULO 9: CONSULTA DE DISPONIBILIDAD                      -->
-                <!-- ========================================================= -->
+                <!-- MÓDULO 9: CONSULTA DISPONIBILIDAD -->
                 <section id="page-consulta" class="module-page hidden space-y-4 animate-fade-in">
                     <div class="bg-[#173F73] rounded-2xl p-6 text-white shadow-md">
                         <h2 class="text-lg sm:text-xl font-extrabold">Consulta Inmediata de Disponibilidad</h2>
@@ -1126,9 +1082,7 @@
                     <div id="consulta-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- MÓDULO 10: CALCULADORA DE MEDICAMENTOS                    -->
-                <!-- ========================================================= -->
+                <!-- MÓDULO 10: CALCULADORA DOSIS -->
                 <section id="page-calculadora" class="module-page hidden space-y-5 animate-fade-in">
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm flex items-center gap-3">
                         <div class="w-11 h-11 rounded-xl bg-[#EAF3FF] text-[#1E6FD9] flex items-center justify-center text-xl">
@@ -1216,7 +1170,7 @@
             </main>
         </div>
 
-        <!-- BARRA INFERIOR MÓVIL TIPO APP -->
+        <!-- BARRA INFERIOR MÓVIL -->
         <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 grid grid-cols-5 h-16 shadow-lg">
             <button onclick="navigateTo('dashboard')" class="flex flex-col items-center justify-center text-[#173F73] font-bold text-[10px] gap-1">
                 <i class="fa-solid fa-house text-base"></i><span>Inicio</span>
@@ -1265,7 +1219,7 @@
         </div>
     </div>
 
-    <!-- MODAL CONFIGURACIÓN DE NUBE PARA GITHUB PAGES / APK -->
+    <!-- MODAL CONFIGURACIÓN DE NUBE -->
     <div id="modal-cloud-config" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-cloud-config')">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-blue-100 space-y-4 animate-fade-in" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1307,9 +1261,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODALES COMPLETOS DEL SISTEMA                                         -->
-    <!-- ===================================================================== -->
+    <!-- MODALES -->
     <div id="modal-platform-qr" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-platform-qr')">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-blue-100 animate-fade-in" onclick="event.stopPropagation()">
             <span class="px-3 py-1 rounded-full bg-[#EAF3FF] text-[#1E6FD9] text-xs font-extrabold">QR Acceso Invitado</span>
@@ -1704,7 +1656,6 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta visual en vivo de la colega encontrada por CEP -->
                 <div id="req-cep-preview" class="p-3 rounded-2xl bg-[#EEF4FA] border border-blue-200 text-xs">
                     <span class="text-slate-500"><i class="fa-solid fa-circle-info text-[#1E6FD9] mr-1"></i> Escribe el número de <strong>CEP</strong> para visualizar automáticamente a la colega asignada.</span>
                 </div>
@@ -1776,14 +1727,13 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT + SINCRONIZACIÓN EN TIEMPO REAL ENTRE DISPOSITIVOS         -->
+    <!-- FIREBASE CLOUD SYNC (mergestock-las-mercedes)                         -->
     <!-- ===================================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Configuración oficial de Firebase vinculada a mergestock-las-mercedes
         const CUSTOM_FIREBASE_CONFIG = {
             apiKey: "AIzaSyAdiVRrpVsWgUoPOx9HKJoKdXc2uXwvtEE",
             authDomain: "mergestock-las-mercedes.firebaseapp.com",
@@ -1812,9 +1762,9 @@
                     dot.className = 'w-2 h-2 rounded-full bg-[#16A34A]';
                     lbl.textContent = text || 'En vivo (Multi-equipo)';
                     pill.className = 'flex items-center gap-1.5 bg-emerald-50 text-emerald-800 px-3 py-2 rounded-2xl border border-emerald-200 shadow-sm text-xs font-bold hover:border-emerald-400 transition-all';
-                } else if (status === 'offline') {
+                } else {
                     dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-                    lbl.textContent = text || 'Modo Local (Configurar Nube)';
+                    lbl.textContent = text || 'Modo Local (Conectar Nube)';
                     pill.className = 'flex items-center gap-1.5 bg-amber-50/80 text-amber-900 px-3 py-2 rounded-2xl border border-amber-200 shadow-sm text-xs font-bold hover:border-amber-400 transition-all';
                 }
             },
@@ -1830,9 +1780,6 @@
                 if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey) {
                     return CUSTOM_FIREBASE_CONFIG;
                 }
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-                }
                 return null;
             },
 
@@ -1844,7 +1791,6 @@
                         return;
                     }
                     const appId = typeof __app_id !== 'undefined' ? __app_id : 'mergestock-hlm';
-
                     const app = initializeApp(firebaseConfig);
                     this.auth = getAuth(app);
                     this.db = getFirestore(app);
@@ -1948,8 +1894,7 @@
         window.openCloudConfigModal = function() {
             const ta = document.getElementById('cloud-config-textarea');
             if (ta) {
-                const existing = localStorage.getItem('mergestock_custom_firebase_cfg') || '';
-                ta.value = existing;
+                ta.value = localStorage.getItem('mergestock_custom_firebase_cfg') || '';
             }
             if (typeof window.openModal === 'function') window.openModal('modal-cloud-config');
         };
@@ -1987,6 +1932,9 @@
         });
     </script>
 
+    <!-- ===================================================================== -->
+    <!-- LÓGICA PRINCIPAL DE LA APLICACIÓN                                     -->
+    <!-- ===================================================================== -->
     <script>
         const INITIAL_USERS = [
             { id: "u-admin", fullName: "Jefa de Emergencia - Admin", cep: "054120", role: "Jefa de Servicio / Admin", systemRole: "admin", canEdit: true, area: "Jefatura de Emergencia", username: "admin", password: "mercedes2026" },
@@ -2148,7 +2096,8 @@
             { date: "30/11/2026", type: "Entrada", product: "Suero fisiológico 0,9%", qty: "+30", rawQty: 30, user: "Farmacia Central" }
         ];
 
-        let state = {};
+        window.state = {};
+        let state = window.state;
         let currentUser = null;
 
         function isCurrentUserAdmin() {
@@ -2169,7 +2118,6 @@
                 if (!AudioCtx) return;
                 const ctx = new AudioCtx();
                 const now = ctx.currentTime;
-
                 [880, 1174.66].forEach((freq, idx) => {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
@@ -2191,7 +2139,6 @@
             const icon = document.getElementById('notif-bell-icon');
             const label = document.getElementById('notif-bell-label');
             if (!btn || !('Notification' in window)) return;
-
             if (Notification.permission === 'granted') {
                 btn.className = 'flex items-center gap-2 bg-emerald-50 text-emerald-800 px-3 py-2 rounded-2xl border border-emerald-200 shadow-sm text-xs font-bold transition-all';
                 if (icon) icon.className = 'fa-solid fa-bell text-[#16A34A]';
@@ -2212,7 +2159,6 @@
                 const permission = await Notification.requestPermission();
                 updateNotificationButtonUI();
                 if (permission === 'granted') {
-                    playClinicalNotificationChime();
                     triggerDeviceScreenNotification(
                         'MERGESTOCK • Avisos Activados',
                         'Recibirás alertas en la pantalla del celular cuando se solicite cobertura o apoyo en Emergencia.',
@@ -2227,40 +2173,25 @@
             }
         }
 
-        function triggerDeviceScreenNotification(title, body, tag = 'mergestock-alert') {
+        window.triggerDeviceScreenNotification = function(title, body, tag = 'mergestock-alert') {
             playClinicalNotificationChime();
             if (!('Notification' in window) || Notification.permission !== 'granted') {
                 return;
             }
             const iconUrl = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23173F73'/%3E%3Cpath d='M29 18H35V29H46V35H35V46H29V35H18V29H29V18Z' fill='%23ffffff'/%3E%3C/svg%3E";
-            const options = {
-                body,
-                icon: iconUrl,
-                badge: iconUrl,
-                tag,
-                vibrate: [250, 120, 250],
-                requireInteraction: true
-            };
+            const options = { body, icon: iconUrl, badge: iconUrl, tag, vibrate: [250, 120, 250], requireInteraction: true };
 
             if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
                 navigator.serviceWorker.ready.then(reg => {
-                    reg.showNotification(title, options).catch(() => {
-                        new Notification(title, options);
-                    });
-                }).catch(() => {
-                    new Notification(title, options);
-                });
+                    reg.showNotification(title, options).catch(() => new Notification(title, options));
+                }).catch(() => new Notification(title, options));
             } else {
                 try {
                     const n = new Notification(title, options);
-                    n.onclick = () => {
-                        window.focus();
-                        navigateTo('rrhh');
-                        n.close();
-                    };
+                    n.onclick = () => { window.focus(); navigateTo('rrhh'); n.close(); };
                 } catch (e) {}
             }
-        }
+        };
 
         function getQRTargetURL() {
             try {
@@ -2294,10 +2225,7 @@
 
         function downloadPlatformQR() {
             const canvas = document.querySelector('#login-qrcode canvas') || document.querySelector('#dashboard-qrcode canvas');
-            if (!canvas) {
-                showToast('Generando código QR...', 'info');
-                return;
-            }
+            if (!canvas) { showToast('Generando código QR...', 'info'); return; }
             const link = document.createElement('a');
             link.download = 'QR-MERGESTOCK-Invitado.png';
             link.href = canvas.toDataURL('image/png');
@@ -2343,34 +2271,8 @@
                 categories: ["medical", "health", "productivity"],
                 prefer_related_applications: false,
                 icons: [
-                    {
-                        src: "https://placehold.co/192x192/173F73/FFFFFF/png?text=MERGESTOCK",
-                        sizes: "192x192",
-                        type: "image/png",
-                        purpose: "any"
-                    },
-                    {
-                        src: "https://placehold.co/512x512/173F73/FFFFFF/png?text=MERGESTOCK",
-                        sizes: "512x512",
-                        type: "image/png",
-                        purpose: "any maskable"
-                    }
-                ],
-                screenshots: [
-                    {
-                        src: "https://placehold.co/1280x720/173F73/FFFFFF/png?text=MERGESTOCK+Emergencia+Las+Mercedes",
-                        sizes: "1280x720",
-                        type: "image/png",
-                        form_factor: "wide",
-                        label: "Panel Principal MERGESTOCK"
-                    },
-                    {
-                        src: "https://placehold.co/720x1280/173F73/FFFFFF/png?text=MERGESTOCK+Movil",
-                        sizes: "720x1280",
-                        type: "image/png",
-                        form_factor: "narrow",
-                        label: "Vista Móvil MERGESTOCK"
-                    }
+                    { src: "https://placehold.co/192x192/173F73/FFFFFF/png?text=MERGESTOCK", sizes: "192x192", type: "image/png", purpose: "any" },
+                    { src: "https://placehold.co/512x512/173F73/FFFFFF/png?text=MERGESTOCK", sizes: "512x512", type: "image/png", purpose: "any maskable" }
                 ]
             };
             const blob = new Blob([JSON.stringify(manifestObj, null, 2)], { type: 'application/json' });
@@ -2386,7 +2288,6 @@
             const regView = document.getElementById('auth-view-register');
             const btnLogin = document.getElementById('tab-btn-login');
             const btnReg = document.getElementById('tab-btn-register');
-
             if (tab === 'login') {
                 loginView.classList.remove('hidden');
                 regView.classList.add('hidden');
@@ -2404,13 +2305,8 @@
             const inp = document.getElementById(inputId);
             const ico = document.getElementById(iconId);
             if (!inp) return;
-            if (inp.type === 'password') {
-                inp.type = 'text';
-                if (ico) ico.className = 'fa-solid fa-eye-slash';
-            } else {
-                inp.type = 'password';
-                if (ico) ico.className = 'fa-solid fa-eye';
-            }
+            if (inp.type === 'password') { inp.type = 'text'; if (ico) ico.className = 'fa-solid fa-eye-slash'; }
+            else { inp.type = 'password'; if (ico) ico.className = 'fa-solid fa-eye'; }
         }
 
         function loadState() {
@@ -2418,7 +2314,7 @@
                 const raw = localStorage.getItem('mergestock_hlm_state_v4');
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    state = {
+                    window.state = state = {
                         users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : JSON.parse(JSON.stringify(INITIAL_USERS)),
                         medications: Array.isArray(parsed.medications) ? parsed.medications : JSON.parse(JSON.stringify(INITIAL_MEDICATIONS)),
                         supplies: Array.isArray(parsed.supplies) ? parsed.supplies : JSON.parse(JSON.stringify(INITIAL_SUPPLIES)),
@@ -2431,42 +2327,27 @@
                         medViewMode: parsed.medViewMode || 'table',
                         supplyCatFilter: parsed.supplyCatFilter || 'Todas'
                     };
-                } else {
-                    state = {
-                        users: JSON.parse(JSON.stringify(INITIAL_USERS)),
-                        medications: JSON.parse(JSON.stringify(INITIAL_MEDICATIONS)),
-                        supplies: JSON.parse(JSON.stringify(INITIAL_SUPPLIES)),
-                        equipment: JSON.parse(JSON.stringify(INITIAL_EQUIPMENT)),
-                        maintenance: JSON.parse(JSON.stringify(INITIAL_MAINTENANCE)),
-                        staff: JSON.parse(JSON.stringify(INITIAL_STAFF)),
-                        staffRequests: JSON.parse(JSON.stringify(INITIAL_STAFF_REQUESTS)),
-                        requests: JSON.parse(JSON.stringify(INITIAL_REQUESTS)),
-                        movements: JSON.parse(JSON.stringify(INITIAL_MOVEMENTS)),
-                        medViewMode: 'table',
-                        supplyCatFilter: 'Todas'
-                    };
+                    return;
                 }
-            } catch (e) {
-                state = {
-                    users: JSON.parse(JSON.stringify(INITIAL_USERS)),
-                    medications: JSON.parse(JSON.stringify(INITIAL_MEDICATIONS)),
-                    supplies: JSON.parse(JSON.stringify(INITIAL_SUPPLIES)),
-                    equipment: JSON.parse(JSON.stringify(INITIAL_EQUIPMENT)),
-                    maintenance: JSON.parse(JSON.stringify(INITIAL_MAINTENANCE)),
-                    staff: JSON.parse(JSON.stringify(INITIAL_STAFF)),
-                    staffRequests: JSON.parse(JSON.stringify(INITIAL_STAFF_REQUESTS)),
-                    requests: JSON.parse(JSON.stringify(INITIAL_REQUESTS)),
-                    movements: JSON.parse(JSON.stringify(INITIAL_MOVEMENTS)),
-                    medViewMode: 'table',
-                    supplyCatFilter: 'Todas'
-                };
-            }
+            } catch (e) {}
+
+            window.state = state = {
+                users: JSON.parse(JSON.stringify(INITIAL_USERS)),
+                medications: JSON.parse(JSON.stringify(INITIAL_MEDICATIONS)),
+                supplies: JSON.parse(JSON.stringify(INITIAL_SUPPLIES)),
+                equipment: JSON.parse(JSON.stringify(INITIAL_EQUIPMENT)),
+                maintenance: JSON.parse(JSON.stringify(INITIAL_MAINTENANCE)),
+                staff: JSON.parse(JSON.stringify(INITIAL_STAFF)),
+                staffRequests: JSON.parse(JSON.stringify(INITIAL_STAFF_REQUESTS)),
+                requests: JSON.parse(JSON.stringify(INITIAL_REQUESTS)),
+                movements: JSON.parse(JSON.stringify(INITIAL_MOVEMENTS)),
+                medViewMode: 'table',
+                supplyCatFilter: 'Todas'
+            };
         }
 
         function saveState() {
-            try {
-                localStorage.setItem('mergestock_hlm_state_v4', JSON.stringify(state));
-            } catch (e) {}
+            try { localStorage.setItem('mergestock_hlm_state_v4', JSON.stringify(state)); } catch (e) {}
             if (window.CloudSync && typeof window.CloudSync.pushState === 'function') {
                 window.CloudSync.pushState(state);
             }
@@ -2485,12 +2366,8 @@
             const u = document.getElementById('login-user').value.trim().toLowerCase();
             const p = document.getElementById('login-pass').value;
             const errBox = document.getElementById('login-error');
-
             const found = state.users.find(acc => acc.username.toLowerCase() === u && acc.password === p);
-            if (!found) {
-                errBox.classList.remove('hidden');
-                return;
-            }
+            if (!found) { errBox.classList.remove('hidden'); return; }
             errBox.classList.add('hidden');
             startSession(found);
         }
@@ -2512,17 +2389,7 @@
             }
 
             errBox.classList.add('hidden');
-            const newUser = {
-                id: 'u-' + Date.now(),
-                fullName,
-                cep,
-                role,
-                systemRole: 'user',
-                canEdit: false,
-                area,
-                username,
-                password
-            };
+            const newUser = { id: 'u-' + Date.now(), fullName, cep, role, systemRole: 'user', canEdit: false, area, username, password };
             state.users.push(newUser);
             saveState();
             showToast('Cuenta creada en Modo Solo Lectura. ¡Bienvenido/a!', 'success');
@@ -2530,26 +2397,14 @@
         }
 
         function enterAsGuestQR() {
-            const guestUser = {
-                id: 'guest-qr',
-                fullName: 'Invitado (Acceso QR)',
-                cep: '',
-                role: 'Consulta Externa',
-                systemRole: 'guest',
-                canEdit: false,
-                isGuest: true,
-                area: 'Servicio de Emergencia',
-                username: 'invitado'
-            };
+            const guestUser = { id: 'guest-qr', fullName: 'Invitado (Acceso QR)', cep: '', role: 'Consulta Externa', systemRole: 'guest', canEdit: false, isGuest: true, area: 'Servicio de Emergencia', username: 'invitado' };
             startSession(guestUser);
             showToast('Ingresaste como Invitado en Modo Solo Lectura', 'info');
         }
 
         function startSession(user) {
             currentUser = user;
-            try {
-                sessionStorage.setItem('mergestock_active_user', JSON.stringify(user));
-            } catch (e) {}
+            try { sessionStorage.setItem('mergestock_active_user', JSON.stringify(user)); } catch (e) {}
 
             document.getElementById('login-screen').classList.add('hidden');
             document.getElementById('app-shell').classList.remove('hidden');
@@ -2578,18 +2433,11 @@
                 headerPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700';
             }
 
-            const btnSidePass = document.getElementById('btn-sidebar-change-pass');
-            const btnMobPass = document.getElementById('btn-mobile-change-pass');
-            const btnRrhhPass = document.getElementById('btn-rrhh-change-pass');
-            if (isGuestUser()) {
-                if (btnSidePass) btnSidePass.classList.add('hidden');
-                if (btnMobPass) btnMobPass.classList.add('hidden');
-                if (btnRrhhPass) btnRrhhPass.classList.add('hidden');
-            } else {
-                if (btnSidePass) btnSidePass.classList.remove('hidden');
-                if (btnMobPass) btnMobPass.classList.remove('hidden');
-                if (btnRrhhPass) btnRrhhPass.classList.remove('hidden');
-            }
+            const hidePassBtns = isGuestUser();
+            ['btn-sidebar-change-pass', 'btn-mobile-change-pass', 'btn-rrhh-change-pass'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', hidePassBtns);
+            });
 
             applyPermissionVisibility();
             updateNotificationButtonUI();
@@ -2619,31 +2467,20 @@
             const isAdmin = isCurrentUserAdmin();
 
             document.querySelectorAll('.edit-only-control').forEach(el => {
-                if (canEdit) el.classList.remove('hidden');
-                else el.classList.add('hidden');
+                el.classList.toggle('hidden', !canEdit);
             });
 
             const roBanner = document.getElementById('med-readonly-banner');
-            if (roBanner) {
-                if (canEdit) roBanner.classList.add('hidden');
-                else roBanner.classList.remove('hidden');
-            }
+            if (roBanner) roBanner.classList.toggle('hidden', canEdit);
 
             const thMedActions = document.getElementById('th-med-actions');
-            if (thMedActions) {
-                thMedActions.textContent = canEdit ? 'Stock / Eliminar' : 'Detalle';
-            }
+            if (thMedActions) thMedActions.textContent = canEdit ? 'Stock / Eliminar' : 'Detalle';
 
             const adminPanel = document.getElementById('admin-users-panel');
-            if (adminPanel) {
-                if (isAdmin) adminPanel.classList.remove('hidden');
-                else adminPanel.classList.add('hidden');
-            }
+            if (adminPanel) adminPanel.classList.toggle('hidden', !isAdmin);
 
             const histCol = document.getElementById('inventory-history-col');
-            if (histCol) {
-                histCol.className = canEdit ? 'lg:col-span-7 space-y-4' : 'lg:col-span-12 space-y-4';
-            }
+            if (histCol) histCol.className = canEdit ? 'lg:col-span-7 space-y-4' : 'lg:col-span-12 space-y-4';
         }
 
         function navigateTo(pageId) {
@@ -2681,7 +2518,7 @@
             openModal('modal-platform-qr');
         }
 
-        function showToast(msg, type = 'info') {
+        window.showToast = function(msg, type = 'info') {
             const container = document.getElementById('toast-container');
             if (!container) return;
             const toast = document.createElement('div');
@@ -2699,7 +2536,7 @@
                 toast.style.transition = 'opacity 0.3s';
                 setTimeout(() => toast.remove(), 300);
             }, 3200);
-        }
+        };
 
         function getDaysUntilExpiry(dateStr) {
             if (!dateStr) return 999;
@@ -2729,7 +2566,8 @@
             if (tEl) tEl.textContent = now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
         }
 
-        function renderAll() {
+        window.renderAll = function() {
+            applyPermissionVisibility();
             renderDashboard();
             renderMedicamentos();
             renderSupplies();
@@ -2741,16 +2579,12 @@
             renderAlertsPage();
             renderConsulta();
             renderColleagueBanner();
-        }
+        };
 
         function renderDashboard() {
             const allItems = [...state.medications, ...state.supplies];
             const totalItems = allItems.length;
-            let optimalCount = 0;
-            let lowOrOutCount = 0;
-            let outCount = 0;
-            let lowOnlyCount = 0;
-            let expiringCount = 0;
+            let optimalCount = 0, lowOrOutCount = 0, outCount = 0, lowOnlyCount = 0, expiringCount = 0;
 
             allItems.forEach(item => {
                 const st = getStockStatus(item.stock, item.min);
@@ -2792,8 +2626,7 @@
             document.getElementById('pdf-kpi-low').textContent = lowOnlyCount;
             document.getElementById('pdf-kpi-out').textContent = outCount;
             document.getElementById('pdf-kpi-exp').textContent = expiringCount;
-            const pendingReqs = state.requests.filter(r => r.status === 'Pendiente').length;
-            document.getElementById('pdf-kpi-req').textContent = pendingReqs;
+            document.getElementById('pdf-kpi-req').textContent = state.requests.filter(r => r.status === 'Pendiente').length;
 
             const alerts = buildAlertsList();
             const badge = document.getElementById('sidebar-alert-badge');
@@ -2882,17 +2715,11 @@
                         <div class="inline-flex items-center justify-end gap-1 flex-wrap">
                             <button onclick="adjustMedStock('${m.id}', -1)" title="Descontar 1" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 font-extrabold text-xs">-1</button>
                             <button onclick="adjustMedStock('${m.id}', 1)" title="Agregar 1" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 font-extrabold text-xs">+1</button>
-                            <button onclick="openEditStockModal('${m.id}')" class="px-2.5 py-1 rounded-lg bg-[#EAF3FF] hover:bg-[#1E6FD9] text-[#1E6FD9] hover:text-white text-[11px] font-bold transition-all">
-                                Editar stock
-                            </button>
-                            <button onclick="openDeleteMedModal('${m.id}')" title="Eliminar medicamento" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white text-[11px] font-bold transition-all">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
+                            <button onclick="openEditStockModal('${m.id}')" class="px-2.5 py-1 rounded-lg bg-[#EAF3FF] hover:bg-[#1E6FD9] text-[#1E6FD9] hover:text-white text-[11px] font-bold transition-all">Editar stock</button>
+                            <button onclick="openDeleteMedModal('${m.id}')" title="Eliminar medicamento" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white text-[11px] font-bold transition-all"><i class="fa-solid fa-trash-can"></i></button>
                         </div>
                     ` : `
-                        <button onclick="openMedDetailModal('${m.id}')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-[#EAF3FF] text-[#173F73] text-[11px] font-bold">
-                            Ver ficha
-                        </button>
+                        <button onclick="openMedDetailModal('${m.id}')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-[#EAF3FF] text-[#173F73] text-[11px] font-bold">Ver ficha</button>
                     `;
 
                     return `
@@ -2986,11 +2813,9 @@
             const newMin = Math.max(0, parseInt(document.getElementById('edit-stock-min').value, 10) || 0);
             const med = state.medications.find(m => m.id === id);
             if (!med) return;
-
             const diff = newStock - med.stock;
             med.stock = newStock;
             med.min = newMin;
-
             if (diff !== 0) {
                 state.movements.unshift({
                     date: new Date().toLocaleDateString('es-PE'),
@@ -3001,7 +2826,6 @@
                     user: currentUser ? currentUser.fullName : 'Enfermería'
                 });
             }
-
             saveState();
             closeModal('modal-edit-stock');
             renderAll();
@@ -3030,7 +2854,7 @@
         function addMedication(e) {
             e.preventDefault();
             if (!canCurrentUserEdit()) return;
-            const newMed = {
+            state.medications.unshift({
                 id: 'm-' + Date.now(),
                 name: document.getElementById('f-med-name').value.trim(),
                 conc: document.getElementById('f-med-conc').value.trim(),
@@ -3041,8 +2865,7 @@
                 min: parseInt(document.getElementById('f-med-min').value, 10) || 10,
                 exp: document.getElementById('f-med-exp').value,
                 loc: document.getElementById('f-med-loc').value
-            };
-            state.medications.unshift(newMed);
+            });
             saveState();
             closeModal('modal-add-med');
             e.target.reset();
@@ -3064,10 +2887,7 @@
                 <div><span class="text-slate-400 block">Fecha Vencimiento</span><strong class="text-slate-800">${med.exp}</strong></div>
                 <div><span class="text-slate-400 block">Ubicación</span><strong class="text-[#1E6FD9]">${med.loc}</strong></div>
             `;
-            document.getElementById('det-med-footer').innerHTML = `
-                ${getStatusBadgeHTML(st)}
-                <button onclick="closeModal('modal-med-detail')" class="px-4 py-2 rounded-xl bg-[#173F73] text-white text-xs font-bold">Cerrar</button>
-            `;
+            document.getElementById('det-med-footer').innerHTML = `${getStatusBadgeHTML(st)}<button onclick="closeModal('modal-med-detail')" class="px-4 py-2 rounded-xl bg-[#173F73] text-white text-xs font-bold">Cerrar</button>`;
             openModal('modal-med-detail');
         }
 
@@ -3080,7 +2900,6 @@
                     return `<button onclick="state.supplyCatFilter='${c}'; renderSupplies();" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition-all ${active ? 'bg-[#173F73] text-white shadow-sm' : 'bg-white text-slate-600 border border-blue-100 hover:bg-blue-50'}">${c}</button>`;
                 }).join('');
             }
-
             const grid = document.getElementById('supplies-grid');
             if (!grid) return;
             const list = state.supplies.filter(s => state.supplyCatFilter === 'Todas' || s.cat === state.supplyCatFilter);
@@ -3146,9 +2965,7 @@
             }
 
             const sel = document.getElementById('f-maint-equip');
-            if (sel) {
-                sel.innerHTML = state.equipment.map(eq => `<option value="${eq.name}">${eq.name} (${eq.loc})</option>`).join('');
-            }
+            if (sel) sel.innerHTML = state.equipment.map(eq => `<option value="${eq.name}">${eq.name} (${eq.loc})</option>`).join('');
 
             const tbody = document.getElementById('maint-table-body');
             if (tbody) {
@@ -3173,19 +2990,9 @@
             const desc = document.getElementById('f-maint-desc').value.trim();
             const resp = document.getElementById('f-maint-resp').value.trim();
 
-            state.maintenance.unshift({
-                date: new Date().toLocaleDateString('es-PE'),
-                equip: eqName,
-                type,
-                desc,
-                resp
-            });
-
+            state.maintenance.unshift({ date: new Date().toLocaleDateString('es-PE'), equip: eqName, type, desc, resp });
             const eq = state.equipment.find(item => item.name === eqName);
-            if (eq) {
-                eq.status = status;
-                eq.note = `${type}: ${desc}`;
-            }
+            if (eq) { eq.status = status; eq.note = `${type}: ${desc}`; }
 
             saveState();
             closeModal('modal-maint');
@@ -3197,47 +3004,68 @@
         function renderRRHH() {
             const grid = document.getElementById('rrhh-grid');
             if (!grid) return;
-
             const q = (document.getElementById('rrhh-search-input')?.value || '').toLowerCase().trim();
             const area = document.getElementById('rrhh-area-filter')?.value || 'Todas';
             const shift = document.getElementById('rrhh-shift-filter')?.value || 'Todos';
             const canEdit = canCurrentUserEdit();
 
-            const list = state.staff.filter(st => {
-                const matchQ = !q || (st.name || '').toLowerCase().includes(q) || (st.cep || '').toLowerCase().includes(q) || (st.cap || '').toLowerCase().includes(q);
+            // Combinamos el directorio de RR.HH. y los usuarios registrados que no estén ya listados por CEP o nombre
+            const combinedDirectory = [...state.staff];
+            (state.users || []).forEach(u => {
+                const alreadyInStaff = combinedDirectory.some(s =>
+                    (u.cep && s.cep && String(s.cep).trim() === String(u.cep).trim()) ||
+                    (u.fullName && s.name && String(s.name).trim().toLowerCase() === String(u.fullName).trim().toLowerCase())
+                );
+                if (!alreadyInStaff) {
+                    combinedDirectory.push({
+                        id: u.id,
+                        name: u.fullName,
+                        cep: u.cep || 'S/N',
+                        role: u.role || 'Lic. Enfermería',
+                        phone: u.phone || '',
+                        area: u.area || 'Servicio de Emergencia',
+                        shift: 'Mañana (07:00 - 13:00)',
+                        cap: u.canEdit ? 'Usuario del Sistema • Edición Habilitada' : 'Usuario del Sistema • Solo Lectura',
+                        isFromUsers: true
+                    });
+                }
+            });
+
+            const list = combinedDirectory.filter(st => {
+                const matchQ = !q ||
+                    (st.name || '').toLowerCase().includes(q) ||
+                    (st.cep || '').toLowerCase().includes(q) ||
+                    (st.cap || '').toLowerCase().includes(q) ||
+                    (st.area || '').toLowerCase().includes(q);
                 const matchArea = area === 'Todas' || st.area === area;
                 const matchShift = shift === 'Todos' || st.shift === shift;
                 return matchQ && matchArea && matchShift;
             });
 
             grid.innerHTML = list.map(st => {
-                const safePhone = String(st.phone || '').replace(/\D/g, '');
-                const waText = encodeURIComponent(`Hola ${st.name} (CEP ${st.cep}), desde MERGESTOCK Emergencia - Hospital Docente Las Mercedes te consultamos disponibilidad en ${st.area} (${st.shift}).`);
-                const waHref = safePhone ? `https://wa.me/51${safePhone}?text=${waText}` : `https://wa.me/?text=${waText}`;
-
                 return `
                     <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex flex-col justify-between gap-3">
                         <div>
                             <div class="flex items-start justify-between gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EAF3FF] text-[#173F73]">CEP ${st.cep || 'S/N'}</span>
-                                <span class="text-[11px] font-bold text-[#1E6FD9]">${st.shift}</span>
+                                <div>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EAF3FF] text-[#1E6FD9]">CEP ${st.cep || 'S/N'}</span>
+                                    <h4 class="font-extrabold text-[#173F73] text-sm mt-1.5">${st.name}</h4>
+                                    <p class="text-xs font-semibold text-slate-600">${st.role}</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-[#F8FBFF] text-[#173F73] border border-blue-100">${st.area}</span>
                             </div>
-                            <h4 class="font-extrabold text-[#173F73] text-sm mt-2">${st.name}</h4>
-                            <p class="text-xs font-semibold text-slate-600">${st.role} • <span class="text-[#16A34A]">${st.area}</span></p>
-                            <p class="text-xs text-slate-500 mt-1.5"><i class="fa-solid fa-certificate text-amber-500 mr-1"></i> ${st.cap}</p>
+                            <div class="mt-3 space-y-1 text-xs text-slate-600">
+                                <p><i class="fa-regular fa-clock text-[#1E6FD9] mr-1.5"></i> Turno: <strong>${st.shift}</strong></p>
+                                ${st.phone ? `<p><i class="fa-brands fa-whatsapp text-[#16A34A] mr-1.5"></i> Celular: <strong>${st.phone}</strong></p>` : ''}
+                                <p><i class="fa-solid fa-award text-amber-500 mr-1.5"></i> ${st.cap}</p>
+                            </div>
                         </div>
-                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold inline-flex items-center gap-1.5">
-                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                            </a>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-400 font-medium">${st.isFromUsers ? 'Cuenta de usuario' : 'Directorio RR.HH.'}</span>
                             ${canEdit ? `
                                 <div class="flex items-center gap-1.5">
-                                    <button onclick="openStaffRequestModal('${st.id}')" class="px-3 py-1.5 rounded-xl bg-[#EAF3FF] hover:bg-[#1E6FD9] text-[#1E6FD9] hover:text-white font-bold transition-all">
-                                        Solicitar
-                                    </button>
-                                    <button onclick="openDeleteStaffModal('${st.id}')" title="Eliminar registro" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white font-bold transition-all">
-                                        <i class="fa-solid fa-trash-can"></i>
-                                    </button>
+                                    <button onclick="openStaffRequestModal('${st.id}')" class="px-3 py-1.5 rounded-xl bg-[#EAF3FF] hover:bg-[#1E6FD9] text-[#1E6FD9] hover:text-white font-bold transition-all">Solicitar</button>
+                                    ${!st.isFromUsers ? `<button onclick="openDeleteStaffModal('${st.id}')" title="Eliminar registro" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white font-bold transition-all"><i class="fa-solid fa-trash-can"></i></button>` : ''}
                                 </div>
                             ` : ''}
                         </div>
@@ -3298,15 +3126,17 @@
         function openStaffRequestModal(preselectStaffId = '') {
             if (!canCurrentUserEdit()) return;
             const sel = document.getElementById('req-st-select');
+            const allCandidates = [...state.staff];
+            (state.users || []).forEach(u => {
+                if (!allCandidates.some(s => (u.cep && s.cep === u.cep) || s.name === u.fullName)) {
+                    allCandidates.push({ id: u.id, name: u.fullName, cep: u.cep || 'S/N', phone: u.phone || '', area: u.area || 'Servicio de Emergencia', shift: 'Mañana (07:00 - 13:00)' });
+                }
+            });
             if (sel) {
-                sel.innerHTML = `<option value="">-- Elegir colega --</option>` + state.staff.map(s =>
-                    `<option value="${s.id}">${s.name} (CEP ${s.cep || 'S/N'})</option>`
-                ).join('');
+                sel.innerHTML = `<option value="">-- Elegir colega --</option>` + allCandidates.map(s => `<option value="${s.id}">${s.name} (CEP ${s.cep || 'S/N'})</option>`).join('');
             }
             const dateInp = document.getElementById('req-st-date');
-            if (dateInp && !dateInp.value) {
-                dateInp.value = new Date().toISOString().split('T')[0];
-            }
+            if (dateInp && !dateInp.value) dateInp.value = new Date().toISOString().split('T')[0];
 
             if (preselectStaffId) {
                 if (sel) sel.value = preselectStaffId;
@@ -3322,7 +3152,8 @@
         }
 
         function handleReqStaffSelect(staffId) {
-            const st = state.staff.find(s => s.id === staffId);
+            const allCandidates = [...state.staff, ...(state.users || []).map(u => ({ id: u.id, name: u.fullName, cep: u.cep || '', phone: u.phone || '', area: u.area || 'Servicio de Emergencia', shift: 'Mañana (07:00 - 13:00)' }))];
+            const st = allCandidates.find(s => s.id === staffId);
             if (!st) return;
             document.getElementById('req-st-cep').value = st.cep || '';
             document.getElementById('req-st-name').value = st.name || '';
@@ -3340,7 +3171,8 @@
                 preview.innerHTML = `<span class="text-slate-500"><i class="fa-solid fa-circle-info text-[#1E6FD9] mr-1"></i> Escribe el número de <strong>CEP</strong> para visualizar automáticamente a la colega asignada.</span>`;
                 return;
             }
-            const matched = state.staff.find(s => String(s.cep || '').trim() === clean);
+            const allCandidates = [...state.staff, ...(state.users || []).map(u => ({ id: u.id, name: u.fullName, cep: u.cep || '', phone: u.phone || '', area: u.area || 'Servicio de Emergencia' }))];
+            const matched = allCandidates.find(s => String(s.cep || '').trim() === clean);
             if (matched) {
                 document.getElementById('req-st-name').value = matched.name || '';
                 document.getElementById('req-st-phone').value = matched.phone || '';
@@ -3431,17 +3263,11 @@
                                 <i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp
                             </a>
                             ${canEdit && isPending ? `
-                                <button onclick="updateStaffRequestStatus('${req.id}', 'Aceptada')" class="px-3 py-2 rounded-xl bg-[#16A34A] hover:bg-emerald-700 text-white text-xs font-bold">
-                                    Aceptar
-                                </button>
-                                <button onclick="updateStaffRequestStatus('${req.id}', 'Rechazada')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">
-                                    Rechazar
-                                </button>
+                                <button onclick="updateStaffRequestStatus('${req.id}', 'Aceptada')" class="px-3 py-2 rounded-xl bg-[#16A34A] hover:bg-emerald-700 text-white text-xs font-bold">Aceptar</button>
+                                <button onclick="updateStaffRequestStatus('${req.id}', 'Rechazada')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">Rechazar</button>
                             ` : ''}
                             ${canEdit ? `
-                                <button onclick="openDeleteStaffRequestModal('${req.id}')" title="Eliminar solicitud" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white text-xs font-bold transition-all">
-                                    <i class="fa-solid fa-trash-can"></i> Eliminar
-                                </button>
+                                <button onclick="openDeleteStaffRequestModal('${req.id}')" title="Eliminar solicitud" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white text-xs font-bold transition-all"><i class="fa-solid fa-trash-can"></i> Eliminar</button>
                             ` : ''}
                         </div>
                     </div>
@@ -3494,10 +3320,7 @@
                 )
             );
 
-            if (!match) {
-                banner.classList.add('hidden');
-                return;
-            }
+            if (!match) { banner.classList.add('hidden'); return; }
 
             banner.classList.remove('hidden');
             banner.innerHTML = `
@@ -3513,12 +3336,8 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="updateStaffRequestStatus('${match.id}', 'Aceptada')" class="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-emerald-600 text-white text-xs font-extrabold shadow">
-                            Aceptar Cobertura
-                        </button>
-                        <button onclick="navigateTo('rrhh')" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">
-                            Ver Detalle
-                        </button>
+                        <button onclick="updateStaffRequestStatus('${match.id}', 'Aceptada')" class="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-emerald-600 text-white text-xs font-extrabold shadow">Aceptar Cobertura</button>
+                        <button onclick="navigateTo('rrhh')" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">Ver Detalle</button>
                     </div>
                 </div>
             `;
@@ -3527,7 +3346,6 @@
         function renderUsersTable() {
             const tbody = document.getElementById('users-table-body');
             if (!tbody || !isCurrentUserAdmin()) return;
-
             tbody.innerHTML = state.users.map(u => {
                 const isMainAdmin = u.systemRole === 'admin';
                 const editChecked = u.canEdit ? 'checked' : '';
@@ -3558,14 +3376,8 @@
                                         <span>Editar</span>
                                     </label>
                                 ` : ''}
-                                <button onclick="openChangePasswordModal('${u.id}')" title="Cambiar contraseña" class="px-2.5 py-1 rounded-xl bg-[#EAF3FF] hover:bg-[#1E6FD9] text-[#1E6FD9] hover:text-white text-xs font-bold transition-all">
-                                    <i class="fa-solid fa-key"></i>
-                                </button>
-                                ${!isMainAdmin ? `
-                                    <button onclick="deleteSystemUser('${u.id}')" title="Eliminar usuario" class="px-2.5 py-1 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white text-xs font-bold transition-all">
-                                        <i class="fa-solid fa-trash-can"></i>
-                                    </button>
-                                ` : ''}
+                                <button onclick="openChangePasswordModal('${u.id}')" title="Cambiar contraseña" class="px-2.5 py-1 rounded-xl bg-[#EAF3FF] hover:bg-[#1E6FD9] text-[#1E6FD9] hover:text-white text-xs font-bold transition-all"><i class="fa-solid fa-key"></i></button>
+                                ${!isMainAdmin ? `<button onclick="deleteSystemUser('${u.id}')" title="Eliminar usuario" class="px-2.5 py-1 rounded-xl bg-red-50 hover:bg-[#EF4444] text-[#EF4444] hover:text-white text-xs font-bold transition-all"><i class="fa-solid fa-trash-can"></i></button>` : ''}
                             </div>
                         </td>
                     </tr>
@@ -3627,20 +3439,13 @@
 
             const isAdminChangingOther = isCurrentUserAdmin() && targetUser.id !== currentUser.id;
             document.getElementById('cp-target-user-id').value = targetUser.id;
-            document.getElementById('cp-modal-title').textContent = isAdminChangingOther
-                ? `Cambiar Clave de ${targetUser.fullName}`
-                : 'Cambiar Mi Contraseña';
+            document.getElementById('cp-modal-title').textContent = isAdminChangingOther ? `Cambiar Clave de ${targetUser.fullName}` : 'Cambiar Mi Contraseña';
             document.getElementById('cp-modal-subtitle').textContent = `Usuario: @${targetUser.username}`;
 
             const curGroup = document.getElementById('cp-current-group');
             const curInput = document.getElementById('cp-current-pass');
-            if (isAdminChangingOther) {
-                curGroup.classList.add('hidden');
-                curInput.required = false;
-            } else {
-                curGroup.classList.remove('hidden');
-                curInput.required = true;
-            }
+            curGroup.classList.toggle('hidden', isAdminChangingOther);
+            curInput.required = !isAdminChangingOther;
 
             curInput.value = '';
             document.getElementById('cp-new-pass').value = '';
@@ -3737,23 +3542,14 @@
             const note = document.getElementById('mov-note').value.trim();
 
             const [kind, id] = prodVal.split('::');
-            const target = kind === 'MED'
-                ? state.medications.find(m => m.id === id)
-                : state.supplies.find(s => s.id === id);
+            const target = kind === 'MED' ? state.medications.find(m => m.id === id) : state.supplies.find(s => s.id === id);
             if (!target) return;
 
             const prodLabel = kind === 'MED' ? `${target.name} ${target.conc}` : target.name;
             const todayStr = new Date().toLocaleDateString('es-PE');
 
             if (type === 'Solicitud Reposición') {
-                state.requests.unshift({
-                    id: 'REQ-' + Math.floor(100 + Math.random() * 900),
-                    product: prodLabel,
-                    qty,
-                    area: target.loc || 'Farmacia Emergencia',
-                    status: 'Pendiente',
-                    date: todayStr
-                });
+                state.requests.unshift({ id: 'REQ-' + Math.floor(100 + Math.random() * 900), product: prodLabel, qty, area: target.loc || 'Farmacia Emergencia', status: 'Pendiente', date: todayStr });
                 showToast('Solicitud de reposición registrada', 'info');
             } else if (type === 'Entrada') {
                 target.stock = Number(target.stock) + qty;
@@ -3776,56 +3572,17 @@
                 const label = item.conc ? `${item.name} ${item.conc}` : item.name;
                 const st = getStockStatus(item.stock, item.min);
                 if (st === 'Agotado') {
-                    list.push({
-                        title: `${label} — Agotado`,
-                        detail: `Quedan 0 unid. (Mín: ${item.min}) • ${item.loc}`,
-                        tag: 'Agotado',
-                        icon: 'fa-solid fa-circle-xmark',
-                        bgClass: 'bg-red-50/70',
-                        borderClass: 'border-red-200',
-                        textClass: 'text-[#EF4444]',
-                        badgeClass: 'bg-red-100 text-red-700'
-                    });
+                    list.push({ title: `${label} — Agotado`, detail: `Quedan 0 unid. (Mín: ${item.min}) • ${item.loc}`, tag: 'Agotado', icon: 'fa-solid fa-circle-xmark', bgClass: 'bg-red-50/70', borderClass: 'border-red-200', textClass: 'text-[#EF4444]', badgeClass: 'bg-red-100 text-red-700' });
                 } else if (st === 'Bajo') {
-                    list.push({
-                        title: `${label} — Stock Bajo`,
-                        detail: `Quedan ${item.stock} (Mín: ${item.min}) • ${item.loc}`,
-                        tag: 'Stock Bajo',
-                        icon: 'fa-solid fa-triangle-exclamation',
-                        bgClass: 'bg-amber-50/70',
-                        borderClass: 'border-amber-200',
-                        textClass: 'text-[#F59E0B]',
-                        badgeClass: 'bg-amber-100 text-amber-800'
-                    });
+                    list.push({ title: `${label} — Stock Bajo`, detail: `Quedan ${item.stock} (Mín: ${item.min}) • ${item.loc}`, tag: 'Stock Bajo', icon: 'fa-solid fa-triangle-exclamation', bgClass: 'bg-amber-50/70', borderClass: 'border-amber-200', textClass: 'text-[#F59E0B]', badgeClass: 'bg-amber-100 text-amber-800' });
                 }
-                const days = getDaysUntilExpiry(item.exp);
-                if (days <= 90) {
-                    list.push({
-                        title: `${label} — Por Vencer`,
-                        detail: `Vence el ${item.exp} • ${item.loc}`,
-                        tag: 'Por Vencer',
-                        icon: 'fa-solid fa-hourglass-half',
-                        bgClass: 'bg-purple-50/70',
-                        borderClass: 'border-purple-200',
-                        textClass: 'text-[#7C3AED]',
-                        badgeClass: 'bg-purple-100 text-purple-700'
-                    });
+                if (getDaysUntilExpiry(item.exp) <= 90) {
+                    list.push({ title: `${label} — Por Vencer`, detail: `Vence el ${item.exp} • ${item.loc}`, tag: 'Por Vencer', icon: 'fa-solid fa-hourglass-half', bgClass: 'bg-purple-50/70', borderClass: 'border-purple-200', textClass: 'text-[#7C3AED]', badgeClass: 'bg-purple-100 text-purple-700' });
                 }
             });
-
             state.equipment.filter(e => e.status !== 'Operativo').forEach(eq => {
-                list.push({
-                    title: `${eq.name} — ${eq.status}`,
-                    detail: `${eq.note} • ${eq.loc}`,
-                    tag: 'Equipo',
-                    icon: 'fa-solid fa-screwdriver-wrench',
-                    bgClass: 'bg-orange-50/70',
-                    borderClass: 'border-orange-200',
-                    textClass: 'text-orange-600',
-                    badgeClass: 'bg-orange-100 text-orange-800'
-                });
+                list.push({ title: `${eq.name} — ${eq.status}`, detail: `${eq.note} • ${eq.loc}`, tag: 'Equipo', icon: 'fa-solid fa-screwdriver-wrench', bgClass: 'bg-orange-50/70', borderClass: 'border-orange-200', textClass: 'text-orange-600', badgeClass: 'bg-orange-100 text-orange-800' });
             });
-
             return list;
         }
 
@@ -3835,9 +3592,7 @@
             const alerts = buildAlertsList();
             box.innerHTML = alerts.map(a => `
                 <div class="p-4 rounded-2xl border ${a.borderClass} ${a.bgClass} flex items-start gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center ${a.textClass} text-lg shrink-0 shadow-sm">
-                        <i class="${a.icon}"></i>
-                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center ${a.textClass} text-lg shrink-0 shadow-sm"><i class="${a.icon}"></i></div>
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center justify-between gap-2">
                             <h4 class="font-extrabold text-slate-900 text-sm truncate">${a.title}</h4>
@@ -3927,15 +3682,9 @@
                 const savedSession = sessionStorage.getItem('mergestock_active_user');
                 if (savedSession) {
                     const parsed = JSON.parse(savedSession);
-                    if (parsed && parsed.isGuest) {
-                        startSession(parsed);
-                        return;
-                    }
+                    if (parsed && parsed.isGuest) { startSession(parsed); return; }
                     const freshUser = state.users.find(u => u.id === parsed.id);
-                    if (freshUser) {
-                        startSession(freshUser);
-                        return;
-                    }
+                    if (freshUser) { startSession(freshUser); return; }
                 }
             } catch (e) {}
         });
