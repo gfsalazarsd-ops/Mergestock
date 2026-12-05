@@ -93,6 +93,9 @@
                 </div>
 
                 <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openChangePasswordModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5" title="Cambiar mi contraseña">
+                        <i class="fa-solid fa-key"></i> <span class="hidden sm:inline">Clave</span>
+                    </button>
                     <button onclick="openQrModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5" title="Mostrar QR de acceso rápido">
                         <i class="fa-solid fa-qrcode"></i> <span class="hidden sm:inline">QR Servicio</span>
                     </button>
@@ -157,7 +160,7 @@
 
             <!-- DRAWER MÓVIL -->
             <div id="mobile-drawer" class="hidden fixed inset-0 z-40 bg-slate-900/50 lg:hidden" onclick="toggleMobileDrawer()">
-                <div class="bg-white w-72 h-full p-4 space-y-2 overflow-y-auto" onclick="event.stopPropagation()">
+                <div class="bg-white w-72 h-full p-4 space-y-1.5 shadow-2xl overflow-y-auto" onclick="event.stopPropagation()">
                     <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                         <div>
                             <p id="drawer-user-name" class="text-sm font-extrabold text-[#173F73]">Usuario</p>
@@ -165,6 +168,7 @@
                         </div>
                         <button onclick="toggleMobileDrawer()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
                     </div>
+                    <button onclick="toggleMobileDrawer();openChangePasswordModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-[#1E6FD9] bg-blue-50/70 hover:bg-blue-100"><i class="fa-solid fa-key w-4"></i> Cambiar mi Contraseña</button>
                     <button onclick="navigateTo('inicio');toggleMobileDrawer()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-[#173F73] hover:bg-blue-50"><i class="fa-solid fa-house w-4"></i> Inicio</button>
                     <button onclick="navigateTo('medicamentos');toggleMobileDrawer()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-pills w-4"></i> Medicamentos</button>
                     <button onclick="navigateTo('insumos');toggleMobileDrawer()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-box-open w-4"></i> Insumos Médicos</button>
@@ -890,7 +894,7 @@
                 });
                 const adminPanel = document.getElementById('admin-users-panel');
                 if (adminPanel) {
-                    adminPanel.classList.toggle('hidden', !isAdminUser());
+                    adminPanel.classList.toggle('hidden', !editable);
                 }
             }
 
@@ -1759,6 +1763,7 @@
                 const q = (document.getElementById('rrhh-search')?.value || '').toLowerCase();
                 const area = document.getElementById('rrhh-area-filter')?.value || 'all';
                 const shift = document.getElementById('rrhh-shift-filter')?.value || 'all';
+                const editable = canCurrentUserEdit();
 
                 const list = getUnifiedStaffList().filter(s => {
                     const matchQ = !q || s.name.toLowerCase().includes(q) || (s.cep || '').toLowerCase().includes(q);
@@ -1767,18 +1772,55 @@
                     return matchQ && matchArea && matchShift;
                 });
 
-                document.getElementById('rrhh-grid').innerHTML = list.map(s => `
-                    <div class="bg-slate-50 rounded-2xl p-4 border border-blue-100 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#173F73] text-[11px] font-extrabold">CEP ${s.cep}</span>
-                            <span class="text-[11px] font-bold text-emerald-700">${s.status}</span>
+                document.getElementById('rrhh-grid').innerHTML = list.map(s => {
+                    const isProtectedAdmin = s.cep === '054120' || s.status === 'Administrador' || state.users.some(u => u.isAdmin && u.cep === s.cep);
+                    return `
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-blue-100 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#173F73] text-[11px] font-extrabold">CEP ${s.cep}</span>
+                                <span class="text-[11px] font-bold text-emerald-700">${s.status}</span>
+                            </div>
+                            <h4 class="font-extrabold text-[#173F73] text-sm">${s.name}</h4>
+                            <p class="text-xs text-slate-600">${s.area} • ${s.shift}</p>
                         </div>
-                        <h4 class="font-extrabold text-[#173F73] text-sm">${s.name}</h4>
-                        <p class="text-xs text-slate-600">${s.area} • ${s.shift}</p>
-                        <button onclick="openNewStaffRequestModal('${s.cep}')" class="w-full py-2 rounded-xl bg-[#1E6FD9] text-white text-xs font-extrabold">Solicitar Apoyo / Cobertura</button>
+                        <div class="flex items-center gap-2 pt-1">
+                            <button onclick="openNewStaffRequestModal('${s.cep}')" class="flex-1 py-2 rounded-xl bg-[#1E6FD9] hover:bg-[#173F73] text-white text-xs font-extrabold">Solicitar Apoyo / Cobertura</button>
+                            ${editable && !isProtectedAdmin ? `
+                                <button onclick="deleteStaffOrUserByCep('${s.cep}')" title="Eliminar registro" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-extrabold border border-red-200">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            ` : ''}
+                        </div>
                     </div>
-                `).join('') || '<p class="text-xs text-slate-400 col-span-full text-center py-4">No se encontraron licenciados/as con ese filtro.</p>';
+                `}).join('') || '<p class="text-xs text-slate-400 col-span-full text-center py-4">No se encontraron licenciados/as con ese filtro.</p>';
             }
+
+            window.deleteStaffOrUserByCep = function(cep) {
+                if (!canCurrentUserEdit()) return;
+                const adminMatch = state.users.find(u => u.isAdmin && u.cep === cep);
+                if (adminMatch || cep === '054120') {
+                    showToast('La cuenta del Administrador está protegida y no puede eliminarse.');
+                    return;
+                }
+                const staffIdx = state.staff.findIndex(s => s.cep === cep);
+                const userIdx = state.users.findIndex(u => !u.isAdmin && u.cep === cep);
+                let removedName = '';
+                if (staffIdx !== -1) {
+                    removedName = state.staff[staffIdx].name;
+                    state.staff.splice(staffIdx, 1);
+                }
+                if (userIdx !== -1) {
+                    removedName = removedName || state.users[userIdx].name;
+                    state.users.splice(userIdx, 1);
+                }
+                if (removedName) {
+                    logMovement('RR.HH.', `Personal/Usuario eliminado: ${removedName} (CEP ${cep})`, currentUser.area || 'Servicio', '-1');
+                    saveState();
+                    renderAll();
+                    showToast(`Registro de ${removedName} eliminado.`);
+                }
+            };
 
             function isRequestAddressedToCurrentUser(req) {
                 if (!currentUser) return false;
@@ -1951,7 +1993,8 @@
             };
 
             function renderUsersTable() {
-                if (!isAdminUser()) return;
+                if (!canCurrentUserEdit()) return;
+                const editable = canCurrentUserEdit();
                 document.getElementById('users-table-body').innerHTML = state.users.map(u => `
                     <tr>
                         <td class="py-2.5 px-3 font-bold text-[#173F73]">${u.name}<span class="block text-[10px] text-slate-400">CEP: ${u.cep || 'N/A'}</span></td>
@@ -1963,61 +2006,91 @@
                             </span>
                         </td>
                         <td class="py-2.5 px-3">
-                            ${!u.isAdmin ? `<button onclick="toggleUserEdit('${u.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1E6FD9] font-bold">${u.canEdit ? 'Quitar Edición' : 'Habilitar Edición'}</button>` : '<span class="text-slate-400">Principal</span>'}
+                            ${u.isAdmin ? `
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-slate-400 font-semibold">Principal (Protegido)</span>
+                                    ${isAdminUser() ? `<button onclick="openChangePasswordModal('${u.id}')" title="Cambiar contraseña del Administrador" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold"><i class="fa-solid fa-key"></i> Clave</button>` : ''}
+                                </div>
+                            ` : `
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${isAdminUser() ? `<button onclick="toggleUserEdit('${u.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1E6FD9] font-bold">${u.canEdit ? 'Quitar Edición' : 'Habilitar Edición'}</button>` : ''}
+                                    ${isAdminUser() ? `<button onclick="openChangePasswordModal('${u.id}')" title="Cambiar contraseña de usuario" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold"><i class="fa-solid fa-key"></i> Clave</button>` : ''}
+                                    ${editable ? `<button onclick="deleteUserAccount('${u.id}')" title="Eliminar usuario" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold"><i class="fa-solid fa-trash"></i></button>` : ''}
+                                </div>
+                            `}
                         </td>
                     </tr>
                 `).join('');
             }
 
-            window.toggleUserEdit = function(uid) {
-                if (!isAdminUser()) return;
-                const u = state.users.find(x => x.id === uid);
-                if (u && !u.isAdmin) {
-                    u.canEdit = !u.canEdit;
-                    saveState();
-                    renderAll();
-                    showToast(`Permisos actualizados para ${u.name}.`);
+            window.openChangePasswordModal = function(targetUserId) {
+                if (!currentUser) return;
+                const isSelf = !targetUserId || targetUserId === currentUser.id;
+                if (!isSelf && !isAdminUser()) {
+                    showToast('Solo el Administrador puede cambiar la contraseña de otros usuarios.');
+                    return;
                 }
-            };
+                const targetUser = isSelf
+                    ? state.users.find(x => x.id === currentUser.id)
+                    : state.users.find(x => x.id === targetUserId);
 
-            window.openNewUserModal = function() {
-                if (!isAdminUser()) return;
+                if (!targetUser) {
+                    showToast('El acceso de invitado no tiene contraseña configurable.');
+                    return;
+                }
+
                 const box = document.getElementById('generic-modal-box');
                 box.innerHTML = `
-                    <h3 class="text-base font-extrabold text-[#173F73]">Registrar Nuevo Usuario</h3>
-                    <form id="new-user-form" class="space-y-3 text-xs">
-                        <input id="nu-name" required placeholder="Nombre completo" class="w-full px-3 py-2 rounded-xl border border-blue-200">
-                        <div class="grid grid-cols-2 gap-3">
-                            <input id="nu-cep" required placeholder="N° CEP" class="w-full px-3 py-2 rounded-xl border border-blue-200">
-                            <select id="nu-area" class="w-full px-3 py-2 rounded-xl border border-blue-200">${AREAS_LIST.map(a => `<option value="${a}">${a}</option>`).join('')}</select>
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-extrabold text-[#173F73]">Cambiar Contraseña</h3>
+                        <button onclick="closeGenericModal()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <p class="text-xs text-slate-500">Cuenta: <strong class="text-[#173F73]">${targetUser.name}</strong> (${targetUser.username})</p>
+                    <form id="change-pass-form" class="space-y-3 text-xs">
+                        ${isSelf ? `
+                        <div>
+                            <label class="block font-bold mb-1">Contraseña Actual</label>
+                            <input id="cp-current" type="password" required placeholder="Ingresa tu contraseña actual" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                        </div>` : ''}
+                        <div>
+                            <label class="block font-bold mb-1">Nueva Contraseña</label>
+                            <input id="cp-new" type="password" minlength="4" required placeholder="Mínimo 4 caracteres" class="w-full px-3 py-2 rounded-xl border border-blue-200">
                         </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <input id="nu-user" required placeholder="Usuario" class="w-full px-3 py-2 rounded-xl border border-blue-200">
-                            <input id="nu-pass" required placeholder="Contraseña" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                        <div>
+                            <label class="block font-bold mb-1">Confirmar Nueva Contraseña</label>
+                            <input id="cp-confirm" type="password" minlength="4" required placeholder="Repite la nueva contraseña" class="w-full px-3 py-2 rounded-xl border border-blue-200">
                         </div>
-                        <label class="flex items-center gap-2 font-bold"><input id="nu-edit" type="checkbox"> Habilitar permisos de edición</label>
-                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-extrabold">Crear Usuario</button>
+                        <div id="cp-error" class="hidden text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 p-2 rounded-xl"></div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-[#1E6FD9] hover:bg-[#173F73] text-white font-extrabold">Actualizar Contraseña</button>
                     </form>
                 `;
                 document.getElementById('generic-modal').classList.remove('hidden');
 
-                document.getElementById('new-user-form').addEventListener('submit', function(e) {
+                document.getElementById('change-pass-form').addEventListener('submit', function(e) {
                     e.preventDefault();
-                    state.users.push({
-                        id: 'u' + Date.now(),
-                        name: document.getElementById('nu-name').value.trim(),
-                        cep: document.getElementById('nu-cep').value.trim(),
-                        roleTitle: 'Lic. Enfermería',
-                        area: document.getElementById('nu-area').value,
-                        username: document.getElementById('nu-user').value.trim(),
-                        pass: document.getElementById('nu-pass').value.trim(),
-                        isAdmin: false,
-                        canEdit: document.getElementById('nu-edit').checked
-                    });
+                    const errBox = document.getElementById('cp-error');
+                    if (isSelf) {
+                        const curVal = document.getElementById('cp-current').value.trim();
+                        if (curVal !== targetUser.pass) {
+                            errBox.textContent = 'La contraseña actual no es correcta.';
+                            errBox.classList.remove('hidden');
+                            return;
+                        }
+                    }
+                    const newPass = document.getElementById('cp-new').value.trim();
+                    const confirmPass = document.getElementById('cp-confirm').value.trim();
+                    if (newPass !== confirmPass) {
+                        errBox.textContent = 'Las nuevas contraseñas no coinciden.';
+                        errBox.classList.remove('hidden');
+                        return;
+                    }
+                    targetUser.pass = newPass;
+                    if (isSelf) currentUser.pass = newPass;
+                    logMovement('Seguridad', `Cambio de contraseña: ${targetUser.name} (${targetUser.username})`, targetUser.area || 'Servicio', '0');
                     saveState();
                     renderAll();
                     closeGenericModal();
-                    showToast('Usuario creado correctamente.');
+                    showToast(`Contraseña actualizada correctamente para ${targetUser.name}.`);
                 });
             };
 
