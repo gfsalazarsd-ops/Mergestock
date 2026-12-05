@@ -743,6 +743,40 @@
             let state = loadState();
             let currentUser = null;
 
+            function isAdminUser() {
+                return Boolean(currentUser && currentUser.isAdmin);
+            }
+
+            function canCurrentUserEdit() {
+                return Boolean(currentUser && (currentUser.isAdmin || currentUser.canEdit));
+            }
+
+            function isGuestUser() {
+                return Boolean(!currentUser || currentUser.isGuest);
+            }
+
+            function nowFormatted() {
+                const d = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+            }
+
+            function daysUntil(dateStr) {
+                if (!dateStr) return 999;
+                const diff = new Date(dateStr) - new Date();
+                return Math.ceil(diff / (1000 * 60 * 60 * 24));
+            }
+
+            function showToast(msg) {
+                const box = document.getElementById('toast-box');
+                const txt = document.getElementById('toast-msg');
+                if (!box || !txt) return;
+                txt.textContent = msg;
+                box.classList.remove('hidden');
+                clearTimeout(window._toastTimer);
+                window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+            }
+
             function loadState() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
@@ -756,54 +790,65 @@
 
             function saveState() {
                 try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    const serialized = JSON.stringify(state);
+                    localStorage.setItem(STORAGE_KEY, serialized);
+                    if (window._syncChannel) {
+                        window._syncChannel.postMessage({ type: 'SYNC_STATE', state });
+                    }
                 } catch (e) {}
             }
 
-            function nowFormatted() {
-                const d = new Date();
-                return d.toLocaleDateString('es-PE') + ' ' + d.toLocaleTimeString('es-PE', { hour12: false });
+            // SINCRONIZACIÓN EN TIEMPO REAL ENTRE PESTAÑAS / SESIONES ABIERTAS
+            function applyIncomingState(newState) {
+                if (!newState || typeof newState !== 'object') return;
+                state = Object.assign({}, DEFAULT_STATE, newState);
+                if (currentUser && !currentUser.isGuest) {
+                    const updatedMe = (state.users || []).find(u => u.id === currentUser.id);
+                    if (!updatedMe) {
+                        logoutUser();
+                        showToast('Tu cuenta fue actualizada o removida por el Administrador.');
+                        return;
+                    }
+                    currentUser = updatedMe;
+                    document.getElementById('header-user-name').textContent = currentUser.name;
+                    document.getElementById('header-user-role').textContent = currentUser.isAdmin ? 'Administrador' : (currentUser.canEdit ? 'Edición Habilitada' : 'Solo Lectura y Pedidos');
+                    document.getElementById('drawer-user-name').textContent = currentUser.name;
+                    document.getElementById('drawer-user-role').textContent = currentUser.isAdmin ? 'Administrador' : (currentUser.canEdit ? 'Edición Habilitada' : 'Solo Lectura');
+                }
+                if (currentUser) {
+                    populateAreaSelects();
+                    renderAll();
+                }
             }
 
-            function showToast(msg) {
-                const box = document.getElementById('toast-box');
-                const txt = document.getElementById('toast-msg');
-                if (!box || !txt) return;
-                txt.textContent = msg;
-                box.classList.remove('hidden');
-                clearTimeout(window._toastTimer);
-                window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+            if ('BroadcastChannel' in window) {
+                window._syncChannel = new BroadcastChannel('mergestock_realtime_sync');
+                window._syncChannel.onmessage = (event) => {
+                    if (event.data && event.data.type === 'SYNC_STATE') {
+                        applyIncomingState(event.data.state);
+                    }
+                };
             }
 
-            function canCurrentUserEdit() {
-                return Boolean(currentUser && !currentUser.isGuest && (currentUser.isAdmin || currentUser.canEdit));
-            }
+            window.addEventListener('storage', (event) => {
+                if (event.key === STORAGE_KEY && event.newValue) {
+                    try {
+                        applyIncomingState(JSON.parse(event.newValue));
+                    } catch (e) {}
+                }
+            });
 
-            function isGuestUser() {
-                return Boolean(!currentUser || currentUser.isGuest || currentUser.id === 'guest');
-            }
-
-            function isAdminUser() {
-                return Boolean(currentUser && !currentUser.isGuest && currentUser.isAdmin);
-            }
-
-            function daysUntil(dateStr) {
-                if (!dateStr) return 999;
-                const diff = new Date(dateStr) - new Date();
-                return Math.ceil(diff / (1000 * 60 * 60 * 24));
-            }
-
-            // LOGIN & LOGOUT
             document.getElementById('login-form').addEventListener('submit', function(e) {
                 e.preventDefault();
                 const u = document.getElementById('login-user').value.trim().toLowerCase();
                 const p = document.getElementById('login-pass').value.trim();
-                const found = state.users.find(x =>
+                const err = document.getElementById('login-error');
+
+                const found = (state.users || []).find(x =>
                     (x.username.toLowerCase() === u || (x.cep && x.cep.toLowerCase() === u)) && x.pass === p
                 );
                 if (!found) {
-                    const err = document.getElementById('login-error');
-                    err.textContent = 'Usuario, CEP o contraseña incorrectos.';
+                    err.textContent = 'Usuario/CEP o contraseña incorrectos.';
                     err.classList.remove('hidden');
                     return;
                 }
