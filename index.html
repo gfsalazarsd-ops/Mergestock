@@ -52,6 +52,14 @@
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Conectando Nube Multi-dispositivo...
                     </span>
                 </div>
+                <div class="flex items-center justify-center gap-3 pt-1">
+                    <button type="button" onclick="syncAndResetLocalCache()" class="text-[11px] font-bold text-[#1E6FD9] hover:underline">
+                        <i class="fa-solid fa-rotate"></i> Sincronizar / Reiniciar datos locales
+                    </button>
+                    <button type="button" onclick="openCloudSyncModal()" class="text-[11px] font-bold text-slate-500 hover:underline">
+                        <i class="fa-solid fa-cloud"></i> Configurar Nube
+                    </button>
+                </div>
             </div>
 
             <form id="login-form" class="space-y-4">
@@ -759,7 +767,6 @@
             let isCloudConnected = false;
             let lastSyncedJson = '';
 
-            // Permite pasar ?cloud=URL_FIREBASE en el QR para conectar automáticamente cualquier celular
             const urlCloudParam = new URLSearchParams(window.location.search).get('cloud');
             if (urlCloudParam && urlCloudParam.startsWith('http')) {
                 localStorage.setItem(CLOUD_URL_KEY, urlCloudParam);
@@ -957,7 +964,6 @@
                 }
             });
 
-            // Sincronización continua en tiempo real para todos los ítems de la app
             pullFromCloud(true);
             setInterval(() => pullFromCloud(true), 2000);
             window.addEventListener('focus', () => pullFromCloud(true));
@@ -1013,7 +1019,6 @@
                 e.preventDefault();
                 const err = document.getElementById('login-error');
                 err.classList.add('hidden');
-                // Antes de validar credenciales, consulta la nube por si la contraseña cambió en la PC
                 await pullFromCloud(true);
 
                 const u = document.getElementById('login-user').value.trim().toLowerCase();
@@ -1023,12 +1028,26 @@
                     (x.username.toLowerCase() === u || (x.cep && x.cep.toLowerCase() === u)) && x.pass === p
                 );
                 if (!found) {
-                    err.textContent = 'Usuario/CEP o contraseña incorrectos.';
+                    const cloudHint = isCloudConnected ? '' : ' (Nota: sin conexión a nube real; si cambiaste clave en PC, configura tu URL de Firebase en "Configurar Nube").';
+                    err.textContent = 'Usuario/CEP o contraseña incorrectos.' + cloudHint;
                     err.classList.remove('hidden');
                     return;
                 }
                 startSession(found);
             });
+
+            window.syncAndResetLocalCache = async function() {
+                localStorage.removeItem(STORAGE_KEY);
+                state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                const ok = await pullFromCloud(true);
+                if (!ok) {
+                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+                }
+                document.getElementById('login-user').value = '';
+                document.getElementById('login-pass').value = '';
+                document.getElementById('login-error').classList.add('hidden');
+                showToast(ok ? 'Datos sincronizados desde la nube.' : 'Caché local restablecida.');
+            };
 
             window.guestQrLogin = function() {
                 startSession({
@@ -1131,7 +1150,6 @@
                 }
             }
 
-            // ALERTAS DEL SISTEMA
             function buildAlertsList() {
                 const alerts = [];
 
@@ -1280,7 +1298,6 @@
                 }
             }
 
-            // DASHBOARD
             function renderDashboard() {
                 if (!currentUser) return;
                 document.getElementById('dash-welcome').textContent = `¡Bienvenido/a, ${currentUser.name}!`;
@@ -1316,7 +1333,6 @@
                 }
             }
 
-            // MEDICAMENTOS E INSUMOS
             function renderMedicamentos() {
                 const q = (document.getElementById('med-search')?.value || '').toLowerCase();
                 const area = document.getElementById('med-area-filter')?.value || 'all';
@@ -1520,7 +1536,6 @@
                 showToast('Producto eliminado del catálogo.');
             };
 
-            // EQUIPOS Y MATERIALES
             function renderEquipment() {
                 const editable = canCurrentUserEdit();
                 document.getElementById('eq-grid').innerHTML = state.equipment.map(eq => {
@@ -1639,7 +1654,6 @@
                 showToast('Equipo eliminado.');
             };
 
-            // PEDIDOS DE ENFERMERÍA
             window.openNewSupplyOrderModal = function(defaultKind = 'Medicamento', preselectedId = '') {
                 if (isGuestUser()) {
                     showToast('Inicia sesión con un usuario registrado para realizar solicitudes.');
@@ -1901,7 +1915,6 @@
                 });
             };
 
-            // MOVIMIENTOS DIRECTOS Y AUDITORÍA
             document.getElementById('movement-form').addEventListener('submit', function(e) {
                 e.preventDefault();
                 if (!canCurrentUserEdit()) return;
@@ -1957,7 +1970,6 @@
                 `).join('');
             }
 
-            // CONSULTA POR ÁREAS
             function renderConsulta() {
                 const area = document.getElementById('consulta-area-select')?.value || 'all';
                 const q = (document.getElementById('consulta-search')?.value || '').toLowerCase();
@@ -1981,7 +1993,6 @@
                 `).join('') || '<p class="text-xs text-slate-400 col-span-full text-center py-6">No hay ítems registrados en esta área.</p>';
             }
 
-            // RR.HH., COBERTURA POR CEP Y USUARIOS
             function getUnifiedStaffList() {
                 const combined = [...state.staff];
                 state.users.forEach(u => {
@@ -2444,7 +2455,6 @@
                 });
             };
 
-            // REPORTES DINÁMICOS EN TIEMPO REAL
             function renderReports() {
                 const topMedsBox = document.getElementById('rep-top-meds');
                 const topSupBox = document.getElementById('rep-top-supplies');
@@ -2574,7 +2584,6 @@
                     : `Todos los equipos (${totalEq}/${totalEq}) operativos`;
             }
 
-            // CALCULADORA CLÍNICA
             window.calculateDrip = function() {
                 const vol = Number(document.getElementById('calc-vol')?.value || 0);
                 const hrs = Number(document.getElementById('calc-hours')?.value || 0);
@@ -2598,7 +2607,6 @@
                 res.innerHTML = `Dosis total: <strong>${totalMg} mg</strong> • Volumen a cargar: <strong>${mlLoad} mL</strong>`;
             };
 
-            // QR MODAL
             window.openQrModal = function() {
                 const box = document.getElementById('generic-modal-box');
                 const baseUrl = window.location.href.split('?')[0];
