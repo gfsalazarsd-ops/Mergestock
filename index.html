@@ -69,6 +69,12 @@
                     <i class="fa-solid fa-right-to-bracket"></i> Ingresar al Servicio
                 </button>
             </form>
+
+            <div class="pt-3 border-t border-slate-100">
+                <button type="button" onclick="guestQrLogin()" class="w-full py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#173F73] border border-blue-200 font-extrabold text-xs transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-qrcode text-[#1E6FD9] text-sm"></i> Acceso Invitado por QR (Solo Consulta)
+                </button>
+            </div>
         </div>
     </div>
 
@@ -93,7 +99,7 @@
                 </div>
 
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <button onclick="openChangePasswordModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5" title="Cambiar mi contraseña">
+                    <button onclick="openChangePasswordModal()" class="registered-only-btn px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5" title="Cambiar mi contraseña">
                         <i class="fa-solid fa-key"></i> <span class="hidden sm:inline">Clave</span>
                     </button>
                     <button onclick="openQrModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5" title="Mostrar QR de acceso rápido">
@@ -168,7 +174,7 @@
                         </div>
                         <button onclick="toggleMobileDrawer()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
                     </div>
-                    <button onclick="toggleMobileDrawer();openChangePasswordModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-[#1E6FD9] bg-blue-50/70 hover:bg-blue-100"><i class="fa-solid fa-key w-4"></i> Cambiar mi Contraseña</button>
+                    <button onclick="toggleMobileDrawer();openChangePasswordModal()" class="registered-only-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-[#1E6FD9] bg-blue-50/70 hover:bg-blue-100"><i class="fa-solid fa-key w-4"></i> Cambiar mi Contraseña</button>
                     <button onclick="navigateTo('inicio');toggleMobileDrawer()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-[#173F73] hover:bg-blue-50"><i class="fa-solid fa-house w-4"></i> Inicio</button>
                     <button onclick="navigateTo('medicamentos');toggleMobileDrawer()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-pills w-4"></i> Medicamentos</button>
                     <button onclick="navigateTo('insumos');toggleMobileDrawer()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-box-open w-4"></i> Insumos Médicos</button>
@@ -201,7 +207,7 @@
                             <p class="text-xs text-slate-500 mt-0.5">Control integral de stock, lotes, pedidos de enfermería y cobertura de turno en Emergencia.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="openNewSupplyOrderModal()" class="px-4 py-2.5 rounded-xl bg-[#1E6FD9] hover:bg-[#173F73] text-white text-xs font-extrabold shadow flex items-center gap-2">
+                            <button onclick="openNewSupplyOrderModal()" class="registered-only-btn px-4 py-2.5 rounded-xl bg-[#1E6FD9] hover:bg-[#173F73] text-white text-xs font-extrabold shadow flex items-center gap-2">
                                 <i class="fa-solid fa-paper-plane"></i> Solicitar Insumos / Med.
                             </button>
                             <button onclick="navigateTo('inventario')" class="px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#173F73] border border-blue-200 text-xs font-extrabold flex items-center gap-2">
@@ -281,7 +287,7 @@
                             <p class="text-xs text-slate-500">Control de stock disponible, mínimos/máximos, lotes, fechas de vencimiento y ubicación por área.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="openNewSupplyOrderModal('Medicamento')" class="px-3.5 py-2.5 rounded-xl bg-blue-50 text-[#1E6FD9] border border-blue-200 text-xs font-extrabold flex items-center gap-1.5">
+                            <button onclick="openNewSupplyOrderModal('Medicamento')" class="registered-only-btn px-3.5 py-2.5 rounded-xl bg-blue-50 text-[#1E6FD9] border border-blue-200 text-xs font-extrabold flex items-center gap-1.5">
                                 <i class="fa-solid fa-paper-plane"></i> Solicitar Medicamento
                             </button>
                             <button onclick="openCatalogModal('medication')" class="edit-only-btn px-4 py-2.5 rounded-xl bg-[#1E6FD9] text-white text-xs font-extrabold shadow flex items-center gap-1.5">
@@ -312,7 +318,7 @@
                             <p class="text-xs text-slate-500">Control de bioseguridad, venoclisis, curaciones, sondas y reposición por área.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="openNewSupplyOrderModal('Insumo')" class="px-3.5 py-2.5 rounded-xl bg-blue-50 text-[#1E6FD9] border border-blue-200 text-xs font-extrabold flex items-center gap-1.5">
+                            <button onclick="openNewSupplyOrderModal('Insumo')" class="registered-only-btn px-3.5 py-2.5 rounded-xl bg-blue-50 text-[#1E6FD9] border border-blue-200 text-xs font-extrabold flex items-center gap-1.5">
                                 <i class="fa-solid fa-paper-plane"></i> Solicitar Insumo
                             </button>
                             <button onclick="openCatalogModal('supply')" class="edit-only-btn px-4 py-2.5 rounded-xl bg-[#1E6FD9] text-white text-xs font-extrabold shadow flex items-center gap-1.5">
@@ -342,7 +348,7 @@
                             <p class="text-xs text-slate-500">Monitores, desfibriladores, aspiradores, oxígeno y control de mantenimiento.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="openNewSupplyOrderModal('Material / Equipo')" class="px-3.5 py-2.5 rounded-xl bg-blue-50 text-[#1E6FD9] border border-blue-200 text-xs font-extrabold flex items-center gap-1.5">
+                            <button onclick="openNewSupplyOrderModal('Material / Equipo')" class="registered-only-btn px-3.5 py-2.5 rounded-xl bg-blue-50 text-[#1E6FD9] border border-blue-200 text-xs font-extrabold flex items-center gap-1.5">
                                 <i class="fa-solid fa-paper-plane"></i> Solicitar Material
                             </button>
                             <button onclick="openEquipmentModal()" class="edit-only-btn px-4 py-2.5 rounded-xl bg-[#1E6FD9] text-white text-xs font-extrabold shadow flex items-center gap-1.5">
@@ -363,7 +369,7 @@
                                 <h2 class="text-lg font-extrabold text-[#173F73]">Pedidos de Medicamentos, Insumos y Materiales</h2>
                                 <p class="text-xs text-slate-500">Flujo completo: Pendiente → Aprobada / Observada / Rechazada → Entregada → Recibida con confirmación.</p>
                             </div>
-                            <button onclick="openNewSupplyOrderModal()" class="px-4 py-2.5 rounded-xl bg-[#1E6FD9] hover:bg-[#173F73] text-white text-xs font-extrabold shadow flex items-center gap-2 shrink-0">
+                            <button onclick="openNewSupplyOrderModal()" class="registered-only-btn px-4 py-2.5 rounded-xl bg-[#1E6FD9] hover:bg-[#173F73] text-white text-xs font-extrabold shadow flex items-center gap-2 shrink-0">
                                 <i class="fa-solid fa-plus"></i> Nuevo Pedido de Área
                             </button>
                         </div>
@@ -445,7 +451,7 @@
                                 <h2 class="text-lg font-extrabold text-[#173F73]">Recursos Humanos • Licenciados en Enfermería</h2>
                                 <p class="text-xs text-slate-500">Búsqueda unificada por nombre o registro CEP (personal de guardia y usuarios del sistema).</p>
                             </div>
-                            <button onclick="openNewStaffRequestModal()" class="px-4 py-2.5 rounded-xl bg-[#1E6FD9] text-white text-xs font-extrabold shadow flex items-center gap-2 shrink-0">
+                            <button onclick="openNewStaffRequestModal()" class="registered-only-btn px-4 py-2.5 rounded-xl bg-[#1E6FD9] text-white text-xs font-extrabold shadow flex items-center gap-2 shrink-0">
                                 <i class="fa-solid fa-paper-plane"></i> Nueva Solicitud de Colega
                             </button>
                         </div>
@@ -473,12 +479,12 @@
                         <div id="staff-requests-list" class="space-y-3"></div>
                     </div>
 
-                    <!-- Control de Usuarios (Solo Admin) -->
+                    <!-- Control de Usuarios (Admin y Editores Autorizados) -->
                     <div id="admin-users-panel" class="hidden bg-white rounded-2xl p-5 border border-blue-100 shadow-sm space-y-4">
                         <div class="flex items-center justify-between">
                             <div>
-                                <h3 class="font-extrabold text-[#173F73] text-sm">Control de Usuarios y Permisos de Edición (Administrador)</h3>
-                                <p class="text-xs text-slate-500">Asigna o retira permisos de edición a cada usuario.</p>
+                                <h3 class="font-extrabold text-[#173F73] text-sm">Control de Usuarios y Permisos de Edición</h3>
+                                <p class="text-xs text-slate-500">Gestiona altas, claves y permisos de edición del personal autorizado.</p>
                             </div>
                             <button onclick="openNewUserModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold flex items-center gap-1.5">
                                 <i class="fa-solid fa-user-plus"></i> Nuevo Usuario
@@ -770,11 +776,15 @@
             }
 
             function canCurrentUserEdit() {
-                return Boolean(currentUser && (currentUser.isAdmin || currentUser.canEdit));
+                return Boolean(currentUser && !currentUser.isGuest && (currentUser.isAdmin || currentUser.canEdit));
+            }
+
+            function isGuestUser() {
+                return Boolean(!currentUser || currentUser.isGuest || currentUser.id === 'guest');
             }
 
             function isAdminUser() {
-                return Boolean(currentUser && currentUser.isAdmin);
+                return Boolean(currentUser && !currentUser.isGuest && currentUser.isAdmin);
             }
 
             function daysUntil(dateStr) {
@@ -813,6 +823,7 @@
                     roleTitle: 'Acceso Invitado QR',
                     area: 'Servicio de Emergencia',
                     username: 'invitado',
+                    isGuest: true,
                     isAdmin: false,
                     canEdit: false
                 });
@@ -825,10 +836,9 @@
                 document.getElementById('app-shell').classList.remove('hidden');
 
                 document.getElementById('header-user-name').textContent = user.name;
-                document.getElementById('header-user-role').textContent = user.isAdmin ? 'Administrador' : (user.canEdit ? 'Edición Habilitada' : 'Solo Lectura y Pedidos');
+                document.getElementById('header-user-role').textContent = user.isGuest ? 'Invitado (Solo Consulta)' : (user.isAdmin ? 'Administrador' : (user.canEdit ? 'Edición Habilitada' : 'Solo Lectura y Pedidos'));
                 document.getElementById('drawer-user-name').textContent = user.name;
-                document.getElementById('drawer-user-role').textContent = user.isAdmin ? 'Administrador' : (user.canEdit ? 'Edición Habilitada' : 'Solo Lectura');
-
+                document.getElementById('drawer-user-role').textContent = user.isGuest ? 'Invitado (Solo Consulta)' : (user.isAdmin ? 'Administrador' : (user.canEdit ? 'Edición Habilitada' : 'Solo Lectura'));
                 populateAreaSelects();
                 renderAll();
                 calculateDrip();
@@ -889,8 +899,12 @@
 
             function applyPermissionVisibility() {
                 const editable = canCurrentUserEdit();
+                const registered = !isGuestUser();
                 document.querySelectorAll('.edit-only-btn').forEach(el => {
                     el.style.display = editable ? '' : 'none';
+                });
+                document.querySelectorAll('.registered-only-btn').forEach(el => {
+                    el.style.display = registered ? '' : 'none';
                 });
                 const adminPanel = document.getElementById('admin-users-panel');
                 if (adminPanel) {
@@ -1020,11 +1034,13 @@
                 const dashBox = document.getElementById('dash-alerts-list');
                 const fullBox = document.getElementById('all-alerts-list');
                 const editable = canCurrentUserEdit();
+                const registered = !isGuestUser();
 
                 const renderCard = (a) => {
                     const colors = a.level === 'urgent'
                         ? 'bg-red-50 border-red-200 text-red-900'
                         : (a.level === 'warning' ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-blue-50 border-blue-200 text-[#173F73]');
+                    const showActionBtn = registered || !String(a.actionFn || '').includes('openNewSupplyOrderModal');
                     return `
                         <div class="p-3.5 rounded-xl border ${colors} flex items-start justify-between gap-3">
                             <div class="space-y-1">
@@ -1032,9 +1048,9 @@
                                 <p class="text-[11px] opacity-90">${a.desc}</p>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button onclick="${a.actionFn}" class="px-2.5 py-1.5 rounded-lg bg-white text-[#173F73] text-[11px] font-extrabold shadow-sm border border-slate-200">
+                                ${showActionBtn ? `<button onclick="${a.actionFn}" class="px-2.5 py-1.5 rounded-lg bg-white text-[#173F73] text-[11px] font-extrabold shadow-sm border border-slate-200">
                                     ${a.actionLabel}
-                                </button>
+                                </button>` : ''}
                                 ${editable ? `<button onclick="dismissAlert('${a.id}')" title="Eliminar alerta" class="w-7 h-7 rounded-lg bg-white/80 hover:bg-red-100 text-red-600 flex items-center justify-center"><i class="fa-solid fa-trash text-[11px]"></i></button>` : ''}
                             </div>
                         </div>
@@ -1053,7 +1069,7 @@
             function renderDashboard() {
                 if (!currentUser) return;
                 document.getElementById('dash-welcome').textContent = `¡Bienvenido/a, ${currentUser.name}!`;
-                document.getElementById('dash-role-pill').textContent = currentUser.isAdmin ? 'Administrador • Jefatura' : (currentUser.canEdit ? 'Edición Habilitada' : 'Solo Lectura y Pedidos');
+                document.getElementById('dash-role-pill').textContent = currentUser.isGuest ? 'Invitado QR • Solo Visualización' : (currentUser.isAdmin ? 'Administrador • Jefatura' : (currentUser.canEdit ? 'Edición Habilitada' : 'Solo Lectura y Pedidos'));
                 document.getElementById('dash-clock').textContent = nowFormatted();
 
                 const allItems = [...state.medications, ...state.supplies];
@@ -1091,7 +1107,7 @@
                 const area = document.getElementById('med-area-filter')?.value || 'all';
                 const status = document.getElementById('med-status-filter')?.value || 'all';
                 const editable = canCurrentUserEdit();
-
+                const registered = !isGuestUser();
                 const filtered = state.medications.filter(m => {
                     const matchQ = !q || m.name.toLowerCase().includes(q) || m.conc.toLowerCase().includes(q) || (m.lot || '').toLowerCase().includes(q);
                     const matchArea = area === 'all' || m.area === area;
@@ -1122,13 +1138,14 @@
                                 </div>
                                 <p class="text-[11px] text-slate-500 pt-1">Lote: <strong>${m.lot || 'S/L'}</strong> • Vence: <strong class="${d <= 90 ? 'text-red-600' : 'text-slate-700'}">${m.exp || 'N/A'}</strong></p>
                             </div>
+                            ${registered ? `
                             <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
                                 <button onclick="openNewSupplyOrderModal('Medicamento', '${m.id}')" class="flex-1 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#173F73] text-xs font-extrabold">Pedir</button>
                                 ${editable ? `
                                     <button onclick="openCatalogModal('medication', '${m.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"><i class="fa-solid fa-pen"></i></button>
                                     <button onclick="deleteCatalogItem('medication', '${m.id}')" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
                                 ` : ''}
-                            </div>
+                            </div>` : `<div class="pt-2 border-t border-slate-100 text-center text-[11px] text-slate-400 font-semibold">Modo invitado: solo lectura</div>`}
                         </div>
                     `;
                 }).join('') || '<p class="text-xs text-slate-400 col-span-full text-center py-6">No se encontraron medicamentos con ese filtro.</p>';
@@ -1139,7 +1156,7 @@
                 const area = document.getElementById('sup-area-filter')?.value || 'all';
                 const status = document.getElementById('sup-status-filter')?.value || 'all';
                 const editable = canCurrentUserEdit();
-
+                const registered = !isGuestUser();
                 const filtered = state.supplies.filter(s => {
                     const matchQ = !q || s.name.toLowerCase().includes(q) || s.category.toLowerCase().includes(q) || (s.lot || '').toLowerCase().includes(q);
                     const matchArea = area === 'all' || s.area === area;
@@ -1168,13 +1185,14 @@
                                 </div>
                                 <p class="text-[11px] text-slate-500 pt-1">Lote: <strong>${s.lot || 'S/L'}</strong> • Vence: <strong>${s.exp || 'N/A'}</strong></p>
                             </div>
+                            ${registered ? `
                             <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
                                 <button onclick="openNewSupplyOrderModal('Insumo', '${s.id}')" class="flex-1 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#173F73] text-xs font-extrabold">Pedir</button>
                                 ${editable ? `
                                     <button onclick="openCatalogModal('supply', '${s.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"><i class="fa-solid fa-pen"></i></button>
                                     <button onclick="deleteCatalogItem('supply', '${s.id}')" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
                                 ` : ''}
-                            </div>
+                            </div>` : `<div class="pt-2 border-t border-slate-100 text-center text-[11px] text-slate-400 font-semibold">Modo invitado: solo lectura</div>`}
                         </div>
                     `;
                 }).join('') || '<p class="text-xs text-slate-400 col-span-full text-center py-6">No se encontraron insumos con ese filtro.</p>';
@@ -1408,6 +1426,10 @@
 
             // PEDIDOS DE ENFERMERÍA (PENDIENTE -> APROBADA/OBSERVADA/RECHAZADA -> ENTREGADA -> RECIBIDA)
             window.openNewSupplyOrderModal = function(defaultKind = 'Medicamento', preselectedId = '') {
+                if (isGuestUser()) {
+                    showToast('Inicia sesión con un usuario registrado para realizar solicitudes.');
+                    return;
+                }
                 const box = document.getElementById('generic-modal-box');
                 const buildOptions = (kind) => {
                     if (kind === 'Medicamento') {
@@ -1518,7 +1540,7 @@
                 const statusF = document.getElementById('order-status-filter')?.value || 'all';
                 const areaF = document.getElementById('order-area-filter')?.value || 'all';
                 const editable = canCurrentUserEdit();
-
+                const registered = !isGuestUser();
                 const list = state.supplyOrders.filter(o => {
                     return (statusF === 'all' || o.status === statusF) && (areaF === 'all' || o.area === areaF);
                 });
@@ -1557,7 +1579,7 @@
                             ${editable && o.status === 'Aprobada' ? `
                                 <button onclick="deliverSupplyOrder('${o.id}')" class="px-3 py-1.5 rounded-xl bg-[#1E6FD9] text-white text-[11px] font-extrabold">Marcar Entregada (Descontar Stock)</button>
                             ` : ''}
-                            ${o.status === 'Entregada' ? `
+                            ${registered && o.status === 'Entregada' ? `
                                 <button onclick="openConfirmReceiptModal('${o.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold">Confirmar Cantidad Recibida</button>
                             ` : ''}
                         </div>
@@ -1626,6 +1648,10 @@
             };
 
             window.openConfirmReceiptModal = function(orderId) {
+                if (isGuestUser()) {
+                    showToast('Debes iniciar sesión con un usuario registrado para confirmar recepciones.');
+                    return;
+                }
                 const ord = state.supplyOrders.find(x => x.id === orderId);
                 if (!ord) return;
                 const expected = ord.approvedQty ?? ord.qty;
@@ -1764,6 +1790,7 @@
                 const area = document.getElementById('rrhh-area-filter')?.value || 'all';
                 const shift = document.getElementById('rrhh-shift-filter')?.value || 'all';
                 const editable = canCurrentUserEdit();
+                const registered = !isGuestUser();
 
                 const list = getUnifiedStaffList().filter(s => {
                     const matchQ = !q || s.name.toLowerCase().includes(q) || (s.cep || '').toLowerCase().includes(q);
@@ -1784,6 +1811,7 @@
                             <h4 class="font-extrabold text-[#173F73] text-sm">${s.name}</h4>
                             <p class="text-xs text-slate-600">${s.area} • ${s.shift}</p>
                         </div>
+                        ${registered ? `
                         <div class="flex items-center gap-2 pt-1">
                             <button onclick="openNewStaffRequestModal('${s.cep}')" class="flex-1 py-2 rounded-xl bg-[#1E6FD9] hover:bg-[#173F73] text-white text-xs font-extrabold">Solicitar Apoyo / Cobertura</button>
                             ${editable && !isProtectedAdmin ? `
@@ -1791,7 +1819,7 @@
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             ` : ''}
-                        </div>
+                        </div>` : `<div class="pt-1 text-[11px] text-slate-400 font-semibold">Modo invitado: inicia sesión para solicitar cobertura</div>`}
                     </div>
                 `}).join('') || '<p class="text-xs text-slate-400 col-span-full text-center py-4">No se encontraron licenciados/as con ese filtro.</p>';
             }
@@ -1927,6 +1955,10 @@
             }
 
             window.openNewStaffRequestModal = function(preCep = '') {
+                if (isGuestUser()) {
+                    showToast('Inicia sesión con un usuario registrado para solicitar apoyo o cobertura.');
+                    return;
+                }
                 const unified = getUnifiedStaffList();
                 const box = document.getElementById('generic-modal-box');
                 box.innerHTML = `
@@ -2023,8 +2055,111 @@
                 `).join('');
             }
 
+            window.openNewUserModal = function() {
+                if (!canCurrentUserEdit()) return;
+                const box = document.getElementById('generic-modal-box');
+                box.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-extrabold text-[#173F73]">Registrar Nuevo Usuario del Servicio</h3>
+                        <button onclick="closeGenericModal()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <form id="new-user-form" class="space-y-3 text-xs">
+                        <div>
+                            <label class="block font-bold mb-1">Nombre Completo del Profesional</label>
+                            <input id="nu-name" required placeholder="Ej. Lic. Enf. María Torres" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold mb-1">Registro CEP</label>
+                                <input id="nu-cep" required placeholder="Ej. 084512" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-1">Área Asignada</label>
+                                <select id="nu-area" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                                    ${AREAS_LIST.map(a => `<option value="${a}">${a}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold mb-1">Usuario de Acceso</label>
+                                <input id="nu-username" required placeholder="Ej. mtorres" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-1">Contraseña Inicial</label>
+                                <input id="nu-pass" type="text" required value="123456" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                            </div>
+                        </div>
+                        ${isAdminUser() ? `
+                        <label class="flex items-center gap-2 pt-1 font-bold text-[#173F73] cursor-pointer">
+                            <input id="nu-can-edit" type="checkbox" class="rounded border-blue-300">
+                            Habilitar permisos de edición (inventario, alertas y registros)
+                        </label>` : ''}
+                        <div id="nu-error" class="hidden text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 p-2 rounded-xl"></div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">Crear Usuario</button>
+                    </form>
+                `;
+                document.getElementById('generic-modal').classList.remove('hidden');
+
+                document.getElementById('new-user-form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const username = document.getElementById('nu-username').value.trim().toLowerCase();
+                    const cep = document.getElementById('nu-cep').value.trim();
+                    const err = document.getElementById('nu-error');
+                    if (state.users.some(u => u.username.toLowerCase() === username || (cep && u.cep === cep))) {
+                        err.textContent = 'Ya existe un usuario registrado con ese nombre de usuario o CEP.';
+                        err.classList.remove('hidden');
+                        return;
+                    }
+                    const newUser = {
+                        id: 'u' + Date.now(),
+                        name: document.getElementById('nu-name').value.trim(),
+                        cep,
+                        roleTitle: 'Lic. Enfermería',
+                        area: document.getElementById('nu-area').value,
+                        username,
+                        pass: document.getElementById('nu-pass').value.trim(),
+                        isAdmin: false,
+                        canEdit: isAdminUser() ? Boolean(document.getElementById('nu-can-edit')?.checked) : false
+                    };
+                    state.users.push(newUser);
+                    logMovement('Usuarios', `Nuevo usuario creado: ${newUser.name} (CEP ${newUser.cep})`, newUser.area, '+1');
+                    saveState();
+                    renderAll();
+                    closeGenericModal();
+                    showToast(`Usuario ${newUser.name} creado correctamente.`);
+                });
+            };
+
+            window.toggleUserEdit = function(userId) {
+                if (!isAdminUser()) return;
+                const u = state.users.find(x => x.id === userId);
+                if (!u || u.isAdmin) return;
+                u.canEdit = !u.canEdit;
+                logMovement('Usuarios', `Permiso de edición ${u.canEdit ? 'habilitado' : 'retirado'} a ${u.name}`, u.area, '0');
+                saveState();
+                renderAll();
+                showToast(`Permisos actualizados para ${u.name}.`);
+            };
+
+            window.deleteUserAccount = function(userId) {
+                if (!canCurrentUserEdit()) return;
+                const idx = state.users.findIndex(x => x.id === userId);
+                if (idx === -1) return;
+                const target = state.users[idx];
+                if (target.isAdmin || target.cep === '054120') {
+                    showToast('La cuenta del Administrador está protegida y no puede eliminarse.');
+                    return;
+                }
+                state.users.splice(idx, 1);
+                logMovement('Usuarios', `Usuario eliminado: ${target.name} (${target.username})`, target.area, '-1');
+                saveState();
+                renderAll();
+                showToast(`Usuario ${target.name} eliminado.`);
+            };
+
             window.openChangePasswordModal = function(targetUserId) {
-                if (!currentUser) return;
+                if (!currentUser || isGuestUser()) return;
                 const isSelf = !targetUserId || targetUserId === currentUser.id;
                 if (!isSelf && !isAdminUser()) {
                     showToast('Solo el Administrador puede cambiar la contraseña de otros usuarios.');
@@ -2251,18 +2386,19 @@
             // QR MODAL
             window.openQrModal = function() {
                 const box = document.getElementById('generic-modal-box');
+                const qrUrl = window.location.href.split('?')[0] + '?qr=1';
                 box.innerHTML = `
                     <div class="flex items-center justify-between">
                         <h3 class="text-base font-extrabold text-[#173F73]">Código QR — Consulta Rápida del Servicio</h3>
                         <button onclick="closeGenericModal()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
                     </div>
-                    <p class="text-xs text-slate-500">Escanea desde cualquier celular de guardia para ingresar en modo consulta.</p>
+                    <p class="text-xs text-slate-500">Escanea desde cualquier celular de guardia para ingresar automáticamente en modo consulta.</p>
                     <div id="qr-container" class="flex justify-center py-3"></div>
                 `;
                 document.getElementById('generic-modal').classList.remove('hidden');
                 if (window.QRCode) {
                     new QRCode(document.getElementById('qr-container'), {
-                        text: window.location.href,
+                        text: qrUrl,
                         width: 180,
                         height: 180,
                         colorDark: '#173F73',
@@ -2291,6 +2427,10 @@
                 renderReports();
                 renderColleagueBanner();
             };
+
+            if (new URLSearchParams(window.location.search).get('qr') === '1') {
+                guestQrLogin();
+            }
         })();
     </script>
 </body>
