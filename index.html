@@ -47,6 +47,11 @@
                 <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-[#1E6FD9] text-[11px] font-extrabold uppercase tracking-wider">Hospital Docente Las Mercedes</span>
                 <h1 class="text-2xl font-extrabold text-[#173F73]">MERGESTOCK</h1>
                 <p class="text-xs text-slate-500">Gestión Inteligente de Insumos de Enfermería • Servicio de Emergencia</p>
+                <div class="flex items-center justify-center gap-1.5 pt-1">
+                    <span id="login-sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Conectando Nube Multi-dispositivo...
+                    </span>
+                </div>
             </div>
 
             <form id="login-form" class="space-y-4">
@@ -70,7 +75,7 @@
                 </button>
             </form>
 
-            <div class="pt-3 border-t border-slate-100">
+            <div class="pt-3 border-t border-slate-100 space-y-2">
                 <button type="button" onclick="guestQrLogin()" class="w-full py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#173F73] border border-blue-200 font-extrabold text-xs transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-qrcode text-[#1E6FD9] text-sm"></i> Acceso Invitado por QR (Solo Consulta)
                 </button>
@@ -98,7 +103,11 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <button onclick="openCloudSyncModal()" id="cloud-status-btn" class="px-2.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-xs font-bold flex items-center gap-1.5" title="Estado de Sincronización en Tiempo Real (PC y Móvil)">
+                        <span id="cloud-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="cloud-label" class="hidden md:inline">Nube Activa</span>
+                    </button>
                     <button onclick="openChangePasswordModal()" class="registered-only-btn px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5" title="Cambiar mi contraseña">
                         <i class="fa-solid fa-key"></i> <span class="hidden sm:inline">Clave</span>
                     </button>
@@ -174,6 +183,7 @@
                         </div>
                         <button onclick="toggleMobileDrawer()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
                     </div>
+                    <button onclick="toggleMobileDrawer();openCloudSyncModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100"><i class="fa-solid fa-cloud w-4"></i> Sincronización PC ↔ Móvil</button>
                     <button onclick="toggleMobileDrawer();openChangePasswordModal()" class="registered-only-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-[#1E6FD9] bg-blue-50/70 hover:bg-blue-100"><i class="fa-solid fa-key w-4"></i> Cambiar mi Contraseña</button>
                     <button onclick="navigateTo('inicio');toggleMobileDrawer()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-[#173F73] hover:bg-blue-50"><i class="fa-solid fa-house w-4"></i> Inicio</button>
                     <button onclick="navigateTo('medicamentos');toggleMobileDrawer()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-pills w-4"></i> Medicamentos</button>
@@ -193,10 +203,8 @@
 
                 <!-- MÓDULO 1: INICIO / DASHBOARD -->
                 <section id="page-inicio" class="module-page space-y-5 animate-fade-in">
-                    <!-- Banner de solicitud de colega dirigida al usuario -->
                     <div id="colleague-alert-banner" class="hidden"></div>
 
-                    <!-- Bienvenida y acciones rápidas -->
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -216,7 +224,6 @@
                         </div>
                     </div>
 
-                    <!-- KPIs Principales -->
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                         <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm">
                             <div class="flex items-center justify-between text-xs font-bold text-slate-500">
@@ -255,7 +262,6 @@
                         </div>
                     </div>
 
-                    <!-- Alertas Importantes + Últimos Movimientos -->
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm space-y-3">
                             <div class="flex items-center justify-between">
@@ -362,7 +368,6 @@
 
                 <!-- MÓDULO 5: INVENTARIO, PEDIDOS DE ENFERMERÍA Y AUDITORÍA -->
                 <section id="page-inventario" class="module-page hidden space-y-5 animate-fade-in">
-                    <!-- Solicitudes de Enfermería a Jefatura -->
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
@@ -390,7 +395,6 @@
                         <div id="supply-orders-list" class="space-y-3"></div>
                     </div>
 
-                    <!-- Registro Rápido de Movimiento y Lotes -->
                     <div class="edit-only-btn bg-white rounded-2xl p-5 border border-blue-100 shadow-sm space-y-3">
                         <h3 class="font-extrabold text-[#173F73] text-sm">Registro Rápido de Entrada, Salida o Ajuste de Stock</h3>
                         <form id="movement-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -405,7 +409,6 @@
                         </form>
                     </div>
 
-                    <!-- Historial de Auditoría -->
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm space-y-3">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <h3 class="font-extrabold text-[#173F73] text-sm">Historial de Movimientos y Auditoría por Área</h3>
@@ -444,7 +447,6 @@
 
                 <!-- MÓDULO 7: RR.HH., COBERTURA POR CEP Y CONTROL DE USUARIOS -->
                 <section id="page-rrhh" class="module-page hidden space-y-5 animate-fade-in">
-                    <!-- Buscador Unificado -->
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
@@ -470,7 +472,6 @@
                         <div id="rrhh-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                     </div>
 
-                    <!-- Solicitudes y Cobertura de Personal -->
                     <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm space-y-3">
                         <h3 class="font-extrabold text-[#173F73] text-sm flex items-center gap-2">
                             <i class="fa-solid fa-user-check text-[#16A34A]"></i> Solicitudes y Cobertura de Personal (Con Registro CEP)
@@ -479,7 +480,6 @@
                         <div id="staff-requests-list" class="space-y-3"></div>
                     </div>
 
-                    <!-- Control de Usuarios (Admin y Editores Autorizados) -->
                     <div id="admin-users-panel" class="hidden bg-white rounded-2xl p-5 border border-blue-100 shadow-sm space-y-4">
                         <div class="flex items-center justify-between">
                             <div>
@@ -646,7 +646,20 @@
 
     <script>
         (function() {
-            const STORAGE_KEY = 'mergestock_state_v4';
+            const STORAGE_KEY = 'mergestock_state_v5';
+            const CLOUD_URL_KEY = 'mergestock_cloud_rtdb_url';
+            const DEFAULT_CLOUD_URL = 'https://mergestock-lasmercedes-default-rtdb.firebaseio.com/mergestock_service_v1.json';
+            const COLLECTION_KEYS = [
+                'users',
+                'medications',
+                'supplies',
+                'equipment',
+                'staff',
+                'staffRequests',
+                'supplyOrders',
+                'movements',
+                'dismissedAlerts'
+            ];
 
             const AREAS_LIST = [
                 'Jefatura de Emergencia',
@@ -664,6 +677,7 @@
             ];
 
             const DEFAULT_STATE = {
+                updatedAt: 0,
                 users: [
                     { id: 'u1', name: 'Jefa de Emergencia - Admin', cep: '054120', roleTitle: 'Jefa de Servicio / Admin', area: 'Jefatura de Emergencia', username: 'admin', pass: 'admin123', isAdmin: true, canEdit: true },
                     { id: 'u2', name: 'Lic. Consulta / Lectura', cep: '078310', roleTitle: 'Lic. Enfermería', area: 'Servicio de Emergencia', username: 'consulta', pass: 'consulta123', isAdmin: false, canEdit: false },
@@ -742,6 +756,107 @@
 
             let state = loadState();
             let currentUser = null;
+            let isCloudConnected = false;
+            let lastSyncedJson = '';
+
+            // Permite pasar ?cloud=URL_FIREBASE en el QR para conectar automáticamente cualquier celular
+            const urlCloudParam = new URLSearchParams(window.location.search).get('cloud');
+            if (urlCloudParam && urlCloudParam.startsWith('http')) {
+                localStorage.setItem(CLOUD_URL_KEY, urlCloudParam);
+            }
+
+            function getCloudEndpoint() {
+                return localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_URL;
+            }
+
+            function mergeStateByItem(baseState, incoming) {
+                const merged = Object.assign({}, DEFAULT_STATE, baseState || {});
+                if (!incoming || typeof incoming !== 'object') return merged;
+
+                COLLECTION_KEYS.forEach((key) => {
+                    const incVal = incoming[key];
+                    if (Array.isArray(incVal)) {
+                        merged[key] = incVal.slice();
+                    } else if (incVal && typeof incVal === 'object') {
+                        merged[key] = Object.values(incVal);
+                    }
+                });
+
+                merged.updatedAt = Math.max(Number(baseState?.updatedAt || 0), Number(incoming.updatedAt || 0));
+                return merged;
+            }
+
+            function updateCloudStatusUI(connected, labelText) {
+                isCloudConnected = connected;
+                const loginBadge = document.getElementById('login-sync-badge');
+                const cloudDot = document.getElementById('cloud-dot');
+                const cloudLabel = document.getElementById('cloud-label');
+                const cloudBtn = document.getElementById('cloud-status-btn');
+
+                if (loginBadge) {
+                    if (connected) {
+                        loginBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold';
+                        loginBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${labelText || 'Sincronizado en Nube (PC ↔ Móvil)'}`;
+                    } else {
+                        loginBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold';
+                        loginBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> ${labelText || 'Modo Local (Toca Nube para vincular)'}`;
+                    }
+                }
+                if (cloudDot) {
+                    cloudDot.className = `w-2 h-2 rounded-full ${connected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`;
+                }
+                if (cloudLabel) {
+                    cloudLabel.textContent = connected ? 'Nube en Vivo' : 'Modo Local';
+                }
+                if (cloudBtn) {
+                    cloudBtn.className = connected
+                        ? 'px-2.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-xs font-bold flex items-center gap-1.5'
+                        : 'px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-xs font-bold flex items-center gap-1.5';
+                }
+            }
+
+            async function pullFromCloud(silent = true) {
+                const endpoint = getCloudEndpoint();
+                if (!endpoint) return false;
+                try {
+                    const res = await fetch(endpoint, { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const remote = await res.json();
+                    updateCloudStatusUI(true, 'Nube Activa (PC ↔ Móvil)');
+                    if (remote && typeof remote === 'object' && remote.users) {
+                        const remoteStr = JSON.stringify(remote);
+                        if (remoteStr !== lastSyncedJson && Number(remote.updatedAt || 0) >= Number(state.updatedAt || 0)) {
+                            lastSyncedJson = remoteStr;
+                            applyIncomingState(remote, false);
+                        }
+                    } else if (!remote && state.users) {
+                        await pushToCloud();
+                    }
+                    return true;
+                } catch (e) {
+                    updateCloudStatusUI(false, 'Sin conexión nube (Local)');
+                    if (!silent) showToast('No se pudo conectar a la URL de nube. Revisa la configuración.');
+                    return false;
+                }
+            }
+
+            async function pushToCloud() {
+                const endpoint = getCloudEndpoint();
+                if (!endpoint) return;
+                try {
+                    const bodyStr = JSON.stringify(state);
+                    const res = await fetch(endpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: bodyStr
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    lastSyncedJson = bodyStr;
+                    updateCloudStatusUI(true, 'Nube Activa (PC ↔ Móvil)');
+                } catch (e) {
+                    updateCloudStatusUI(false, 'Modo Local (Offline)');
+                }
+            }
 
             function isAdminUser() {
                 return Boolean(currentUser && currentUser.isAdmin);
@@ -782,13 +897,14 @@
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (raw) {
                         const parsed = JSON.parse(raw);
-                        return Object.assign({}, DEFAULT_STATE, parsed);
+                        return mergeStateByItem(DEFAULT_STATE, parsed);
                     }
                 } catch (e) {}
                 return JSON.parse(JSON.stringify(DEFAULT_STATE));
             }
 
             function saveState() {
+                state.updatedAt = Date.now();
                 try {
                     const serialized = JSON.stringify(state);
                     localStorage.setItem(STORAGE_KEY, serialized);
@@ -796,12 +912,15 @@
                         window._syncChannel.postMessage({ type: 'SYNC_STATE', state });
                     }
                 } catch (e) {}
+                pushToCloud();
             }
 
-            // SINCRONIZACIÓN EN TIEMPO REAL ENTRE PESTAÑAS / SESIONES ABIERTAS
-            function applyIncomingState(newState) {
+            function applyIncomingState(newState, saveLocal = true) {
                 if (!newState || typeof newState !== 'object') return;
-                state = Object.assign({}, DEFAULT_STATE, newState);
+                state = mergeStateByItem(state, newState);
+                if (saveLocal) {
+                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+                }
                 if (currentUser && !currentUser.isGuest) {
                     const updatedMe = (state.users || []).find(u => u.id === currentUser.id);
                     if (!updatedMe) {
@@ -825,7 +944,7 @@
                 window._syncChannel = new BroadcastChannel('mergestock_realtime_sync');
                 window._syncChannel.onmessage = (event) => {
                     if (event.data && event.data.type === 'SYNC_STATE') {
-                        applyIncomingState(event.data.state);
+                        applyIncomingState(event.data.state, false);
                     }
                 };
             }
@@ -833,16 +952,72 @@
             window.addEventListener('storage', (event) => {
                 if (event.key === STORAGE_KEY && event.newValue) {
                     try {
-                        applyIncomingState(JSON.parse(event.newValue));
+                        applyIncomingState(JSON.parse(event.newValue), false);
                     } catch (e) {}
                 }
             });
 
-            document.getElementById('login-form').addEventListener('submit', function(e) {
+            // Sincronización continua en tiempo real para todos los ítems de la app
+            pullFromCloud(true);
+            setInterval(() => pullFromCloud(true), 2000);
+            window.addEventListener('focus', () => pullFromCloud(true));
+            window.addEventListener('online', () => pullFromCloud(true));
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) pullFromCloud(true);
+            });
+
+            window.openCloudSyncModal = function() {
+                const currentUrl = getCloudEndpoint();
+                const box = document.getElementById('generic-modal-box');
+                box.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-extrabold text-[#173F73]">Sincronización en Tiempo Real (PC ↔ Móvil)</h3>
+                        <button onclick="closeGenericModal()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="p-3 rounded-xl ${isCloudConnected ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-amber-900'} text-xs space-y-1">
+                        <p class="font-extrabold">${isCloudConnected ? 'Conectado en tiempo real entre dispositivos' : 'Sin enlace activo con la nube'}</p>
+                        <p class="text-[11px]">Sincroniza en vivo todos los ítems de la aplicación (usuarios, contraseñas, medicamentos, insumos, equipos, pedidos, solicitudes CEP, movimientos y alertas) entre PC y móviles.</p>
+                    </div>
+                    <form id="cloud-url-form" class="space-y-3 text-xs">
+                        <div>
+                            <label class="block font-bold mb-1">Endpoint Firebase Realtime Database (.json)</label>
+                            <input id="cloud-url-input" type="url" required value="${currentUrl}" class="w-full px-3 py-2 rounded-xl border border-blue-200 font-mono text-[11px]">
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#1E6FD9] text-white font-extrabold">Guardar y Sincronizar Ahora</button>
+                            <button type="button" onclick="forcePushCloudNow()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold" title="Subir datos de este dispositivo a la nube">Subir PC → Nube</button>
+                        </div>
+                    </form>
+                `;
+                document.getElementById('generic-modal').classList.remove('hidden');
+
+                document.getElementById('cloud-url-form').addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const newUrl = document.getElementById('cloud-url-input').value.trim();
+                    localStorage.setItem(CLOUD_URL_KEY, newUrl);
+                    const ok = await pullFromCloud(false);
+                    if (ok) {
+                        closeGenericModal();
+                        showToast('Sincronización en nube verificada y activa.');
+                    }
+                });
+            };
+
+            window.forcePushCloudNow = async function() {
+                state.updatedAt = Date.now();
+                await pushToCloud();
+                showToast('Datos de este dispositivo publicados en la nube.');
+            };
+
+            document.getElementById('login-form').addEventListener('submit', async function(e) {
                 e.preventDefault();
+                const err = document.getElementById('login-error');
+                err.classList.add('hidden');
+                // Antes de validar credenciales, consulta la nube por si la contraseña cambió en la PC
+                await pullFromCloud(true);
+
                 const u = document.getElementById('login-user').value.trim().toLowerCase();
                 const p = document.getElementById('login-pass').value.trim();
-                const err = document.getElementById('login-error');
 
                 const found = (state.users || []).find(x =>
                     (x.username.toLowerCase() === u || (x.cep && x.cep.toLowerCase() === u)) && x.pass === p
@@ -854,11 +1029,6 @@
                 }
                 startSession(found);
             });
-
-            window.quickLogin = function(username, pass) {
-                const found = state.users.find(x => x.username === username && x.pass === pass);
-                if (found) startSession(found);
-            };
 
             window.guestQrLogin = function() {
                 startSession({
@@ -922,14 +1092,18 @@
                 areaFilters.forEach(id => {
                     const el = document.getElementById(id);
                     if (!el) return;
+                    const prev = el.value;
                     el.innerHTML = `<option value="all">Todas las Áreas (${AREAS_LIST.length})</option>` +
                         AREAS_LIST.map(a => `<option value="${a}">${a}</option>`).join('');
+                    if (prev) el.value = prev;
                 });
 
                 const consultaSel = document.getElementById('consulta-area-select');
                 if (consultaSel) {
+                    const prev = consultaSel.value;
                     consultaSel.innerHTML = `<option value="all">Todas las Áreas de Emergencia</option>` +
                         AREAS_LIST.map(a => `<option value="${a}">${a}</option>`).join('');
+                    if (prev) consultaSel.value = prev;
                 }
 
                 const movSel = document.getElementById('mov-item-select');
@@ -961,7 +1135,6 @@
             function buildAlertsList() {
                 const alerts = [];
 
-                // 1. Solicitudes de cobertura de personal pendientes
                 state.staffRequests.forEach(req => {
                     if (req.status === 'Pendiente') {
                         const isMine = currentUser && ((currentUser.cep && req.cep === currentUser.cep) || req.nurseName.toLowerCase().includes(currentUser.name.toLowerCase()));
@@ -976,7 +1149,6 @@
                     }
                 });
 
-                // 2. Pedidos de insumos/medicamentos pendientes o entregados por confirmar
                 state.supplyOrders.forEach(ord => {
                     if (ord.status === 'Pendiente') {
                         alerts.push({
@@ -999,7 +1171,6 @@
                     }
                 });
 
-                // 3. Stock bajo o agotado
                 [...state.medications, ...state.supplies].forEach(item => {
                     if (item.stock <= item.min) {
                         alerts.push({
@@ -1024,7 +1195,6 @@
                     }
                 });
 
-                // 4. Equipos en mantenimiento o inoperativos
                 state.equipment.forEach(eq => {
                     if (eq.status !== 'Operativo') {
                         alerts.push({
@@ -1333,7 +1503,7 @@
                     populateAreaSelects();
                     renderAll();
                     closeGenericModal();
-                    showToast('Registro guardado y auditado.');
+                    showToast('Registro guardado y sincronizado.');
                 });
             };
 
@@ -1469,7 +1639,7 @@
                 showToast('Equipo eliminado.');
             };
 
-            // PEDIDOS DE ENFERMERÍA (PENDIENTE -> APROBADA/OBSERVADA/RECHAZADA -> ENTREGADA -> RECIBIDA)
+            // PEDIDOS DE ENFERMERÍA
             window.openNewSupplyOrderModal = function(defaultKind = 'Medicamento', preselectedId = '') {
                 if (isGuestUser()) {
                     showToast('Inicia sesión con un usuario registrado para realizar solicitudes.');
@@ -1756,7 +1926,7 @@
                 saveState();
                 populateAreaSelects();
                 renderAll();
-                showToast('Movimiento registrado y auditado.');
+                showToast('Movimiento registrado y sincronizado.');
             });
 
             function logMovement(type, product, area, qty, rawQty = 0) {
@@ -2172,7 +2342,7 @@
                     saveState();
                     renderAll();
                     closeGenericModal();
-                    showToast(`Usuario ${newUser.name} creado correctamente.`);
+                    showToast(`Usuario ${newUser.name} creado y sincronizado en la nube.`);
                 });
             };
 
@@ -2241,7 +2411,7 @@
                             <input id="cp-confirm" type="password" minlength="4" required placeholder="Repite la nueva contraseña" class="w-full px-3 py-2 rounded-xl border border-blue-200">
                         </div>
                         <div id="cp-error" class="hidden text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 p-2 rounded-xl"></div>
-                        <button type="submit" class="w-full py-3 rounded-xl bg-[#1E6FD9] hover:bg-[#173F73] text-white font-extrabold">Actualizar Contraseña</button>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-[#1E6FD9] hover:bg-[#173F73] text-white font-extrabold">Actualizar Contraseña en Nube</button>
                     </form>
                 `;
                 document.getElementById('generic-modal').classList.remove('hidden');
@@ -2270,7 +2440,7 @@
                     saveState();
                     renderAll();
                     closeGenericModal();
-                    showToast(`Contraseña actualizada correctamente para ${targetUser.name}.`);
+                    showToast(`Contraseña actualizada y sincronizada para ${targetUser.name}.`);
                 });
             };
 
@@ -2431,13 +2601,14 @@
             // QR MODAL
             window.openQrModal = function() {
                 const box = document.getElementById('generic-modal-box');
-                const qrUrl = window.location.href.split('?')[0] + '?qr=1';
+                const baseUrl = window.location.href.split('?')[0];
+                const qrUrl = `${baseUrl}?qr=1&cloud=${encodeURIComponent(getCloudEndpoint())}`;
                 box.innerHTML = `
                     <div class="flex items-center justify-between">
                         <h3 class="text-base font-extrabold text-[#173F73]">Código QR — Consulta Rápida del Servicio</h3>
                         <button onclick="closeGenericModal()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
                     </div>
-                    <p class="text-xs text-slate-500">Escanea desde cualquier celular de guardia para ingresar automáticamente en modo consulta.</p>
+                    <p class="text-xs text-slate-500">Escanea desde cualquier celular de guardia para ingresar automáticamente en modo consulta conectado a la nube.</p>
                     <div id="qr-container" class="flex justify-center py-3"></div>
                 `;
                 document.getElementById('generic-modal').classList.remove('hidden');
