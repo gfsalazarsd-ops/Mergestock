@@ -75,9 +75,12 @@
                 </button>
             </form>
 
-            <div class="pt-3 border-t border-slate-100 space-y-2">
+            <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="openPublicRegisterModal()" class="w-full py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-extrabold text-xs transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-user-plus text-emerald-600 text-sm"></i> Crear Cuenta / Usuario
+                </button>
                 <button type="button" onclick="guestQrLogin()" class="w-full py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#173F73] border border-blue-200 font-extrabold text-xs transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-qrcode text-[#1E6FD9] text-sm"></i> Acceso Invitado por QR (Solo Consulta)
+                    <i class="fa-solid fa-qrcode text-[#1E6FD9] text-sm"></i> Invitado QR (Consulta)
                 </button>
             </div>
         </div>
@@ -1236,6 +1239,107 @@
                 }
                 startSession(found);
             });
+
+            window.openPublicRegisterModal = function() {
+                const box = document.getElementById('generic-modal-box');
+                box.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-extrabold text-[#173F73]">Crear Cuenta / Usuario Nuevo</h3>
+                        <button onclick="closeGenericModal()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <p class="text-xs text-slate-500">Registra tu cuenta para ingresar al servicio y recibir notificaciones o solicitudes por WhatsApp y CEP.</p>
+                    <form id="public-register-form" class="space-y-3 text-xs">
+                        <div>
+                            <label class="block font-bold mb-1">Nombre Completo del Profesional</label>
+                            <input id="reg-name" required placeholder="Ej. Lic. Enf. María Torres" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold mb-1">Registro CEP</label>
+                                <input id="reg-cep" required placeholder="Ej. 084512" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-1">WhatsApp / Celular</label>
+                                <input id="reg-phone" type="tel" placeholder="Ej. 979123456" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">Área Asignada</label>
+                            <select id="reg-area" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                                ${AREAS_LIST.map(a => `<option value="${a}">${a}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold mb-1">Usuario de Acceso</label>
+                                <input id="reg-username" required placeholder="Ej. mtorres" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-1">Contraseña</label>
+                                <input id="reg-pass" type="password" minlength="4" required placeholder="Mínimo 4 caracteres" class="w-full px-3 py-2 rounded-xl border border-blue-200">
+                            </div>
+                        </div>
+                        <div id="reg-error" class="hidden text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 p-2 rounded-xl"></div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">Registrar Cuenta y Sincronizar</button>
+                    </form>
+                `;
+                document.getElementById('generic-modal').classList.remove('hidden');
+
+                document.getElementById('public-register-form').addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    await pullFromCloud();
+                    const err = document.getElementById('reg-error');
+                    const name = document.getElementById('reg-name').value.trim();
+                    const cep = document.getElementById('reg-cep').value.trim();
+                    const phone = document.getElementById('reg-phone').value.trim();
+                    const area = document.getElementById('reg-area').value;
+                    const username = document.getElementById('reg-username').value.trim().toLowerCase();
+                    const pass = document.getElementById('reg-pass').value.trim();
+
+                    if (state.users.some(u => u.username.toLowerCase() === username || (cep && u.cep === cep))) {
+                        err.textContent = 'Ya existe una cuenta registrada con ese usuario o CEP.';
+                        err.classList.remove('hidden');
+                        return;
+                    }
+
+                    const newUser = {
+                        id: 'u' + Date.now(),
+                        name,
+                        cep,
+                        phone,
+                        roleTitle: 'Lic. Enfermería',
+                        area,
+                        username,
+                        pass,
+                        isAdmin: false,
+                        canEdit: false
+                    };
+                    state.users.push(newUser);
+                    state.movements.unshift({
+                        id: 'mov' + Date.now(),
+                        date: nowFormatted(),
+                        type: 'Usuarios',
+                        product: `Cuenta creada: ${newUser.name} (CEP ${newUser.cep})`,
+                        area: newUser.area,
+                        qty: '+1',
+                        rawQty: 1,
+                        user: newUser.name
+                    });
+                    pushLiveNotification({
+                        title: 'Nueva Cuenta Registrada en MERGESTOCK',
+                        body: `${newUser.name} (CEP ${newUser.cep} • ${newUser.area}) creó su cuenta y ya está sincronizada.`,
+                        senderName: newUser.name,
+                        tag: 'success',
+                        linkPage: 'rrhh'
+                    });
+                    saveState();
+                    closeGenericModal();
+                    document.getElementById('login-user').value = username;
+                    document.getElementById('login-pass').value = pass;
+                    startSession(newUser);
+                    showToast(`Cuenta creada para ${newUser.name}.`);
+                });
+            };
 
             window.guestQrLogin = function() {
                 startSession({
