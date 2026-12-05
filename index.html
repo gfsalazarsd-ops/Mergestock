@@ -1078,14 +1078,14 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </section>
-
-                <!-- MÓDULO 7: ALERTAS -->
-                <section id="page-alertas" class="module-page hidden space-y-4 animate-fade-in">
-                    <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm">
-                        <h2 class="text-lg font-extrabold text-[#173F73]">Alertas y Notificaciones del Servicio</h2>
-                        <p class="text-xs text-slate-500">Pedidos de insumos pendientes, solicitudes de cobertura, stock bajo/crítico, lotes próximos a vencer y equipos inoperativos.</p>
+                    <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-[#173F73]">Alertas y Notificaciones del Servicio</h2>
+                            <p class="text-xs text-slate-500">Pedidos de insumos pendientes, solicitudes de cobertura, stock bajo/crítico, lotes próximos a vencer y equipos inoperativos.</p>
+                        </div>
+                        <button type="button" id="btn-restore-alerts" onclick="restoreDismissedAlerts()" class="hidden edit-only-control px-3.5 py-2 rounded-xl bg-[#EEF4FA] hover:bg-blue-100 text-[#173F73] border border-blue-200 text-xs font-bold shrink-0 transition-all">
+                            <i class="fa-solid fa-rotate-left mr-1 text-[#1E6FD9]"></i> Restaurar alertas descartadas
+                        </button>
                     </div>
                     <div id="full-alerts-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </section>
@@ -2229,6 +2229,7 @@
                             window.state.supplyOrders = incomingOrders;
                             window.state.requests = Array.isArray(remote.requests) ? remote.requests : window.state.requests;
                             window.state.movements = Array.isArray(remote.movements) ? remote.movements : window.state.movements;
+                            window.state.dismissedAlerts = Array.isArray(remote.dismissedAlerts) ? remote.dismissedAlerts : (window.state.dismissedAlerts || []);
 
                             if (typeof window.renderAll === 'function') {
                                 window.renderAll();
@@ -2287,6 +2288,7 @@
                         supplyOrders: currentState.supplyOrders || [],
                         requests: currentState.requests || [],
                         movements: currentState.movements || [],
+                        dismissedAlerts: currentState.dismissedAlerts || [],
                         updatedAt: Date.now()
                     });
                 } catch (err) {
@@ -2803,6 +2805,7 @@
                         supplyOrders: Array.isArray(parsed.supplyOrders) ? parsed.supplyOrders : JSON.parse(JSON.stringify(INITIAL_SUPPLY_ORDERS)),
                         requests: Array.isArray(parsed.requests) ? parsed.requests : JSON.parse(JSON.stringify(INITIAL_REQUESTS)),
                         movements: Array.isArray(parsed.movements) ? parsed.movements : JSON.parse(JSON.stringify(INITIAL_MOVEMENTS)),
+                        dismissedAlerts: Array.isArray(parsed.dismissedAlerts) ? parsed.dismissedAlerts : [],
                         medViewMode: parsed.medViewMode || 'table',
                         supplyCatFilter: parsed.supplyCatFilter || 'Todas'
                     };
@@ -2821,6 +2824,7 @@
                 supplyOrders: JSON.parse(JSON.stringify(INITIAL_SUPPLY_ORDERS)),
                 requests: JSON.parse(JSON.stringify(INITIAL_REQUESTS)),
                 movements: JSON.parse(JSON.stringify(INITIAL_MOVEMENTS)),
+                dismissedAlerts: [],
                 medViewMode: 'table',
                 supplyCatFilter: 'Todas'
             };
@@ -3125,6 +3129,7 @@
             if (badge) badge.textContent = alerts.length;
 
             const dashAlerts = document.getElementById('dashboard-alerts-list');
+            const canEdit = canCurrentUserEdit();
             if (dashAlerts) {
                 dashAlerts.innerHTML = alerts.slice(0, 4).map(a => `
                     <div onclick="${a.action || "navigateTo('alertas')"}" class="p-3 rounded-xl border ${a.borderClass} ${a.bgClass} flex items-center justify-between gap-2 text-xs cursor-pointer hover:opacity-95 transition-all">
@@ -3135,7 +3140,14 @@
                                 <span class="text-slate-600 truncate block">${a.detail}</span>
                             </div>
                         </div>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${a.badgeClass} shrink-0">${a.tag}</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${a.badgeClass}">${a.tag}</span>
+                            ${canEdit ? `
+                                <button type="button" onclick="event.stopPropagation(); dismissAlertItem('${a.alertKey}')" title="Eliminar alerta" class="w-6 h-6 rounded-lg bg-white/80 hover:bg-[#EF4444] text-slate-500 hover:text-white flex items-center justify-center transition-all">
+                                    <i class="fa-solid fa-trash-can text-[10px]"></i>
+                                </button>
+                            ` : ''}
+                        </div>
                     </div>
                 `).join('') || '<p class="text-xs text-slate-500 py-4 text-center">Sin alertas críticas en este momento.</p>';
             }
@@ -4755,11 +4767,15 @@
 
         function buildAlertsList() {
             const alerts = [];
+            const dismissed = new Set(state.dismissedAlerts || []);
 
             // Pedidos de insumos/medicamentos pendientes o entregados por confirmar
             (state.supplyOrders || []).forEach(ord => {
                 if (ord.status === 'Pendiente' || ord.status === 'Observada' || ord.status === 'Entregada') {
+                    const alertKey = `ord-${ord.id}-${ord.status}`;
+                    if (dismissed.has(alertKey)) return;
                     alerts.push({
+                        alertKey,
                         title: `Pedido ${ord.id}: ${ord.productName} (${ord.qty} unid.)`,
                         detail: `${ord.area} • Turno: ${ord.shift} • Por: ${ord.requestedBy}`,
                         tag: ord.status,
@@ -4778,7 +4794,10 @@
                 const isPending = req.status === 'Pendiente';
                 const isMine = isRequestTargetedToCurrentUser(req);
                 if (isPending || isMine) {
+                    const alertKey = `req-${req.id}-${req.status}`;
+                    if (dismissed.has(alertKey)) return;
                     alerts.push({
+                        alertKey,
                         title: `${isMine ? 'Para ti • ' : ''}${req.targetName} (CEP ${req.targetCep || 'S/N'}) — ${req.area}`,
                         detail: `${req.id} • Turno: ${req.shift} • Fecha: ${req.date} • ${req.reason}`,
                         tag: isPending ? `Cobertura (${req.status})` : req.status,
@@ -4797,43 +4816,58 @@
                 const days = getDaysUntilExpiry(item.exp);
                 const label = item.conc ? `${item.name} ${item.conc}` : item.name;
                 if (st === 'Agotado') {
-                    alerts.push({
-                        title: `${label} — Agotado`,
-                        detail: `Stock: 0 (Mín: ${item.min}) • ${item.loc}`,
-                        tag: 'Agotado',
-                        icon: 'fa-solid fa-circle-xmark',
-                        bgClass: 'bg-red-50/80',
-                        borderClass: 'border-red-200',
-                        textClass: 'text-red-600',
-                        badgeClass: 'bg-red-100 text-red-700'
-                    });
+                    const alertKey = `out-${item.id}`;
+                    if (!dismissed.has(alertKey)) {
+                        alerts.push({
+                            alertKey,
+                            title: `${label} — Agotado`,
+                            detail: `Stock: 0 (Mín: ${item.min}) • ${item.loc}`,
+                            tag: 'Agotado',
+                            icon: 'fa-solid fa-circle-xmark',
+                            bgClass: 'bg-red-50/80',
+                            borderClass: 'border-red-200',
+                            textClass: 'text-red-600',
+                            badgeClass: 'bg-red-100 text-red-700'
+                        });
+                    }
                 } else if (st === 'Bajo') {
-                    alerts.push({
-                        title: `${label} — Stock Bajo`,
-                        detail: `Quedan ${item.stock} (Mín: ${item.min}) • ${item.loc}`,
-                        tag: 'Stock Bajo',
-                        icon: 'fa-solid fa-triangle-exclamation',
-                        bgClass: 'bg-amber-50/80',
-                        borderClass: 'border-amber-200',
-                        textClass: 'text-amber-600',
-                        badgeClass: 'bg-amber-100 text-amber-800'
-                    });
+                    const alertKey = `low-${item.id}`;
+                    if (!dismissed.has(alertKey)) {
+                        alerts.push({
+                            alertKey,
+                            title: `${label} — Stock Bajo`,
+                            detail: `Quedan ${item.stock} (Mín: ${item.min}) • ${item.loc}`,
+                            tag: 'Stock Bajo',
+                            icon: 'fa-solid fa-triangle-exclamation',
+                            bgClass: 'bg-amber-50/80',
+                            borderClass: 'border-amber-200',
+                            textClass: 'text-amber-600',
+                            badgeClass: 'bg-amber-100 text-amber-800'
+                        });
+                    }
                 }
                 if (days <= 90) {
-                    alerts.push({
-                        title: `${label} — Por Vencer`,
-                        detail: `Lote ${item.lot || 'L-2026'} • Vence el ${item.exp} • ${item.loc}`,
-                        tag: 'Por Vencer',
-                        icon: 'fa-solid fa-hourglass-half',
-                        bgClass: 'bg-purple-50/80',
-                        borderClass: 'border-purple-200',
-                        textClass: 'text-purple-600',
-                        badgeClass: 'bg-purple-100 text-purple-700'
-                    });
+                    const alertKey = `exp-${item.id}-${item.exp}`;
+                    if (!dismissed.has(alertKey)) {
+                        alerts.push({
+                            alertKey,
+                            title: `${label} — Por Vencer`,
+                            detail: `Lote ${item.lot || 'L-2026'} • Vence el ${item.exp} • ${item.loc}`,
+                            tag: 'Por Vencer',
+                            icon: 'fa-solid fa-hourglass-half',
+                            bgClass: 'bg-purple-50/80',
+                            borderClass: 'border-purple-200',
+                            textClass: 'text-purple-600',
+                            badgeClass: 'bg-purple-100 text-purple-700'
+                        });
+                    }
                 }
             });
             (state.equipment || []).filter(eq => eq.status !== 'Operativo').forEach(eq => {
+                const alertKey = `eq-${eq.id}-${eq.status}`;
+                if (dismissed.has(alertKey)) return;
                 alerts.push({
+                    alertKey,
                     title: `${eq.name} — ${eq.status}`,
                     detail: `${eq.note} • ${eq.loc}`,
                     tag: eq.status,
@@ -4847,10 +4881,48 @@
             return alerts;
         }
 
+        function dismissAlertItem(alertKey) {
+            if (!canCurrentUserEdit()) {
+                showToast('Solo el administrador o personal autorizado pueden eliminar alertas', 'warning');
+                return;
+            }
+            if (!Array.isArray(state.dismissedAlerts)) state.dismissedAlerts = [];
+            if (!state.dismissedAlerts.includes(alertKey)) {
+                state.dismissedAlerts.push(alertKey);
+                logAuditMovement({
+                    type: 'Alerta Descartada',
+                    product: `Notificación (${alertKey})`,
+                    area: 'Panel de Alertas',
+                    qty: '=0',
+                    rawQty: 0,
+                    audit: 'Alerta eliminada/archivada por usuario autorizado'
+                });
+                saveState();
+                renderAll();
+                showToast('Alerta eliminada del panel', 'info');
+            }
+        }
+        window.dismissAlertItem = dismissAlertItem;
+
+        function restoreDismissedAlerts() {
+            if (!canCurrentUserEdit()) return;
+            state.dismissedAlerts = [];
+            saveState();
+            renderAll();
+            showToast('Alertas descartadas restauradas', 'success');
+        }
+        window.restoreDismissedAlerts = restoreDismissedAlerts;
+
         function renderAlertsPage() {
             const container = document.getElementById('full-alerts-container');
             if (!container) return;
             const alerts = buildAlertsList();
+            const canEdit = canCurrentUserEdit();
+            const restoreBtn = document.getElementById('btn-restore-alerts');
+            if (restoreBtn) {
+                const hasDismissed = Array.isArray(state.dismissedAlerts) && state.dismissedAlerts.length > 0;
+                restoreBtn.classList.toggle('hidden', !(canEdit && hasDismissed));
+            }
             container.innerHTML = alerts.map(a => `
                 <div onclick="${a.action || ''}" class="p-4 rounded-2xl border ${a.borderClass} ${a.bgClass} flex items-center justify-between gap-3 text-xs ${a.action ? 'cursor-pointer hover:opacity-95 transition-all' : ''}">
                     <div class="flex items-center gap-3 min-w-0">
@@ -4860,7 +4932,14 @@
                             <span class="text-slate-600 block">${a.detail}</span>
                         </div>
                     </div>
-                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${a.badgeClass} shrink-0">${a.tag}</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${a.badgeClass}">${a.tag}</span>
+                        ${canEdit ? `
+                            <button type="button" onclick="event.stopPropagation(); dismissAlertItem('${a.alertKey}')" title="Eliminar alerta" class="w-8 h-8 rounded-xl bg-white/90 hover:bg-[#EF4444] text-slate-600 hover:text-white border border-slate-200/80 flex items-center justify-center transition-all shadow-sm">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        ` : ''}
+                    </div>
                 </div>
             `).join('') || '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-blue-100">No hay alertas activas.</div>';
         }
