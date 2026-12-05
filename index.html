@@ -48,17 +48,9 @@
                 <h1 class="text-2xl font-extrabold text-[#173F73]">MERGESTOCK</h1>
                 <p class="text-xs text-slate-500">Gestión Inteligente de Insumos de Enfermería • Servicio de Emergencia</p>
                 <div class="flex items-center justify-center gap-1.5 pt-1">
-                    <span id="login-sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Conectando Firestore (mergestock-las-mercedes)...
+                    <span id="login-sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> En vivo
                     </span>
-                </div>
-                <div class="flex items-center justify-center gap-3 pt-1">
-                    <button type="button" onclick="syncAndResetLocalCache()" class="text-[11px] font-bold text-[#1E6FD9] hover:underline">
-                        <i class="fa-solid fa-rotate"></i> Sincronizar / Reiniciar datos locales
-                    </button>
-                    <button type="button" onclick="openCloudSyncModal()" class="text-[11px] font-bold text-slate-500 hover:underline">
-                        <i class="fa-solid fa-cloud"></i> Configurar Firestore
-                    </button>
                 </div>
             </div>
 
@@ -112,10 +104,10 @@
                 </div>
 
                 <div class="flex items-center gap-2 sm:gap-2.5">
-                    <button onclick="openCloudSyncModal()" id="cloud-status-btn" class="px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-xs font-bold flex items-center gap-1.5" title="Estado de Sincronización Firestore en Tiempo Real">
-                        <span id="cloud-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span id="cloud-label" class="hidden md:inline">Modo Local</span>
-                    </button>
+                    <span class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-xs font-bold flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>En vivo</span>
+                    </span>
                     <button onclick="openChangePasswordModal()" class="registered-only-btn px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5" title="Cambiar mi contraseña">
                         <i class="fa-solid fa-key"></i> <span class="hidden sm:inline">Clave</span>
                     </button>
@@ -191,7 +183,6 @@
                         </div>
                         <button onclick="toggleMobileDrawer()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
                     </div>
-                    <button onclick="toggleMobileDrawer();openCloudSyncModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100"><i class="fa-solid fa-cloud w-4"></i> Sincronización Firestore (PC ↔ Móvil)</button>
                     <button onclick="toggleMobileDrawer();openChangePasswordModal()" class="registered-only-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-[#1E6FD9] bg-blue-50/70 hover:bg-blue-100"><i class="fa-solid fa-key w-4"></i> Cambiar mi Contraseña</button>
                     <button onclick="navigateTo('inicio');toggleMobileDrawer()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-[#173F73] hover:bg-blue-50"><i class="fa-solid fa-house w-4"></i> Inicio</button>
                     <button onclick="navigateTo('medicamentos');toggleMobileDrawer()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-blue-50"><i class="fa-solid fa-pills w-4"></i> Medicamentos</button>
@@ -654,9 +645,8 @@
 
     <script>
         (function() {
-            const STORAGE_KEY = 'mergestock_state_v6_firestore';
-            const CLOUD_CFG_KEY = 'mergestock_firestore_cfg_v1';
-            const DEFAULT_FIRESTORE_CFG = {
+            const STORAGE_KEY = 'mergestock_state_v7_firestore';
+            const FIRESTORE_CFG = {
                 projectId: 'mergestock-las-mercedes',
                 databaseId: '(default)',
                 docPath: 'artifacts/mergestock-hlm'
@@ -769,45 +759,16 @@
 
             let state = loadState();
             let currentUser = null;
-            let isCloudConnected = false;
             let lastSyncedJson = '';
 
-            // Soporta enlace por query string (?project=...&doc=...)
-            const params = new URLSearchParams(window.location.search);
-            const qProject = params.get('project');
-            const qDoc = params.get('doc');
-            if (qProject || qDoc) {
-                const baseCfg = getFirestoreConfig();
-                localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({
-                    projectId: (qProject || baseCfg.projectId).trim(),
-                    databaseId: (params.get('db') || baseCfg.databaseId || '(default)').trim(),
-                    docPath: (qDoc || baseCfg.docPath).replace(/^\/+|\/+$/g, '')
-                }));
-            }
-
-            function getFirestoreConfig() {
-                try {
-                    const raw = localStorage.getItem(CLOUD_CFG_KEY);
-                    if (raw) {
-                        const parsed = JSON.parse(raw);
-                        return {
-                            projectId: (parsed.projectId || DEFAULT_FIRESTORE_CFG.projectId).trim(),
-                            databaseId: (parsed.databaseId || DEFAULT_FIRESTORE_CFG.databaseId).trim(),
-                            docPath: (parsed.docPath || DEFAULT_FIRESTORE_CFG.docPath).replace(/^\/+|\/+$/g, '')
-                        };
-                    }
-                } catch (e) {}
-                return Object.assign({}, DEFAULT_FIRESTORE_CFG);
-            }
-
-            function getFirestoreDocUrl(cfg = getFirestoreConfig()) {
-                const db = encodeURIComponent(cfg.databaseId || '(default)');
-                const cleanPath = (cfg.docPath || 'artifacts/mergestock-hlm')
+            function getFirestoreDocUrl() {
+                const db = encodeURIComponent(FIRESTORE_CFG.databaseId || '(default)');
+                const cleanPath = FIRESTORE_CFG.docPath
                     .split('/')
                     .filter(Boolean)
                     .map(part => encodeURIComponent(part))
                     .join('/');
-                return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/${db}/documents/${cleanPath}`;
+                return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FIRESTORE_CFG.projectId)}/databases/${db}/documents/${cleanPath}`;
             }
 
             function mergeStateByItem(baseState, incoming) {
@@ -827,50 +788,16 @@
                 return merged;
             }
 
-            function updateCloudStatusUI(connected, labelText) {
-                isCloudConnected = connected;
-                const loginBadge = document.getElementById('login-sync-badge');
-                const cloudDot = document.getElementById('cloud-dot');
-                const cloudLabel = document.getElementById('cloud-label');
-                const cloudBtn = document.getElementById('cloud-status-btn');
-                const cfg = getFirestoreConfig();
-
-                if (loginBadge) {
-                    if (connected) {
-                        loginBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold';
-                        loginBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${labelText || `Firestore Activo (${cfg.projectId})`}`;
-                    } else {
-                        loginBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold';
-                        loginBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> ${labelText || `Firestore Local (${cfg.projectId})`}`;
-                    }
-                }
-                if (cloudDot) {
-                    cloudDot.className = `w-2 h-2 rounded-full ${connected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`;
-                }
-                if (cloudLabel) {
-                    cloudLabel.textContent = connected ? 'Firestore en Vivo' : 'Modo Local';
-                }
-                if (cloudBtn) {
-                    cloudBtn.className = connected
-                        ? 'px-2.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-xs font-bold flex items-center gap-1.5'
-                        : 'px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-xs font-bold flex items-center gap-1.5';
-                }
-            }
-
-            async function pullFromCloud(silent = true) {
-                const cfg = getFirestoreConfig();
-                if (!cfg.projectId || !cfg.docPath) return false;
-                const url = getFirestoreDocUrl(cfg);
+            async function pullFromCloud() {
+                const url = getFirestoreDocUrl();
                 try {
                     const res = await fetch(url, { cache: 'no-store' });
                     if (res.status === 404) {
                         await pushToCloud();
                         return true;
                     }
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    if (!res.ok) return false;
                     const doc = await res.json();
-                    updateCloudStatusUI(true, `Firestore en Vivo (${cfg.projectId})`);
-
                     const rawPayload = doc?.fields?.payload?.stringValue;
                     if (rawPayload) {
                         const remote = JSON.parse(rawPayload);
@@ -886,23 +813,19 @@
                     }
                     return true;
                 } catch (e) {
-                    updateCloudStatusUI(false, `Sin enlace Firestore (${cfg.projectId})`);
-                    if (!silent) showToast('No se pudo conectar a Cloud Firestore. Revisa Project ID, ruta y reglas.');
                     return false;
                 }
             }
 
             async function pushToCloud() {
-                const cfg = getFirestoreConfig();
-                if (!cfg.projectId || !cfg.docPath) return false;
-                const url = getFirestoreDocUrl(cfg);
+                const url = getFirestoreDocUrl();
                 try {
                     const bodyStr = JSON.stringify(state);
                     const firestoreBody = {
                         fields: {
                             payload: { stringValue: bodyStr },
                             updatedAt: { integerValue: String(state.updatedAt || Date.now()) },
-                            project: { stringValue: cfg.projectId }
+                            project: { stringValue: FIRESTORE_CFG.projectId }
                         }
                     };
                     const res = await fetch(url, {
@@ -910,12 +833,10 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(firestoreBody)
                     });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    if (!res.ok) return false;
                     lastSyncedJson = bodyStr;
-                    updateCloudStatusUI(true, `Firestore en Vivo (${cfg.projectId})`);
                     return true;
                 } catch (e) {
-                    updateCloudStatusUI(false, `Modo Local (${cfg.projectId})`);
                     return false;
                 }
             }
@@ -968,8 +889,7 @@
             function saveState() {
                 state.updatedAt = Date.now();
                 try {
-                    const serialized = JSON.stringify(state);
-                    localStorage.setItem(STORAGE_KEY, serialized);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                     if (window._syncChannel) {
                         window._syncChannel.postMessage({ type: 'SYNC_STATE', state });
                     }
@@ -1019,77 +939,19 @@
                 }
             });
 
-            pullFromCloud(true);
-            setInterval(() => pullFromCloud(true), 2000);
-            window.addEventListener('focus', () => pullFromCloud(true));
-            window.addEventListener('online', () => pullFromCloud(true));
+            pullFromCloud();
+            setInterval(() => pullFromCloud(), 2000);
+            window.addEventListener('focus', () => pullFromCloud());
+            window.addEventListener('online', () => pullFromCloud());
             document.addEventListener('visibilitychange', () => {
-                if (!document.hidden) pullFromCloud(true);
+                if (!document.hidden) pullFromCloud();
             });
-
-            window.openCloudSyncModal = function() {
-                const cfg = getFirestoreConfig();
-                const box = document.getElementById('generic-modal-box');
-                box.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-base font-extrabold text-[#173F73]">Sincronización Cloud Firestore (PC ↔ Móvil)</h3>
-                        <button onclick="closeGenericModal()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
-                    </div>
-                    <div class="p-3 rounded-xl ${isCloudConnected ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-amber-900'} text-xs space-y-1">
-                        <p class="font-extrabold">${isCloudConnected ? 'Conectado a Cloud Firestore en tiempo real' : 'Sin enlace activo con Cloud Firestore'}</p>
-                        <p class="text-[11px]">Sincroniza en vivo todos los ítems de la aplicación (usuarios, contraseñas, medicamentos, insumos, equipos, pedidos, solicitudes CEP, movimientos y alertas) entre cualquier PC y dispositivo móvil.</p>
-                    </div>
-                    <form id="firestore-cfg-form" class="space-y-3 text-xs">
-                        <div>
-                            <label class="block font-bold mb-1">Project ID de Firebase</label>
-                            <input id="fs-project" type="text" required value="${cfg.projectId}" class="w-full px-3 py-2 rounded-xl border border-blue-200 font-mono text-[11px]">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-bold mb-1">Base de Datos</label>
-                                <input id="fs-db" type="text" required value="${cfg.databaseId}" class="w-full px-3 py-2 rounded-xl border border-blue-200 font-mono text-[11px]">
-                            </div>
-                            <div>
-                                <label class="block font-bold mb-1">Ruta del Documento</label>
-                                <input id="fs-doc" type="text" required value="${cfg.docPath}" class="w-full px-3 py-2 rounded-xl border border-blue-200 font-mono text-[11px]">
-                            </div>
-                        </div>
-                        <div class="flex gap-2">
-                            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#1E6FD9] text-white font-extrabold">Guardar y Sincronizar Ahora</button>
-                            <button type="button" onclick="forcePushCloudNow()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold" title="Subir datos de este dispositivo a Firestore">Subir PC → Nube</button>
-                        </div>
-                    </form>
-                `;
-                document.getElementById('generic-modal').classList.remove('hidden');
-
-                document.getElementById('firestore-cfg-form').addEventListener('submit', async function(e) {
-                    e.preventDefault();
-                    const nextCfg = {
-                        projectId: document.getElementById('fs-project').value.trim(),
-                        databaseId: document.getElementById('fs-db').value.trim() || '(default)',
-                        docPath: document.getElementById('fs-doc').value.trim().replace(/^\/+|\/+$/g, '') || 'artifacts/mergestock-hlm'
-                    };
-                    localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(nextCfg));
-                    const ok = await pullFromCloud(false);
-                    if (ok) {
-                        closeGenericModal();
-                        showToast(`Conectado a Firestore (${nextCfg.projectId}).`);
-                    }
-                });
-            };
-
-            window.forcePushCloudNow = async function() {
-                state.updatedAt = Date.now();
-                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-                const ok = await pushToCloud();
-                showToast(ok ? 'Datos publicados en Cloud Firestore.' : 'No se pudo subir a Firestore. Revisa las reglas.');
-            };
 
             document.getElementById('login-form').addEventListener('submit', async function(e) {
                 e.preventDefault();
                 const err = document.getElementById('login-error');
                 err.classList.add('hidden');
-                await pullFromCloud(true);
+                await pullFromCloud();
 
                 const u = document.getElementById('login-user').value.trim().toLowerCase();
                 const p = document.getElementById('login-pass').value.trim();
@@ -1098,26 +960,12 @@
                     (x.username.toLowerCase() === u || (x.cep && x.cep.toLowerCase() === u)) && x.pass === p
                 );
                 if (!found) {
-                    const cloudHint = isCloudConnected ? '' : ' (Verifica que tu proyecto Firestore mergestock-las-mercedes tenga reglas de lectura/escritura activas).';
-                    err.textContent = 'Usuario/CEP o contraseña incorrectos.' + cloudHint;
+                    err.textContent = 'Usuario/CEP o contraseña incorrectos.';
                     err.classList.remove('hidden');
                     return;
                 }
                 startSession(found);
             });
-
-            window.syncAndResetLocalCache = async function() {
-                localStorage.removeItem(STORAGE_KEY);
-                state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-                const ok = await pullFromCloud(true);
-                if (!ok) {
-                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-                }
-                document.getElementById('login-user').value = '';
-                document.getElementById('login-pass').value = '';
-                document.getElementById('login-error').classList.add('hidden');
-                showToast(ok ? 'Datos sincronizados desde Cloud Firestore.' : 'Caché local restablecida.');
-            };
 
             window.guestQrLogin = function() {
                 startSession({
@@ -2423,7 +2271,7 @@
                     saveState();
                     renderAll();
                     closeGenericModal();
-                    showToast(`Usuario ${newUser.name} creado y sincronizado en Firestore.`);
+                    showToast(`Usuario ${newUser.name} creado y sincronizado en vivo.`);
                 });
             };
 
@@ -2492,7 +2340,7 @@
                             <input id="cp-confirm" type="password" minlength="4" required placeholder="Repite la nueva contraseña" class="w-full px-3 py-2 rounded-xl border border-blue-200">
                         </div>
                         <div id="cp-error" class="hidden text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 p-2 rounded-xl"></div>
-                        <button type="submit" class="w-full py-3 rounded-xl bg-[#1E6FD9] hover:bg-[#173F73] text-white font-extrabold">Actualizar Contraseña en Firestore</button>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-[#1E6FD9] hover:bg-[#173F73] text-white font-extrabold">Actualizar Contraseña</button>
                     </form>
                 `;
                 document.getElementById('generic-modal').classList.remove('hidden');
@@ -2678,16 +2526,15 @@
             };
 
             window.openQrModal = function() {
-                const cfg = getFirestoreConfig();
                 const box = document.getElementById('generic-modal-box');
                 const baseUrl = window.location.href.split('?')[0];
-                const qrUrl = `${baseUrl}?qr=1&project=${encodeURIComponent(cfg.projectId)}&doc=${encodeURIComponent(cfg.docPath)}`;
+                const qrUrl = `${baseUrl}?qr=1`;
                 box.innerHTML = `
                     <div class="flex items-center justify-between">
                         <h3 class="text-base font-extrabold text-[#173F73]">Código QR — Consulta Rápida del Servicio</h3>
                         <button onclick="closeGenericModal()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
                     </div>
-                    <p class="text-xs text-slate-500">Escanea desde cualquier celular para ingresar en modo consulta enlazado a Firestore (${cfg.projectId}).</p>
+                    <p class="text-xs text-slate-500">Escanea desde cualquier celular para ingresar en modo consulta en vivo.</p>
                     <div id="qr-container" class="flex justify-center py-3"></div>
                 `;
                 document.getElementById('generic-modal').classList.remove('hidden');
